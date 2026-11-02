@@ -1,0 +1,324 @@
+diff --git a/configs/experiments/cs224v_db_sonnet46.yaml b/configs/experiments/cs224v_db_sonnet46.yaml
+new file mode 100644
+index 0000000..f5a1143
+--- /dev/null
++++ b/configs/experiments/cs224v_db_sonnet46.yaml
+@@ -0,0 +1,24 @@
++# CS 224V: unmodified SHELDON on DiscoveryBench, matched to a Claude Code sonnet-4-6 baseline.
++# Method params are the defaults; only the benchmark, model, tools and budget are set.
++extends: ../default.yaml
++
++benchmark: discoverybench
++split: pilot10
++method: sheldon
++seed: 0
++
++engine: toolloop
++provider: openai
++model: claude-sonnet
++
++max_usd: 3.0
++max_seconds: 1800
++
++concurrency: 2
++tag: cs224v-sonnet46
++notes: unmodified SHELDON, Genie proxy, data shell only
++
++params:
++  probes: []
++  benchmark_opts:
++    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/configs/experiments/cs224v_db_sonnet5.yaml b/configs/experiments/cs224v_db_sonnet5.yaml
+new file mode 100644
+index 0000000..d143476
+--- /dev/null
++++ b/configs/experiments/cs224v_db_sonnet5.yaml
+@@ -0,0 +1,24 @@
++# CS 224V: unmodified SHELDON on DiscoveryBench, matched to a Claude Code sonnet-5 baseline.
++# Method params are the defaults; only the benchmark, model, tools and budget are set.
++extends: ../default.yaml
++
++benchmark: discoverybench
++split: pilot10
++method: sheldon
++seed: 0
++
++engine: toolloop
++provider: openai
++model: claude-sonnet-5
++
++max_usd: 3.0
++max_seconds: 1800
++
++concurrency: 2
++tag: cs224v-sonnet5
++notes: unmodified SHELDON, Genie proxy, data shell only
++
++params:
++  probes: []
++  benchmark_opts:
++    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/sheldon/benchmarks/__init__.py b/sheldon/benchmarks/__init__.py
+index b2d5f8a..5d17310 100644
+--- a/sheldon/benchmarks/__init__.py
++++ b/sheldon/benchmarks/__init__.py
+@@ -6,6 +6,7 @@ Add a benchmark: drop a module in here, decorate the class with
+ 
+ from sheldon.benchmarks import (  # noqa: F401
+     arc_agi,
++    discoverybench,
+     dockstring,
+     med_dx,
+     orca_bench,
+diff --git a/sheldon/benchmarks/discoverybench.py b/sheldon/benchmarks/discoverybench.py
+new file mode 100644
+index 0000000..0d0364a
+--- /dev/null
++++ b/sheldon/benchmarks/discoverybench.py
+@@ -0,0 +1,231 @@
++"""DiscoveryBench (real, test): data-driven hypothesis discovery from CSV files.
++
++    "DiscoveryBench: Towards Data-Driven Discovery with Large Language Models",
++    arXiv:2407.01725. github.com/allenai/discoverybench
++
++The agent gets a research query and the descriptions of one or more datasets,
++works on copies of the CSV files in its workspace, and answers with one
++hypothesis (context, variables, relationship) plus a short workflow.
++
++**The prompt is the CS 224V baseline's.** `PROMPT` and `dataset_descriptions`
++follow `harness/run_agent.py`, so SHELDON sees the same query, the same
++dataset JSON and the same answer spec as the Claude Code and Codex arms. Two
++differences, both forced by the harness: the answer is submitted through the
++method's final stage instead of being written to `./answer.json`, and the
++interpreter is also on the shell's PATH.
++
++**Grading is offline.** All systems share one judge, `harness/judge.py` (the
++ported HMS scorer), so `score()` grades nothing: it records the parsed
++hypothesis and workflow, whether one was given, and a flag for any shell
++command that reached for grading material. The headline `score` is 0.0 on
++every task and means nothing; read HMS from judge.py.
++
++**What the agent can see.** The workspace holds `data/<file>.csv` and nothing
++else. Never the metadata JSON (it carries a `hypotheses` field), never
++`eval/answer_key_real.csv`, never the subset files (they carry `gold_hypo`).
++Gold is on `Task.answer` only, which the runner strips. The shell still runs on
++the host and can read any absolute path unless `benchmark_opts.isolate` is set
++(bubblewrap, Linux only), the same exposure the baseline arms have.
++
++    sheldon run -b discoverybench -m sheldon -s pilot10 -p 'probes=[]' \\
++        -p benchmark_opts.root=/path/to/discoverybench
++
++Options (`benchmark_opts`): `root` (the DiscoveryBench checkout; else
++`$DISCOVERYBENCH_ROOT`, else `data/discoverybench`), `subsets_dir` (else
++`<root>/../subsets`), `python` (else `<root>/../.venv/bin/python`),
++`shell_timeout` (600 s), `isolate`.
++"""
++
++from __future__ import annotations
++
++import csv
++import json
++import os
++import re
++import shutil
++from pathlib import Path
++from typing import Any
++
++from sheldon.benchmarks.base import Benchmark
++from sheldon.core import isolation
++from sheldon.core.io import read_jsonl
++from sheldon.core.isolation import Sandbox
++from sheldon.core.probes import Probe, ShellProbe
++from sheldon.core.registry import benchmarks
++from sheldon.core.types import Prediction, RunContext, Score, Task
++
++#: `harness/run_agent.py` PROMPT, minus its last paragraph (write ./answer.json),
++#: which is `ANSWER_SPEC` here and reaches the model through the final stage.
++PROMPT = """You are a data scientist. The dataset(s) for this task are in ./data. Analyze the data to answer the research query below.
++
++Query: {query}
++
++Dataset descriptions (JSON):
++{datasets}
++
++Answer with one scientific hypothesis that is supported by your analysis of the data. State its context (the population or conditions under which it holds), the variables involved, and the relationship between them (direction, form, and magnitude where relevant).
++
++Use Python for the analysis. An interpreter with pandas, numpy, scipy, statsmodels and scikit-learn is at {python}. Work only inside the current directory."""
++
++ANSWER_SPEC = (
++    'Give the final answer as exactly one JSON object: {"hypothesis": "<your hypothesis>", '
++    '"workflow": "<a short description of the analysis steps you ran>"}. The hypothesis '
++    "states its context, the variables involved, and the relationship between them."
++)
++
++#: Substrings of a shell command that point at grading material rather than the task's data.
++_LEAK_MARKERS = ("answer_key", "gold_hypo", "metadata_", "/real/test", "subsets/", "judge.py")
++
++
++def dataset_descriptions(meta: dict[str, Any]) -> str:
++    """Verbatim from `harness/run_agent.py`."""
++    return json.dumps([
++        {"file": d["name"], "description": d["description"],
++         "columns": [{"name": c["name"], "description": c["description"]} for c in d["columns"]["raw"]]}
++        for d in meta["datasets"]
++    ], indent=1)
++
++
++@benchmarks.register("discoverybench", "dbench")
++class DiscoveryBench(Benchmark):
++    name = "discoverybench"
++    splits = ("pilot10", "main60", "test")
++    blurb = "data-driven hypothesis discovery over real CSV datasets (arXiv:2407.01725)"
++    answer_kind = "hypothesis"
++    answer_format = ANSWER_SPEC
++
++    def __init__(self, root: str | Path | None = None, **opts: Any) -> None:
++        root = root or os.environ.get("DISCOVERYBENCH_ROOT")
++        super().__init__(root, **opts)
++        self.subsets_dir = Path(str(opts.get("subsets_dir") or self.root.parent / "subsets"))
++        self.python = Path(str(opts.get("python") or self.root.parent / ".venv" / "bin" / "python"))
++        #: task id -> directory holding its CSVs. Benchmark-side, never on the task.
++        self._sources: dict[str, Path] = {}
++
++    # -- loading -----------------------------------------------------------
++
++    def _rows(self, split: str) -> list[dict[str, Any]]:
++        """Subset rows, or for `test` the deduplicated answer key built as
++        `harness/make_subset.py` builds it (239 rows, 238 tasks)."""
++        if split != "test":
++            path = self.subsets_dir / f"{split}.jsonl"
++            if not path.exists():
++                raise FileNotFoundError(f"{self.name}: {path} not found")
++            return list(read_jsonl(path))
++        rows, seen = [], set()
++        with open(self.root / "eval" / "answer_key_real.csv", encoding="utf-8") as f:
++            for r in csv.DictReader(f):
++                rel = Path("discoverybench/real/test") / r["dataset"] / f"metadata_{r['metadataid']}.json"
++                meta = json.loads((self.root / rel).read_text(encoding="utf-8"))
++                qid = int(r["query_id"])
++                query = next(q["question"] for q in meta["queries"][0] if q["qid"] == qid)
++                key = (r["dataset"], " ".join(query.lower().split()), " ".join(r["gold_hypo"].lower().split()))
++                if key in seen:
++                    continue
++                seen.add(key)
++                rows.append({"task_id": f"{r['dataset']}-{r['metadataid']}-{qid}", "dataset": r["dataset"],
++                             "metadata_path": str(rel), "query": query,
++                             "domain": meta.get("domain", ""), "gold_hypo": r["gold_hypo"]})
++        return rows
++
++    def load(self, split: str = "pilot10", limit: int | None = None, seed: int = 0) -> list[Task]:
++        if split not in self.splits:
++            raise ValueError(f"{self.name}: split must be one of {self.splits}, got {split!r}")
++        tasks = []
++        for row in self._rows(split):
++            meta_path = self.root / row["metadata_path"]
++            meta = json.loads(meta_path.read_text(encoding="utf-8"))
++            situation = PROMPT.format(query=row["query"], datasets=dataset_descriptions(meta),
++                                      python=self.python)
++            tasks.append(Task(
++                id=row["task_id"],
++                benchmark=self.name,
++                question=f"{situation}\n\n{ANSWER_SPEC}",
++                payload={"situation": situation, "files": [d["name"] for d in meta["datasets"]]},
++                answer=row["gold_hypo"],
++                meta={"dataset": row["dataset"], "domain": row.get("domain", "")},
++            ))
++            self._sources[row["task_id"]] = meta_path.parent
++        return self.subsample(tasks, limit, seed)
++
++    # -- what the method sees ------------------------------------------------
++
++    def situation(self, task: Task) -> str:
++        return str(task.payload.get("situation") or task.question)
++
++    def parse_answer(self, text: str) -> dict[str, str]:
++        """The `{"hypothesis", "workflow"}` object; bare prose becomes the hypothesis."""
++        s = (text or "").strip()
++        m = re.search(r"```(?:json)?\s*(.*?)\s*```", s, re.S)
++        body = m.group(1) if m else s
++        start, end = body.find("{"), body.rfind("}")
++        if start >= 0:
++            try:
++                obj = json.loads(body[start:end + 1])
++                if isinstance(obj, dict) and obj.get("hypothesis"):
++                    return {"hypothesis": str(obj["hypothesis"]), "workflow": str(obj.get("workflow") or "")}
++            except json.JSONDecodeError:
++                pass
++        return {"hypothesis": s, "workflow": ""}
++
++    def workspace(self, task: Task, path: Path) -> None:
++        """Copies of the task's CSVs under `data/`, and nothing else."""
++        src = self._sources.get(task.id)
++        if src is None:
++            return
++        (path / "data").mkdir(parents=True, exist_ok=True)
++        for name in task.payload.get("files") or []:
++            shutil.copyfile(src / name, path / "data" / name)
++
++    def probes(self, task: Task) -> list[Probe]:
++        """A shell with the analysis interpreter first on PATH. No `run_python`:
++        it runs in a temp directory under the harness's interpreter, which has
++        neither the data nor pandas. The runner sets cwd to the workspace."""
++        path = f"{self.python.parent}{os.pathsep}{os.environ.get('PATH', '')}"
++        return [ShellProbe(env={"PATH": path}, timeout=float(self.opts.get("shell_timeout", 600.0)),
++                           sandbox=self.sandbox(task))]
++
++    def sandbox(self, task: Task) -> Sandbox | None:
++        """Under `isolate`: the venv and its base interpreter read-only. The
++        workspace joins as writable through the shell probe; nothing else exists."""
++        if not self.opts.get("isolate"):
++            return None
++        if not isolation.available():
++            raise RuntimeError(
++                "benchmark_opts.isolate is set but bubblewrap (`bwrap`) is not installed; "
++                "refusing to give the agent the host filesystem"
++            )
++        return Sandbox.of(read_only=[self.python.parent.parent, self.python.resolve().parent.parent])
++
++    # -- scoring: offline ----------------------------------------------------
++
++    async def score(self, task: Task, pred: Prediction, ctx: RunContext) -> Score:
++        """Records the answer for `harness/judge.py`; grades nothing."""
++        answer = pred.answer if isinstance(pred.answer, dict) else self.parse_answer(str(pred.answer or ""))
++        record = getattr(getattr(ctx, "tools", None), "record", None) or []
++        commands = [str((r.arguments or {}).get("command", "")) for r in record]
++        leaks = [c[:300] for c in commands if any(m in c for m in _LEAK_MARKERS)]
++        return Score(
++            task_id=task.id,
++            score=0.0,
++            metrics={"answered": float(bool(answer.get("hypothesis"))), "leak_suspect": float(bool(leaks)),
++                     "shell_calls": float(len(commands))},
++            detail={"graded": "offline: harness/judge.py", "hypothesis": answer.get("hypothesis", ""),
++                    "workflow": answer.get("workflow", ""), "leak_commands": leaks},
++        )
++
++    # -- setup -------------------------------------------------------------
++
++    def check(self) -> list[str]:
++        if not self.root.exists():
++            return [f"DiscoveryBench checkout not found: {self.root} (set benchmark_opts.root "
++                    "or $DISCOVERYBENCH_ROOT)"]
++        problems = []
++        if not (self.root / "eval" / "answer_key_real.csv").exists():
++            problems.append(f"answer key missing under {self.root}/eval")
++        missing = [s for s in self.splits if s != "test" and not (self.subsets_dir / f"{s}.jsonl").exists()]
++        if missing:
++            problems.append(f"subset files missing in {self.subsets_dir}: {missing}")
++        if not self.python.exists():
++            problems.append(f"analysis interpreter not found: {self.python} (set benchmark_opts.python)")
++        return problems
+diff --git a/sheldon/core/llm.py b/sheldon/core/llm.py
+index 7ad986a..b71a7c6 100644
+--- a/sheldon/core/llm.py
++++ b/sheldon/core/llm.py
+@@ -83,8 +83,9 @@ PRICING: dict[str, tuple[float, float]] = {
+     # Direct Anthropic.
+     "claude-opus-5": (5.00, 25.00),
+     "claude-opus-4-8": (5.00, 25.00),
+-    "claude-sonnet-5": (3.00, 15.00),
++    "claude-sonnet-5": (2.00, 10.00),
+     "claude-sonnet-4-6": (3.00, 15.00),
++    "claude-sonnet": (3.00, 15.00),  # Genie proxy alias, routes to claude-sonnet-4-6
+     "claude-haiku-4-5": (1.00, 5.00),
+     "claude-fable-5": (10.00, 50.00),
+ }

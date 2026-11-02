@@ -1,0 +1,6 @@
+[submodule "discoverybench"]
+	path = discoverybench
+	url = https://github.com/allenai/discoverybench.git
+[submodule "sheldon"]
+	path = sheldon
+	url = https://github.com/stanford-oval/sheldon.git
