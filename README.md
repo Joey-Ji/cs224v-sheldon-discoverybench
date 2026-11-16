@@ -4,10 +4,10 @@ Baselines (Claude Code, a no-data control, unmodified SHELDON) on the DiscoveryB
 
 ## Layout
 
-- `discoverybench/`, `sheldon/`: upstream repos as submodules.
+- `discoverybench/`, `sheldon/`, `insight-bench/`: upstream repos as submodules. InsightBench data issues and how the harness handles them are in [INSIGHTBENCH.md](INSIGHTBENCH.md).
 - `patches/sheldon-discoverybench.patch`: our DiscoveryBench benchmark adapter, experiment configs and pricing entries for SHELDON. Apply with `git -C sheldon apply ../patches/sheldon-discoverybench.patch`.
 - `harness/`: subset builder, agent runner, HMS judge, report and analysis scripts.
-- `subsets/`: `pilot10.jsonl` (one task per dataset), `main60.jsonl` (stratified, seed 224) and `smoke1.jsonl` (one-task smoke test).
+- `subsets/`: `pilot10.jsonl` (one task per dataset), `main60.jsonl` (stratified, seed 224) and `smoke1.jsonl` (one-task smoke test). InsightBench: `ib_full100.jsonl`, `ib_pilot10.jsonl`, `ib_smoke1.jsonl`.
 - `results/`: agent answers (`<system>.<tag>.jsonl`), judge scores (`*.scores.<judge>.jsonl`), logs and failure analyses.
 
 Full agent traces are kept outside the repo (shared separately).
