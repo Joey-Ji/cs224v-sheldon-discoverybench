@@ -4,3 +4,6 @@
 [submodule "sheldon"]
 	path = sheldon
 	url = https://github.com/stanford-oval/sheldon.git
+[submodule "insight-bench"]
+	path = insight-bench
+	url = https://github.com/ServiceNow/insight-bench.git
