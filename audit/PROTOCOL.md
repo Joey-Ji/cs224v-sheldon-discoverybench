@@ -163,3 +163,17 @@ with a note.
      - one primary analysis per type decides the verdict, and the others only set a fragile flag;
      - this replaces the 60% majority rule and the "fragile" verdict;
      - ill-posed golds are not tested.
+3. **2026-11-21, after the results (post hoc).**
+   - **Question raised in review:** is education spending as % of GNI the right measure?
+     `audit/metric_check.py` reruns the spending claims with spending in $ per person (share ×
+     GNI per capita).
+   - **Finding:** both spending claims reverse direction under the $-per-person measure. Neither
+     measure is a clean test:
+     - % of GNI has GNI as its denominator, which pushes results towards negative;
+     - $ per person has GNI as a factor, which pushes them towards positive. A shuffle test shows its
+       levels correlation is entirely built in.
+   - **Change:** these two claims are reported as **untestable (measure-dependent)**:
+     - `worldbank_education_gdp-1-0`, task verdict contradicted → untestable;
+     - link 1 of `worldbank_education_gdp_indicators-3-0`, reproduces → untestable.
+   - **Unchanged:** link 2 (labour force → GNI) does not involve spending, so that task stays
+     contradicted. The script's output in `results/audit/` is kept as originally produced.

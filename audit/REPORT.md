@@ -6,8 +6,10 @@ specs are in `specs/`. Each task's full results, with every analysis, estimate, 
 `.venv/bin/python audit/run_audit.py audit/specs/*.yaml --out results/audit`
 
 ## Summary
-**4 of 10 golds are supported by the data provided.** Of the other 6, 3 are contradicted, 2 are not
-supported, and 1 cannot be tested.
+**4 of 10 golds are supported by the data provided.** Of the other 6, 2 are contradicted, 2 are not
+supported, and 2 cannot be tested. This includes the post-hoc reclassification of
+worldbank_education_gdp-1-0 (Deviation 3 in the protocol); the script's raw output in `results/audit/`
+still shows its original verdict, contradicted.
 
 | Task | Stage 1 | Stage 2 verdict | Flags |
 |---|---|---|---|
@@ -18,8 +20,8 @@ supported, and 1 cannot be tested.
 | meta_regression_raw-3-2 | well-posed | unsupported | |
 | introduction_pathways_non-native_plants-1-0 | underspecified | unsupported | measure chosen by spec |
 | nls_incarceration-10-0 | well-posed | **contradicted** | fragile |
-| worldbank_education_gdp-1-0 | underspecified | **contradicted** | causal wording |
-| worldbank_education_gdp_indicators-3-0 | underspecified | **contradicted** | fragile, causal wording |
+| worldbank_education_gdp-1-0 | underspecified | **untestable** (measure-dependent; was contradicted) | causal wording |
+| worldbank_education_gdp_indicators-3-0 | underspecified | **contradicted** (link 2; link 1 measure-dependent) | causal wording |
 | worldbank_education_gdp-4-0 | **ill-posed** | not tested | causal wording |
 
 With 10 tasks, the share of failing golds is uncertain: 6 of 10 has a 95% interval of roughly 26–88%.
@@ -62,23 +64,30 @@ linear year trend for time series.
     1990 and 25% of Hispanic respondents in 1996. That jump looks like a processing artifact, such as
     missing values coded as 0, rather than real wealth. This is **unverified**. Either way, it is the
     data the agent is given.
-- **worldbank_education_gdp-1-0:** for Lower Middle Income countries, education spending (% of GNI)
-  is *negatively* related to GNI per capita (trend-adjusted β = −333, p < 10⁻⁴). Sub-Saharan Africa
-  can't be tested: there are only 5 years of GNI.
-- **worldbank_education_gdp_indicators-3-0:** the chain's first link and second link disagree.
-  - **Link 1, spending → labour force participation:** holds in Lower Middle Income countries
-    (β = 3.63, p < 10⁻⁵). It is not significant in Sub-Saharan Africa once the trend is removed
-    (p = 0.57). It is also flagged fragile in Lower Middle Income countries: there, differences and
-    lags show no effect.
+- **worldbank_education_gdp_indicators-3-0:** contradicted on link 2.
   - **Link 2, labour force participation → GNI per capita:** contradicted in Lower Middle Income
     countries (β = −115, p < 10⁻⁶). Participation falls while GNI rises.
+  - **Link 1, spending → labour force participation:** measure-dependent; see below.
 
-**Not tested:** worldbank_education_gdp-4-0. The gold is about labour productivity, which isn't in the
-data.
+**Untestable**
+- **worldbank_education_gdp-4-0:** ill-posed. The gold is about labour productivity, which isn't in
+  the data.
+- **worldbank_education_gdp-1-0:** the result depends on how spending is measured (Deviation 3,
+  `audit/metric_check.py`).
+  - With spending as % of GNI, it is *negatively* related to GNI per capita (β = −333, p < 10⁻⁴).
+  - With spending in $ per person, it is positive in all five analyses.
+  - Both measures have GNI built in, so neither is a clean test. Shuffling the yearly spending shares
+    leaves the $-per-person correlation unchanged (0.97), which shows it is built in.
+  - The paper's measure (% of government expenditure) is not in the data. Sub-Saharan Africa also has
+    only 5 years of GNI.
+- **Link 1 of worldbank_education_gdp_indicators-3-0:** the same reversal. Spending is positively
+  related to labour force participation as % of GNI (β = 3.63, p < 10⁻⁵), and negatively in $ per
+  person. The shuffled range for the $ correlation (−0.87 to −0.76) contains the observed −0.79.
 
 ## Observations
 - **Failures cluster by dataset.**
-  - All three World Bank golds fail, one at Stage 1 and two at Stage 2.
+  - All three World Bank golds fail. One is ill-posed, one can't be tested cleanly because of how
+    spending is measured, and one is contradicted.
   - The meta-regression golds mostly hold.
   - The two NLS golds split.
 - **The World Bank data swaps the paper's variables for others.** The metadata says the data was
