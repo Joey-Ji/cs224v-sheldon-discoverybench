@@ -2,108 +2,98 @@
 
 The method is in [PROTOCOL.md](PROTOCOL.md), Stage 1 is in [checklist.md](checklist.md), and the
 specs are in `specs/`. Each task's full results, with every analysis, estimate, p-value and n, are in
-`results/audit/<task_id>.json`. To reproduce:
-`.venv/bin/python audit/run_audit.py audit/specs/*.yaml --out results/audit`
+`results/audit/<task_id>.json`. [README.md](README.md) has the reproduction commands and their output.
 
 ## Summary
-**4 of 10 golds are supported by the data provided.** Of the other 6, 2 are contradicted, 2 are not
-supported, and 2 cannot be tested. This includes the post-hoc reclassification of
-worldbank_education_gdp-1-0 (Deviation 3 in the protocol); the script's raw output in `results/audit/`
-still shows its original verdict, contradicted.
+**5 of 10 golds can't be reached from the data provided, and each failure traces to how the data was
+prepared.** The audit does not show that any gold is wrong about its source study.
 
-| Task | Stage 1 | Stage 2 verdict | Flags |
-|---|---|---|---|
-| meta_regression-0-0 | well-posed | reproduces | |
-| meta_regression_raw-4-0 | well-posed | reproduces | |
-| meta_regression_raw-5-1 | well-posed | reproduces | |
-| nls_incarceration-11-0 | well-posed | reproduces | fragile |
-| meta_regression_raw-3-2 | well-posed | unsupported | |
-| introduction_pathways_non-native_plants-1-0 | underspecified | unsupported | measure chosen by spec |
-| nls_incarceration-10-0 | well-posed | **contradicted** | fragile |
-| worldbank_education_gdp-1-0 | underspecified | **untestable** (measure-dependent; was contradicted) | causal wording |
-| worldbank_education_gdp_indicators-3-0 | underspecified | **contradicted** (link 2; link 1 measure-dependent) | causal wording |
-| worldbank_education_gdp-4-0 | **ill-posed** | not tested | causal wording |
+The table gives the verdict from the pre-registered script and the reading after two post-hoc reviews
+(Deviations 3 and 4 in the protocol).
 
-With 10 tasks, the share of failing golds is uncertain: 6 of 10 has a 95% interval of roughly 26–88%.
-The result is still well beyond the bar set in the protocol, which was that all 10 should hold.
+| Task | Stage 1 | Script verdict | After review | Cause |
+|---|---|---|---|---|
+| meta_regression-0-0 | well-posed | reproduces | reproduces | |
+| meta_regression_raw-4-0 | well-posed | reproduces | reproduces | |
+| meta_regression_raw-5-1 | well-posed | reproduces | reproduces | |
+| nls_incarceration-11-0 | well-posed | reproduces (fragile) | reproduces | |
+| meta_regression_raw-3-2 | well-posed | unsupported | **weak pass** | spec used a wider subset than the gold |
+| introduction_pathways_non-native_plants-1-0 | underspecified | unsupported | unsupported | unstated definition or model |
+| nls_incarceration-10-0 | well-posed | contradicted | contradicted on the provided data | missing values coded as $0 |
+| worldbank_education_gdp-1-0 | underspecified | contradicted | untestable | spending measure contains GNI |
+| worldbank_education_gdp_indicators-3-0 | underspecified | contradicted | contradicted on the shipped variables | rate shipped in place of total |
+| worldbank_education_gdp-4-0 | ill-posed | not tested | untestable | variable not shipped |
+
+The 10 tasks come from 5 datasets and results cluster by dataset, so this is closer to 5 datasets
+examined than 10 independent samples. No failure rate for the benchmark should be read from it.
 
 ## Per task
 The primary analysis is a Spearman rank correlation for associations and a regression on X plus a
 linear year trend for time series.
 
-**Reproduces**
+### Pass
 - **meta_regression-0-0:** original effect sizes exceed replication effect sizes in both fields.
   - Psychology: ρ = 0.46, p < 10⁻⁷.
   - Experimental Economics: ρ = 0.33, p = 0.048.
 - **meta_regression_raw-4-0:** Economics replications have more authors than the originals
-  (ρ = 0.36, p = 0.03, n = 18 pairs).
+  (ρ = 0.36, p = 0.03, n = 18 pairs). The gold's means, 2.7 and 3.3, match the data (2.67 and 3.28).
 - **meta_regression_raw-5-1:** authors of original Psychology studies are more cited than replication
   authors (ρ = 0.48, p < 10⁻⁵⁹).
 - **nls_incarceration-11-0:** among the ever-jailed, men's median 1985 wealth is $1,000 against $0 for
-  women (ρ = 0.13, p = 0.02). It is flagged **fragile** because the mean-based checks find no
-  difference: the means are $7,989 vs $7,516. The gold's claim is about medians, so the claim holds,
-  but it rests on the medians.
+  women (ρ = 0.13, p = 0.02). The mean-based checks find no difference ($7,989 vs $7,516), but the
+  gold's claim is about medians.
+- **meta_regression_raw-3-2 (weak pass):**
+  - The gold's figures (Psychology 84, Economics 80) reproduce when "Psychology" means the RPP project
+    only: 84.4 vs 80.3. The spec had counted all Psychology projects, which gives 276.
+  - The gap is far from significant (p = 0.91). The gold says "tend to", so it is trivially true of
+    the sample but not evidence of a real difference.
 
-**Unsupported** (no significant relationship either way)
-- **meta_regression_raw-3-2:**
-  - Psychology originals do get more citations (median 75 vs 67.5), but the difference isn't
-    significant (ρ = 0.09, p = 0.31; only 18 Economics studies).
-  - The gold's Economics figure of 80 matches the data's mean exactly. Its Psychology figure of 84
-    doesn't match the data's mean of 276 or median of 75, so the gold may come from a different subset.
-- **introduction_pathways-1-0:** the correlation between the 2009 / 500 m urban measure and the share
-  of gardening-introduced plants is slightly negative and not significant (ρ = −0.11, p = 0.14). The
-  gold says positive. *Caveat:* this is 1 of 9 possible urban measures, chosen in the spec before any
-  analysis.
-
-**Contradicted**
-- **nls_incarceration-10-0:** white respondents' wealth exceeds Black respondents' in all three years,
-  and Hispanic respondents' in 1985 and 1990. **In 1996, however, white median wealth ($8,850) is
-  below Hispanic median wealth ($16,000)** (ρ = −0.03, p = 0.002).
-  - Mean wealth is still higher for white respondents, so this subset is flagged fragile.
-  - **Data observation:** 43% of white respondents have exactly $0 wealth in 1996, against 23% in
-    1990 and 25% of Hispanic respondents in 1996. That jump looks like a processing artifact, such as
-    missing values coded as 0, rather than real wealth. This is **unverified**. Either way, it is the
-    data the agent is given.
-- **worldbank_education_gdp_indicators-3-0:** contradicted on link 2.
-  - **Link 2, labour force participation → GNI per capita:** contradicted in Lower Middle Income
-    countries (β = −115, p < 10⁻⁶). Participation falls while GNI rises.
-  - **Link 1, spending → labour force participation:** measure-dependent; see below.
-
-**Untestable**
-- **worldbank_education_gdp-4-0:** ill-posed. The gold is about labour productivity, which isn't in
-  the data.
-- **worldbank_education_gdp-1-0:** the result depends on how spending is measured (Deviation 3,
-  `audit/metric_check.py`).
-  - With spending as % of GNI, it is *negatively* related to GNI per capita (β = −333, p < 10⁻⁴).
+### Fail
+- **introduction_pathways-1-0 (unsupported):**
+  - With the share of gardening plants among plots that have any non-native plants, none of the 9
+    urban measures gives a significant positive relationship (ρ from −0.13 to +0.02). A binomial
+    regression gives the same result.
+  - With the count of gardening plants over all 632 plots, all 9 measures are strongly positive
+    (ρ = 0.24 to 0.40).
+  - The gold says "proportion" and reports a coefficient of 0.22 from an unstated model.
+- **nls_incarceration-10-0 (contradicted on the provided data):**
+  - White respondents' wealth exceeds Black respondents' in all three years, and Hispanic respondents'
+    in 1985 and 1990. In 1996, the white median ($8,850) is below the Hispanic median ($16,000)
+    (ρ = −0.03, p = 0.002).
+  - **Cause:** in the benchmark's raw NLS file, 53% of white respondents have no 1996 wealth value,
+    against 32–33% of the other groups. In the processed file, 43% of white respondents have exactly
+    $0. On the raw file's non-missing values the gold holds ($42,600 vs $9,800).
+  - The two files define wealth differently, so only the missing-value pattern is compared.
+- **worldbank_education_gdp_indicators-3-0 (contradicted on the shipped variables):**
+  - **Link 2, labour force → GNI per capita:** the participation rate falls while GNI rises
+    (β = −115, p < 10⁻⁶, Lower Middle Income countries). The gold and the metadata refer to total
+    labour force, which isn't shipped, so this tests a substitute.
+  - **Link 1, spending → labour force:** positive with spending as % of GNI (β = 3.63, p < 10⁻⁵) and
+    negative with spending in $ per person. See the next task.
+- **worldbank_education_gdp-1-0 (untestable):**
+  - With spending as % of GNI, it is negatively related to GNI per capita (β = −333, p < 10⁻⁴).
   - With spending in $ per person, it is positive in all five analyses.
-  - Both measures have GNI built in, so neither is a clean test. Shuffling the yearly spending shares
-    leaves the $-per-person correlation unchanged (0.97), which shows it is built in.
-  - The paper's measure (% of government expenditure) is not in the data. Sub-Saharan Africa also has
-    only 5 years of GNI.
-- **Link 1 of worldbank_education_gdp_indicators-3-0:** the same reversal. Spending is positively
-  related to labour force participation as % of GNI (β = 3.63, p < 10⁻⁵), and negatively in $ per
-  person. The shuffled range for the $ correlation (−0.87 to −0.76) contains the observed −0.79.
+  - Both measures have GNI built in. Shuffling the yearly spending shares leaves the $-per-person
+    correlation unchanged (0.97).
+  - Sub-Saharan Africa has only 5 years of GNI.
+- **worldbank_education_gdp-4-0 (untestable):** the gold is about labour productivity, which isn't in
+  the data.
 
 ## Observations
-- **Failures cluster by dataset.**
-  - All three World Bank golds fail. One is ill-posed, one can't be tested cleanly because of how
-    spending is measured, and one is contradicted.
-  - The meta-regression golds mostly hold.
-  - The two NLS golds split.
-- **The World Bank data swaps the paper's variables for others.** The metadata says the data was
-  "created based on the information provided in the paper". It names the paper's variables as
-  education spending as % of total government expenditure, GDP per capita and total labour force.
-  The shipped data instead has spending as % of GNI, GNI per capita and labour force participation
-  rate. The golds may describe the paper's results on the original variables. This is not tested here.
-- **Some golds' numbers match the data and others don't.** For example, the Economics citation mean
-  matches exactly while the Psychology one doesn't. That suggests the golds were computed on
-  particular subsets or with particular processing that the benchmark doesn't document.
+- **The World Bank data substitutes the paper's variables.** The metadata says the data was "created
+  based on the information provided in the paper" and names the paper's variables as spending as % of
+  government expenditure, GDP per capita and total labour force. The shipped data has spending as % of
+  GNI, GNI per capita and labour force participation rate. All three World Bank failures follow from
+  these substitutions.
+- **Golds appear to be computed on subsets or processing the benchmark doesn't document.** Examples
+  are the RPP-only citation figure and the 1996 wealth composite.
+- **Well-posed golds on author-released data mostly hold.** All 4 meta-regression golds pass.
 
 ## Limitations
-- "Contradicted" means **not supported by the data provided**. It does not mean the source study was
-  wrong.
+- The audit compares golds with the provided data. It can't say whether a source study was right.
 - How each gold was derived is not published.
-- Choices made in the specs, such as which urban measure, GNI for GDP, and the controls, are recorded in
-  the specs. A different choice could change a verdict.
+- The follow-up checks (`metric_check.py`, `followup_checks.py`) were chosen after seeing results.
+- The time-series regressions don't correct for autocorrelation, so their p-values are optimistic.
 - Blinding was partial: the World Bank tasks had been examined before this audit.
-- 10 tasks, and only directional golds.
+- Which golds counted as directional was one reader's judgement.
+- 10 tasks from 5 datasets, and only directional golds.

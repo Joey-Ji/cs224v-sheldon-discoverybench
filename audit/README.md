@@ -1,54 +1,62 @@
-# DiscoveryBench gold audit: what failed
+# DiscoveryBench gold audit: summary
 
 We checked whether 10 DiscoveryBench gold hypotheses are supported by the data the agent is given.
-**6 of 10 are not:**
-- 2 are contradicted by the data;
-- 2 show no significant relationship;
-- 2 can't be tested with the data provided.
 
-The method is in [PROTOCOL.md](PROTOCOL.md) and the full results are in [REPORT.md](REPORT.md).
+**Finding: 5 of 10 golds can't be reached from the provided data, and in each case the cause is how
+the data was prepared, not a gold that is wrong about the source study.** An agent that analyses the
+provided data faithfully is marked wrong on these tasks.
+
+| Task | Result | Cause |
+|---|---|---|
+| worldbank_education_gdp-4-0 | untestable | the gold's variable was never shipped |
+| worldbank_education_gdp-1-0 | untestable | spending shipped as % of GNI, not the paper's measure |
+| worldbank_education_gdp_indicators-3-0 | contradicted on the shipped variables | participation rate shipped in place of total labour force |
+| nls_incarceration-10-0 | contradicted in 1996 | missing wealth values coded as $0 |
+| introduction_pathways_non-native_plants-1-0 | unsupported | depends on an unstated definition or model |
+| meta_regression_raw-3-2 | passes, weakly | numbers reproduce; the difference is trivial |
+| meta_regression-0-0, meta_regression_raw-4-0, meta_regression_raw-5-1, nls_incarceration-11-0 | pass | |
+
+The method is in [PROTOCOL.md](PROTOCOL.md) and the full results are in [REPORT.md](REPORT.md). The
+original verdicts came from a script with rules fixed in advance. Two later reviews changed how
+some are read; these are recorded as Deviations 3 and 4 in the protocol.
 
 ## Reproduce
 ```
 git submodule update --init discoverybench
 python3.12 -m venv .venv && .venv/bin/pip install pandas numpy scipy statsmodels pyyaml pytest
 .venv/bin/python -m pytest -q audit/tests                                       # script checks
-.venv/bin/python audit/run_audit.py audit/specs/*.yaml --out results/audit      # full audit
+.venv/bin/python audit/run_audit.py audit/specs/*.yaml --out results/audit      # pre-registered audit
+.venv/bin/python audit/metric_check.py                                          # cases 2 and 3
+.venv/bin/python audit/followup_checks.py                                       # cases 4, 5 and 6
 ```
-Each case below also has a short check you can run on its own, followed by its output. Set the data
-path first: `D=discoverybench/discoverybench/real/test`.
+In `run_audit.py` output, `supp`/`cont`/`neut` mean an analysis supports the gold, contradicts it, or
+found nothing significant. The first analysis listed decides the verdict.
 
-How to read the `run_audit.py` output: `supp`/`cont`/`neut` mean an analysis supports the gold,
-contradicts it, or found nothing significant. The first analysis listed is the one that decides the
-verdict.
+## The five failures
 
-## Failures
-
-### 1. worldbank_education_gdp-4-0: the gold's variable isn't in the data (untestable)
+### 1. worldbank_education_gdp-4-0: the gold's variable isn't in the data
 - **Gold:** "As labor productivity increases, it positively impacts … growth of exports."
-- **What's wrong:** there is no labour-productivity series in the data.
+- **What's wrong:** there is no labour-productivity series. The data has these 6 series:
 ```
-.venv/bin/python -c "import pandas as pd; print(pd.read_csv('$D/worldbank_education_gdp/worldbank_education_gdp.csv')['Series Name'].dropna().unique().tolist())"
+.venv/bin/python -c "import pandas as pd; print(pd.read_csv('discoverybench/discoverybench/real/test/worldbank_education_gdp/worldbank_education_gdp.csv')['Series Name'].dropna().unique().tolist())"
 ```
 ```
 ['GNI per capita (constant 2015 USdollar)', 'Adjusted savings: education expenditure (percentage of GNI)',
  'Exports of goods and services (annual percentage growth)', 'School enrollment, primary (percentage gross)',
- 'School enrollment, secondary (percentage gross)', 'Labor force participation rate, total (percentage of total population ages 15+) (modeled ILO estimate)']
+ 'School enrollment, secondary (percentage gross)',
+ 'Labor force participation rate, total (percentage of total population ages 15+) (modeled ILO estimate)']
 ```
 (Output wrapped across lines.)
 
-### 2. worldbank_education_gdp-1-0: the answer depends on how spending is measured (untestable)
+### 2. worldbank_education_gdp-1-0: the answer depends on how spending is measured
 - **Gold:** education expenditure has a positive relationship with per capita GDP.
 - **What's wrong:** the result flips with the spending measure, and both available measures have GNI
   built in.
   - **% of GNI** (the shipped measure) divides by GNI, which pushes the result negative.
   - **$ per person** multiplies by GNI, which pushes it positive. Shuffling the yearly spending shares
     still gives a 0.97 correlation, so that correlation is built in.
-  - The paper's measure, % of government expenditure, isn't in the data.
-- The data also has GNI, not GDP.
-```
-.venv/bin/python audit/metric_check.py
-```
+  - The metadata says the paper used % of government expenditure, which isn't in the data.
+- Output of `audit/metric_check.py` (first block):
 ```
 worldbank_education_gdp-1-0: spending -> gni_pc, LMC, 1975-2015
   % of GNI      trend cont (p=4e-05)  levels cont (p=0.001)  differences neut (p=0.6)  lag5 cont (p=0.009)  lag10 neut (p=0.7)
@@ -56,12 +64,14 @@ worldbank_education_gdp-1-0: spending -> gni_pc, LMC, 1975-2015
   levels r($ per person, gni_pc) = 0.97; with shares shuffled: 95% range 0.95 to 0.98
 ```
 
-### 3. worldbank_education_gdp_indicators-3-0: the second link runs backwards (contradicted)
+### 3. worldbank_education_gdp_indicators-3-0: a rate was shipped in place of a total
 - **Gold:** spending → larger labour force → higher per capita GDP.
-- **Link 2 (labour force participation → GNI per capita):** reversed. Participation *falls* from 57.1%
-  to 55.5% between 1991 and 2015 while GNI per capita doubles (β = −115, p < 10⁻⁶).
-- **Link 1 (spending → participation):** reverses with the spending measure, as in case 2, so it can't
-  be tested cleanly. The second block of `metric_check.py` output shows this.
+- **Link 2 (labour force → GNI per capita):** on the shipped data it runs backwards. The participation
+  *rate* falls from 57.1% to 55.5% between 1991 and 2015 while GNI per capita doubles.
+- **Why that isn't a fair test:** the gold says "labor force" and the metadata says the paper used
+  *total* labour force. The total very likely rose with population, but neither it nor population is
+  in the data, so the gold's version can't be checked.
+- **Link 1 (spending → labour force):** flips with the spending measure, as in case 2.
 ```
 .venv/bin/python audit/run_audit.py audit/specs/worldbank_education_gdp_indicators-3-0.yaml --out /tmp/a
 ```
@@ -71,64 +81,61 @@ worldbank_education_gdp-1-0: spending -> gni_pc, LMC, 1975-2015
 ```
 (SSF is Sub-Saharan Africa, which has only 5 years of GNI. The link 1 rows are omitted here.)
 
-### 4. nls_incarceration-10-0: fails in 1996 (contradicted)
+### 4. nls_incarceration-10-0: missing values were coded as $0
 - **Gold:** "1985 onwards, white individuals have a significantly higher median wealth compared to
   black and Hispanic individuals."
-- **Data:** true in 1985 and 1990. **In 1996, the white median ($8,850) is below the Hispanic median
-  ($16,000).**
-- **Possible cause (unverified):** 43% of white respondents have exactly $0 in 1996, against 23% in
-  1990. That jump suggests missing values were coded as 0.
+- **Provided (processed) data:** true in 1985 and 1990, but in 1996 the white median ($8,850) is below
+  the Hispanic median ($16,000).
+- **Cause:** the benchmark's raw NLS file, shipped with a sibling task, has no 1996 wealth value for
+  53% of white respondents. In the processed file, 43% of white respondents have exactly $0. On the
+  raw file's non-missing values the gold holds: white $42,600 vs Hispanic $9,800.
+- **Caveat:** the two files measure wealth differently (net wealth vs a sum of five asset variables),
+  so their medians aren't directly comparable. The missing-value pattern is what matters.
+- Output of `audit/followup_checks.py` (block 2):
 ```
-.venv/bin/python -c "import pandas as pd; d=pd.read_csv('$D/nls_incarceration/nls_incarceration_processed.csv'); print(d.groupby('race').composite_wealth_1996.agg(median='median', share_zero=lambda s: round((s==0).mean(),2)))"
-```
-```
-          median  share_zero
-race
-black     4000.0        0.34
-hipanic  16000.0        0.25
-white     8850.0        0.43
+          raw: share missing  raw: median (non-missing)  processed: share == 0  processed: median
+black                   0.33                     2562.5                   0.34             4000.0
+hispanic                0.32                     9800.0                   0.25            16000.0
+white                   0.53                    42600.0                   0.43             8850.0
 ```
 
-### 5. introduction_pathways_non-native_plants-1-0: no positive relationship (unsupported)
-- **Gold:** urban land use is positively related to the share of gardening-introduced plants
+### 5. introduction_pathways_non-native_plants-1-0: holds for counts, not for the proportion
+- **Gold:** urban land use is positively related to the *proportion* of gardening-introduced plants
   (coefficient 0.22).
-- **Data:** slightly negative and not significant (ρ = −0.11, p = 0.14, 191 plots).
-- **Caveat:** the data has 9 urban measures and the gold doesn't say which it used. We used 2009 at
-  500 m, chosen before running any analysis.
+- **Data:** with the proportion among plots that have any non-native plants, no urban measure gives a
+  significant positive relationship. With the *count* of gardening plants across all plots, all 9
+  measures are strongly positive.
+- **What's wrong:** the gold doesn't say which urban measure, which definition or which model the
+  0.22 comes from, and the result depends on it.
+- Output of `audit/followup_checks.py` (block 3, 3 of the 9 rows; the other 6 show the same pattern):
 ```
-.venv/bin/python audit/run_audit.py audit/specs/introduction_pathways_non-native_plants-1-0.yaml --out /tmp/a
-```
-```
-introduction_pathways_non-native_plants-1-0    unsupported
-    urban_gardening          all                      unsupported  spearman=neut pearson=neut ols_controls=skip logs=skip trimmed=neut
+   measure            proportion, non-empty plots (n=191)   count, all plots (n=632)
+   urban.2009.50m     rho=-0.06 p=0.45                     rho=+0.32 p=6e-17
+   urban.2009.500m    rho=-0.11 p=0.14                     rho=+0.40 p=5e-25
+   urban.2009.1000m   rho=-0.13 p=0.08                     rho=+0.38 p=1e-22
 ```
 
-### 6. meta_regression_raw-3-2: difference not distinguishable from chance (unsupported)
+## A weak pass: meta_regression_raw-3-2
 - **Gold:** original Psychology studies receive more citations than Experimental Economics ones
   (84 vs 80).
-- **Data:** the direction matches (median 75 vs 67.5), but it isn't significant (p = 0.31; only 18
-  Economics studies).
-- **Numbers don't match:** the gold's Economics figure (80) matches the data's mean, but its Psychology
-  figure (84) matches neither the mean (276) nor the median (75).
+- **Data:** the gold's numbers reproduce if "Psychology" means the RPP project only. The 4-citation gap
+  is far from significant (p = 0.91), but the gold says "tend to", not "significantly".
+- The pre-registered script rated this "unsupported" because its spec counted all Psychology projects.
+- Output of `audit/followup_checks.py` (block 1):
 ```
-.venv/bin/python -c "import pandas as pd; d=pd.read_csv('$D/meta_regression_raw/meta-regression_study_data_heterogeneity_in_replication_projects.csv').drop_duplicates('title'); print(d.assign(field=d.discipline.map(lambda v: 'Economics' if v=='Economics' else 'Psychology')).groupby('field').citations.agg(['mean','median','count']).round(1))"
+   Economics (project ee)                     80.3  n=18
+   Psychology, RPP project only               84.4  n=97
+   Psychology, all projects, one per study   276.1  n=117
+   RPP vs Economics: Mann-Whitney p=0.91
 ```
-```
-             mean  median  count
-field
-Economics    80.3    67.5     18
-Psychology  276.1    75.0    117
-```
-
-## Passed
-meta_regression-0-0, meta_regression_raw-4-0, meta_regression_raw-5-1, nls_incarceration-11-0.
-nls_incarceration-11-0 holds on medians but not on means.
 
 ## Read with care
-- "Failed" means **not supported by the provided data**. It does not mean the original study was
-  wrong.
-- For the World Bank tasks, the metadata says the data was rebuilt "based on the information provided
-  in the paper", with different variables from the paper's.
-- Case 2 and link 1 of case 3 were reclassified after review (Deviation 3 in the protocol). The raw
-  script output in `results/audit/` still shows their original verdicts.
-- This covers 10 tasks, and only golds that claim a direction.
+- **The golds may be correct about their source studies.** The audit shows a mismatch between the
+  golds and the data given to agents.
+- **The 10 tasks come from only 5 datasets,** and results cluster by dataset: all 3 World Bank tasks
+  fail and all 4 meta-regression tasks pass. Treat this as 5 datasets examined, not 10 independent
+  samples.
+- **Only golds that claim a direction were audited.**
+- **The follow-up checks were done after seeing the results,** so they explain verdicts but weren't
+  fixed in advance. The raw script output in `results/audit/` still shows the original verdicts.
+- **Time-series p-values are optimistic,** because the regressions don't correct for autocorrelation.

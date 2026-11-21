@@ -177,3 +177,20 @@ with a note.
      - link 1 of `worldbank_education_gdp_indicators-3-0`, reproduces → untestable.
    - **Unchanged:** link 2 (labour force → GNI) does not involve spending, so that task stays
      contradicted. The script's output in `results/audit/` is kept as originally produced.
+4. **2026-11-21, after the results (post hoc): review of the audit.** The checks are in
+   `audit/followup_checks.py`.
+   - **`meta_regression_raw-3-2`, unsupported → weak pass.** The gold's Psychology figure (84) is the
+     mean for the RPP project only. The spec had defined Psychology as all Social and Cognitive
+     studies. Under the gold's reading its numbers reproduce, though the difference is not
+     significant.
+   - **`nls_incarceration-10-0`, cause identified.** The raw NLS file has no 1996 wealth value for 53%
+     of white respondents, and the processed file has $0 for 43% of them. The verdict on the provided
+     data is unchanged.
+   - **`worldbank_education_gdp_indicators-3-0`, link 2.** The shipped participation rate stands in
+     for the paper's total labour force, so "contradicted" applies to the shipped variable only.
+   - **`introduction_pathways_non-native_plants-1-0`.** All 9 urban measures were checked: none is
+     positive for the proportion, and all are positive for the count. The verdict is unchanged.
+   - **Interpretation:** each failure traces to data preparation. The audit shows a mismatch between
+     golds and provided data, not that golds are wrong about their source studies.
+   - **Independence:** the 10 tasks come from 5 datasets, so no benchmark-wide failure rate is
+     reported.
