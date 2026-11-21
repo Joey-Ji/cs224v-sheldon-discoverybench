@@ -1,0 +1,31 @@
+task_id: nls_incarceration-10-0
+type: association
+gold: >-
+  1985 onwards, white individuals have a significantly higher median wealth compared to black and
+  Hispanic individuals.
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/nls_incarceration/nls_incarceration_processed.csv
+  derive:
+    is_white: "race == 'white'"
+  y_by_subset:                  # each year is a subset with its own wealth column
+    "1985": composite_wealth_1985
+    "1990": composite_wealth_1990
+    "1996": composite_wealth_1996
+claims:
+  - id: white_gt_black
+    filter: "race in ['white', 'black']"
+    x: is_white
+    y: wealth
+    direction: positive
+    controls: [sex]
+  - id: white_gt_hispanic
+    filter: "race in ['white', 'hipanic']"   # spelling as in the data
+    x: is_white
+    y: wealth
+    direction: positive
+    controls: [sex]
+notes:
+  - The claim is about medians; the rank-based analysis (Spearman) is the closest match.
+  - Wealth can be negative, so the log analysis is not applicable.

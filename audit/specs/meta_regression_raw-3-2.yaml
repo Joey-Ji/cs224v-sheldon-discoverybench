@@ -1,0 +1,21 @@
+task_id: meta_regression_raw-3-2
+type: association
+gold: >-
+  Original studies in Psychology tend to receive more citations compared to those in Experimental
+  Economics. (Stated numbers not tested.)
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/meta_regression_raw/meta-regression_study_data_heterogeneity_in_replication_projects.csv
+  dedupe: title                 # one row per original study; Many Labs repeats each original per lab
+  derive:
+    is_psychology: "discipline.isin(['Social', 'Cognitive'])"
+claims:
+  - id: psychology_gt_economics
+    x: is_psychology
+    y: citations
+    direction: positive
+    controls: []
+notes:
+  - Psychology = disciplines Social and Cognitive; Economics = Economics.
+  - citations are the original study's citations, so studies are counted once each.

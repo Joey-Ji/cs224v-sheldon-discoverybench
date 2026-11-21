@@ -1,0 +1,26 @@
+task_id: meta_regression-0-0
+type: association
+gold: >-
+  The effect size estimates tend to be larger in original studies compared to replication studies across
+  both the Experimental Economics and Psychology domains. (Stated means not tested.)
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/meta_regression/meta-regression_joined_data_heterogeneity_in_replication_projects.csv
+  stack:                        # one row per study -> two rows: original and replication
+    y: fisher_z
+    x: is_original
+    from:
+      - {column: fiso, value: 1}
+      - {column: fisr, value: 0}
+  subset_column: project.x
+  subsets: [Psychology, Experimental Economics]
+claims:
+  - id: original_gt_replication
+    x: is_original
+    y: fisher_z
+    direction: positive
+    controls: []
+notes:
+  - Effect sizes are on the Fisher-z scale (fiso, fisr). Replication values can be negative, so the log
+    analysis is not applicable.

@@ -1,0 +1,21 @@
+task_id: nls_incarceration-11-0
+type: association
+gold: >-
+  Gender disparities exist in median wealth in 1985 among individuals who were ever incarcerated, with
+  males having higher median wealth than females.
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/nls_incarceration/nls_incarceration_processed.csv
+  filter: "ever_jailed == 1"
+  derive:
+    is_male: "sex == 'male'"
+claims:
+  - id: male_gt_female
+    x: is_male
+    y: composite_wealth_1985
+    direction: positive
+    controls: [race]
+notes:
+  - 289 ever-jailed respondents, of whom 37 are female.
+  - Wealth can be negative, so the log analysis is not applicable.

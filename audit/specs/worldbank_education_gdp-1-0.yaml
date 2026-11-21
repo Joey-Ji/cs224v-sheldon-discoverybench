@@ -1,0 +1,21 @@
+task_id: worldbank_education_gdp-1-0
+type: time_series
+gold: >-
+  There is a positive relationship between education expenditure and per capita GDP across developing
+  countries, implying that increases in education spending lead to higher economic output per capita.
+causal_wording: true            # "lead to"
+data:
+  source: worldbank             # one row per (country group, series), one column per year
+  files: [discoverybench/discoverybench/real/test/worldbank_education_gdp/worldbank_education_gdp.csv]
+  series:                       # name used below -> World Bank series code
+    edu_exp: NY.ADJ.AEDU.GN.ZS  # education expenditure, % of GNI
+    gni_pc: NY.GNP.PCAP.KD      # GNI per capita, constant 2015 US$
+  subsets: [SSF, LMC]           # Country Code: Sub-Saharan Africa, Lower Middle Income
+claims:
+  - id: spending_gdp
+    x: edu_exp
+    y: gni_pc
+    direction: positive
+notes:
+  - Gold says GDP; the data has GNI per capita, the closest series.
+  - SSF has GNI for 2011-2015 only (n=5), so SSF analyses will be skipped; LMC has 1975-2015.

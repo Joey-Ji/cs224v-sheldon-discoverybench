@@ -1,0 +1,24 @@
+task_id: meta_regression_raw-4-0
+type: association
+gold: >-
+  Studies in the field of Experimental Economics tend to have a slightly higher number of authors for the
+  replication studies compared to the original studies. (Stated means not tested.)
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/meta_regression_raw/meta-regression_study_data_heterogeneity_in_replication_projects.csv
+  filter: "discipline == 'Economics'"
+  stack:
+    y: n_authors
+    x: is_replication
+    from:
+      - {column: n_authors.o, value: 0}
+      - {column: n_authors.r, value: 1}
+claims:
+  - id: replication_gt_original
+    x: is_replication
+    y: n_authors
+    direction: positive
+    controls: []
+notes:
+  - 18 Economics studies, one replication each.

@@ -1,0 +1,24 @@
+task_id: meta_regression_raw-5-1
+type: association
+gold: >-
+  Authors of original studies in Psychology tend to have higher citation metrics compared to authors of
+  replication studies. (Stated averages and maxima not tested.)
+causal_wording: false
+data:
+  source: table
+  file: discoverybench/discoverybench/real/test/meta_regression_raw/meta-regression_study_data_heterogeneity_in_replication_projects.csv
+  filter: "discipline.isin(['Social', 'Cognitive'])"
+  stack:
+    y: author_citations_avg
+    x: is_original
+    from:
+      - {column: author_citations_avg.o, value: 1, dedupe: title}   # each original study once
+      - {column: author_citations_avg.r, value: 0}                  # each replication (lab) once
+claims:
+  - id: original_gt_replication
+    x: is_original
+    y: author_citations_avg
+    direction: positive
+    controls: []
+notes:
+  - Uses average author citations; the gold also mentions maxima, which are not tested.

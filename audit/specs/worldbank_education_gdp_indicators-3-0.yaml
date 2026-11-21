@@ -1,0 +1,25 @@
+task_id: worldbank_education_gdp_indicators-3-0
+type: time_series
+gold: >-
+  An increase in education expenditure significantly enhances human capital, as proxied by increases in
+  the labor force, which in turn contributes to an increase in per capita GDP.
+causal_wording: true            # "enhances", "contributes to"
+data:
+  source: worldbank             # here one file per series, one row per country group
+  series:
+    edu_exp: discoverybench/discoverybench/real/test/worldbank_education_gdp_indicators/Adjusted_savings_education_expenditure_percentage_of_GNI.csv
+    lfp: discoverybench/discoverybench/real/test/worldbank_education_gdp_indicators/Labor_force_participation_rate_total_percentage_of_total_population_ages_15+_modeled_ILO_estimate.csv
+    gni_pc: discoverybench/discoverybench/real/test/worldbank_education_gdp_indicators/GNI_per_capita_constant_2015_USdollar.csv
+  subsets: [SSF, LMC]
+claims:
+  - id: link1_spending_labour
+    x: edu_exp
+    y: lfp
+    direction: positive
+  - id: link2_labour_gdp
+    x: lfp
+    y: gni_pc
+    direction: positive
+notes:
+  - The only labour series is the labour force participation rate (% of population 15+), 1991-2015.
+  - Gold says GDP; the data has GNI per capita. SSF GNI covers 2011-2015 only, so SSF link 2 is skipped.
