@@ -1,0 +1,267 @@
+{
+ "task_id": "nls_incarceration-10-0",
+ "type": "association",
+ "verdict": "contradicted",
+ "fragile": true,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "white_gt_black",
+   "verdict": "reproduces",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "1985",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.21912762354563234,
+       "p": 3.378899293600555e-110,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.09350634519966945,
+       "p": 4.4115053172384166e-21,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 21060.392344683343,
+       "p": 4.3091749122501616e-21,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 14552.244348467057,
+       "p": 1.623850107620497e-67,
+       "n": 9908,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "1990",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.22188456429361617,
+       "p": 5.220696552204377e-113,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.13203007936973227,
+       "p": 1.477906279136843e-40,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 65354.903894396746,
+       "p": 1.419890474427738e-40,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 47630.990777593965,
+       "p": 1.737444203809809e-94,
+       "n": 9910,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "1996",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.09487262176316175,
+       "p": 1.1703770960820257e-21,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.13901107511192531,
+       "p": 8.237862891282749e-45,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 83434.9290362647,
+       "p": 8.485761028730413e-45,
+       "n": 10112,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 61482.451432412694,
+       "p": 1.309063315834986e-65,
+       "n": 9908,
+       "outcome": "supports"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "white_gt_hispanic",
+   "verdict": "contradicted",
+   "fragile": true,
+   "subsets": [
+    {
+     "subset": "1985",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.07002410240637258,
+       "p": 2.924744687182313e-11,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.04577708532303549,
+       "p": 1.396124212233551e-05,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 11979.673278398555,
+       "p": 1.3439761186748176e-05,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 6259.154256882795,
+       "p": 2.6230752191939925e-08,
+       "n": 8820,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "1990",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.08155364956325285,
+       "p": 9.284300956606968e-15,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.05410961474118192,
+       "p": 2.8014267755929876e-07,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 32046.913532676594,
+       "p": 2.6637165245916013e-07,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 20143.434513372136,
+       "p": 2.4877974508026174e-10,
+       "n": 8822,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "1996",
+     "verdict": "contradicted",
+     "fragile": true,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": -0.03275708778027906,
+       "p": 0.0018835004994286794,
+       "n": 9000,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.05338502158097199,
+       "p": 4.031635641981085e-07,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 37588.19684179634,
+       "p": 4.0993059967281317e-07,
+       "n": 9000,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 16132.333601683438,
+       "p": 0.0009510888884758153,
+       "n": 8820,
+       "outcome": "supports"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "The claim is about medians; the rank-based analysis (Spearman) is the closest match.",
+  "Wealth can be negative, so the log analysis is not applicable."
+ ]
+}

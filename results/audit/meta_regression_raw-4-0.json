@@ -1,0 +1,57 @@
+{
+ "task_id": "meta_regression_raw-4-0",
+ "type": "association",
+ "verdict": "reproduces",
+ "fragile": false,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "replication_gt_original",
+   "verdict": "reproduces",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "all",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.3572948005052482,
+       "p": 0.03241210073823377,
+       "n": 36,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.3668705402807885,
+       "p": 0.027741633893277245,
+       "n": 36,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 0.5098039215686265,
+       "p": 0.05212564408175777,
+       "n": 35,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "18 Economics studies, one replication each."
+ ]
+}

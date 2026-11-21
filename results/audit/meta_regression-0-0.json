@@ -1,0 +1,95 @@
+{
+ "task_id": "meta_regression-0-0",
+ "type": "association",
+ "verdict": "reproduces",
+ "fragile": false,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "original_gt_replication",
+   "verdict": "reproduces",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "Psychology",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.4637406721751358,
+       "p": 1.301800085823936e-08,
+       "n": 136,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.3930086077991795,
+       "p": 2.2145878636764427e-06,
+       "n": 136,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 0.2520122119359604,
+       "p": 3.4539857382150186e-07,
+       "n": 132,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "Experimental Economics",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.3315697663215239,
+       "p": 0.04821237339076516,
+       "n": 36,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.3916504054645664,
+       "p": 0.01816636984144175,
+       "n": 36,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 0.20173391313509526,
+       "p": 0.05751702423322931,
+       "n": 34,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Effect sizes are on the Fisher-z scale (fiso, fisr). Replication values can be negative, so the log analysis is not applicable."
+ ]
+}

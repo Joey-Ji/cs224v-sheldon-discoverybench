@@ -1,0 +1,60 @@
+{
+ "task_id": "nls_incarceration-11-0",
+ "type": "association",
+ "verdict": "reproduces",
+ "fragile": true,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "male_gt_female",
+   "verdict": "reproduces",
+   "fragile": true,
+   "subsets": [
+    {
+     "subset": "all",
+     "verdict": "reproduces",
+     "fragile": true,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.1333234294638744,
+       "p": 0.0234021776958081,
+       "n": 289,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.006240443834873756,
+       "p": 0.9158768722930485,
+       "n": 289,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "ols_controls",
+       "estimate": 1338.3808165585194,
+       "p": 0.763544788048614,
+       "n": 289,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 2861.8320904850234,
+       "p": 0.2991390559842149,
+       "n": 284,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "289 ever-jailed respondents, of whom 37 are female.",
+  "Wealth can be negative, so the log analysis is not applicable."
+ ]
+}

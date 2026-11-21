@@ -1,0 +1,94 @@
+{
+ "task_id": "worldbank_education_gdp-1-0",
+ "type": "time_series",
+ "verdict": "contradicted",
+ "fragile": false,
+ "causal_wording": true,
+ "claims": [
+  {
+   "claim": "spending_gdp",
+   "verdict": "contradicted",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "SSF",
+     "verdict": "untestable",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "outcome": "skipped",
+       "reason": "n=5 < 10"
+      },
+      {
+       "analysis": "levels",
+       "outcome": "skipped",
+       "reason": "n=5 < 10"
+      },
+      {
+       "analysis": "differences",
+       "outcome": "skipped",
+       "reason": "n=4 < 10"
+      },
+      {
+       "analysis": "lag5",
+       "outcome": "skipped",
+       "reason": "n=0 < 10"
+      },
+      {
+       "analysis": "lag10",
+       "outcome": "skipped",
+       "reason": "n=0 < 10"
+      }
+     ]
+    },
+    {
+     "subset": "LMC",
+     "verdict": "contradicted",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "estimate": -332.87738378598794,
+       "p": 3.882029915249061e-05,
+       "n": 41,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "levels",
+       "estimate": -0.480538161583764,
+       "p": 0.0014729600618058857,
+       "n": 41,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "differences",
+       "estimate": 0.07876056406367796,
+       "p": 0.6290377952070191,
+       "n": 40,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag5",
+       "estimate": -205.25100242408587,
+       "p": 0.008643336461092919,
+       "n": 36,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "lag10",
+       "estimate": -27.14139842908253,
+       "p": 0.7321772659620277,
+       "n": 31,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Gold says GDP; the data has GNI per capita, the closest series.",
+  "SSF has GNI for 2011-2015 only (n=5), so SSF analyses will be skipped; LMC has 1975-2015."
+ ]
+}

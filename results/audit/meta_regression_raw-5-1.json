@@ -1,0 +1,57 @@
+{
+ "task_id": "meta_regression_raw-5-1",
+ "type": "association",
+ "verdict": "reproduces",
+ "fragile": false,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "original_gt_replication",
+   "verdict": "reproduces",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "all",
+     "verdict": "reproduces",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.47905638021566643,
+       "p": 5.545228334508296e-60,
+       "n": 1026,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.4552479515938176,
+       "p": 1.2427863206721257e-53,
+       "n": 1026,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 2026.0116202789377,
+       "p": 2.56056637594829e-113,
+       "n": 1004,
+       "outcome": "supports"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Uses average author citations; the gold also mentions maxima, which are not tested."
+ ]
+}

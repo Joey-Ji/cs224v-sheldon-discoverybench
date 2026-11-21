@@ -1,0 +1,60 @@
+{
+ "task_id": "meta_regression_raw-3-2",
+ "type": "association",
+ "verdict": "unsupported",
+ "fragile": false,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "psychology_gt_economics",
+   "verdict": "unsupported",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "all",
+     "verdict": "unsupported",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": 0.08751511276744584,
+       "p": 0.3128229655477766,
+       "n": 135,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": 0.05514911758141969,
+       "p": 0.5252327321441908,
+       "n": 135,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "estimate": 0.3595224129155343,
+       "p": 0.22756155747008783,
+       "n": 135,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": 39.31871345029249,
+       "p": 0.23391989780102387,
+       "n": 132,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Psychology = disciplines Social and Cognitive; Economics = Economics.",
+  "citations are the original study's citations, so studies are counted once each."
+ ]
+}

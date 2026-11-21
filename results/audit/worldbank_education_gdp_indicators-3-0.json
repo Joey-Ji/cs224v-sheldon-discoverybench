@@ -1,0 +1,185 @@
+{
+ "task_id": "worldbank_education_gdp_indicators-3-0",
+ "type": "time_series",
+ "verdict": "contradicted",
+ "fragile": true,
+ "causal_wording": true,
+ "claims": [
+  {
+   "claim": "link1_spending_labour",
+   "verdict": "unsupported",
+   "fragile": true,
+   "subsets": [
+    {
+     "subset": "SSF",
+     "verdict": "unsupported",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "estimate": -0.08999916975762849,
+       "p": 0.5682348664709581,
+       "n": 25,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "levels",
+       "estimate": 0.7538643264017466,
+       "p": 1.3525193849583e-05,
+       "n": 25,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "differences",
+       "estimate": 0.0763292185334685,
+       "p": 0.7229709252470424,
+       "n": 24,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag5",
+       "estimate": -0.04360007412435429,
+       "p": 0.7756758908857682,
+       "n": 20,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag10",
+       "estimate": 0.28151535050663057,
+       "p": 0.008893944497904226,
+       "n": 15,
+       "outcome": "supports"
+      }
+     ]
+    },
+    {
+     "subset": "LMC",
+     "verdict": "reproduces",
+     "fragile": true,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "estimate": 3.632560941367521,
+       "p": 8.288904159055077e-06,
+       "n": 25,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "levels",
+       "estimate": 0.8976931769570292,
+       "p": 1.182045185674448e-09,
+       "n": 25,
+       "outcome": "supports"
+      },
+      {
+       "analysis": "differences",
+       "estimate": 0.32591319096392773,
+       "p": 0.12013819562701218,
+       "n": 24,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag5",
+       "estimate": 0.7844056753515645,
+       "p": 0.24547811604537695,
+       "n": 20,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag10",
+       "estimate": 0.559559344312504,
+       "p": 0.36059858687314394,
+       "n": 15,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "claim": "link2_labour_gdp",
+   "verdict": "contradicted",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "SSF",
+     "verdict": "untestable",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "outcome": "skipped",
+       "reason": "n=5 < 10"
+      },
+      {
+       "analysis": "levels",
+       "outcome": "skipped",
+       "reason": "n=5 < 10"
+      },
+      {
+       "analysis": "differences",
+       "outcome": "skipped",
+       "reason": "n=4 < 10"
+      },
+      {
+       "analysis": "lag5",
+       "outcome": "skipped",
+       "reason": "n=0 < 10"
+      },
+      {
+       "analysis": "lag10",
+       "outcome": "skipped",
+       "reason": "n=0 < 10"
+      }
+     ]
+    },
+    {
+     "subset": "LMC",
+     "verdict": "contradicted",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "trend",
+       "estimate": -114.56485528313392,
+       "p": 5.972568594006066e-07,
+       "n": 25,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "levels",
+       "estimate": -0.8471493287075252,
+       "p": 9.239330921248402e-08,
+       "n": 25,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "differences",
+       "estimate": -0.24020774312117746,
+       "p": 0.25822175047289114,
+       "n": 24,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "lag5",
+       "estimate": -50.41576198089594,
+       "p": 0.003195216527531446,
+       "n": 20,
+       "outcome": "contradicts"
+      },
+      {
+       "analysis": "lag10",
+       "estimate": 6.29118855972888,
+       "p": 0.5424740362288858,
+       "n": 15,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "The only labour series is the labour force participation rate (% of population 15+), 1991-2015.",
+  "Gold says GDP; the data has GNI per capita. SSF GNI covers 2011-2015 only, so SSF link 2 is skipped."
+ ]
+}

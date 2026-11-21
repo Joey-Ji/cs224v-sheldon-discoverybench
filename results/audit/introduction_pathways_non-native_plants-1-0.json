@@ -1,0 +1,58 @@
+{
+ "task_id": "introduction_pathways_non-native_plants-1-0",
+ "type": "association",
+ "verdict": "unsupported",
+ "fragile": false,
+ "causal_wording": false,
+ "claims": [
+  {
+   "claim": "urban_gardening",
+   "verdict": "unsupported",
+   "fragile": false,
+   "subsets": [
+    {
+     "subset": "all",
+     "verdict": "unsupported",
+     "fragile": false,
+     "analyses": [
+      {
+       "analysis": "spearman",
+       "estimate": -0.1064514035866953,
+       "p": 0.14273050604118992,
+       "n": 191,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "pearson",
+       "estimate": -0.12808063656471652,
+       "p": 0.07743445287425074,
+       "n": 191,
+       "outcome": "neutral"
+      },
+      {
+       "analysis": "ols_controls",
+       "outcome": "skipped",
+       "reason": "no controls in spec"
+      },
+      {
+       "analysis": "logs",
+       "outcome": "skipped",
+       "reason": "Y not all positive, or skewness <= 1"
+      },
+      {
+       "analysis": "trimmed",
+       "estimate": -0.1682921569639739,
+       "p": 0.07743445287425021,
+       "n": 191,
+       "outcome": "neutral"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "CAVEAT: the data has 9 urban land-use measures (1956/1993/2009 x 50/500/1000 m) and the gold does not say which it used. This spec uses 2009 (most recent) at 500 m (middle radius), chosen before any analysis; a different measure could give a different verdict.",
+  "The coefficient of 0.22 depends on an unstated model and is not tested."
+ ]
+}
