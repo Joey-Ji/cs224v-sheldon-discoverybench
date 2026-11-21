@@ -44,7 +44,7 @@ linear year trend for time series.
 
 **Unsupported** (no significant relationship either way)
 - **meta_regression_raw-3-2:**
-  - Psychology originals do get more citations (median 75 vs 68), but the difference isn't
+  - Psychology originals do get more citations (median 75 vs 67.5), but the difference isn't
     significant (ρ = 0.09, p = 0.31; only 18 Economics studies).
   - The gold's Economics figure of 80 matches the data's mean exactly. Its Psychology figure of 84
     doesn't match the data's mean of 276 or median of 75, so the gold may come from a different subset.
