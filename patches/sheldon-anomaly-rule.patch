@@ -1,0 +1,24 @@
+diff --git a/sheldon/methods/sheldon/prompts/candidate_analysis.prompt b/sheldon/methods/sheldon/prompts/candidate_analysis.prompt
+index 7baa6df..df6c0e6 100644
+--- a/sheldon/methods/sheldon/prompts/candidate_analysis.prompt
++++ b/sheldon/methods/sheldon/prompts/candidate_analysis.prompt
+@@ -14,6 +14,7 @@ You test one hypothesis. This is iteration {{ iteration }} of at most {{ max_ite
+ - Choose candidates that would tell you whether the claim holds, then improve on the best so far; a lower score is still a result.
+ {% endif %}
+ - Look for evidence that supports and that refutes the hypothesis. The observation regions below are kinds of evidence to look for, not tools.
++- Before relying on a result, check whether it depends on values that may reflect how the data was recorded rather than the thing being measured. If it does, run the test again with those values handled. Record both results, and which one the rest of the data makes more credible, such as whether the pattern holds in other periods, groups or measures.
+ - Revise the claim only if evidence you gathered contradicts it, or a small change of approach -- not a code fix -- should help, and the revision predicts a better score (`predicts_improvement`). A finding that something does not help is an observation refuting the claim, not a revision.
+ 
+ ## What to submit
+diff --git a/sheldon/methods/sheldon/prompts/finalize.prompt b/sheldon/methods/sheldon/prompts/finalize.prompt
+index 0ce1fa6..a7fc2b2 100644
+--- a/sheldon/methods/sheldon/prompts/finalize.prompt
++++ b/sheldon/methods/sheldon/prompts/finalize.prompt
+@@ -7,6 +7,7 @@ You write the final answer from an investigation that is now over.
+ - Build the answer from the best-supported hypotheses and from what the observations ruled out.
+ - Cite the evidence the answer rests on where the format asks for it; the retrieval ids and their contents are below.
+ - Do not state as established what was only not refuted.
++- If an analysis was run both with and without values that may reflect how the data was recorded, and the two disagree, state as the finding the one the evidence makes more credible, and say why in one clause. If the evidence favours neither, say the result depends on how those values are treated.
+ {% if executable %}
+ - If the answer is an artifact, give the path of the best one in `file_path`. {{ executable }}
+ {% endif %}

@@ -6,6 +6,7 @@ Baselines (Claude Code, a no-data control, unmodified SHELDON) on the DiscoveryB
 
 - `discoverybench/`, `sheldon/`: upstream repos as submodules.
 - `patches/sheldon-discoverybench.patch`: our DiscoveryBench benchmark adapter, experiment configs and pricing entries for SHELDON. Apply with `git -C sheldon apply ../patches/sheldon-discoverybench.patch`.
+- `patches/sheldon-anomaly-rule.patch`: optional change to SHELDON's test and final-answer prompts. When a result may depend on values that reflect how the data was recorded (for example missing values recorded as 0), SHELDON reruns the test with them handled and reports whichever result the rest of the data makes more credible. Apply after the patch above with `git -C sheldon apply ../patches/sheldon-anomaly-rule.patch`; leave it out to run unmodified SHELDON.
 - `harness/`: subset builder, agent runner, HMS judge, report and analysis scripts.
 - `subsets/`: `pilot10.jsonl` (one task per dataset), `main60.jsonl` (stratified, seed 224) and `smoke1.jsonl` (one-task smoke test).
 - `results/`: agent answers (`<system>.<tag>.jsonl`), judge scores (`*.scores.<judge>.jsonl`), logs and failure analyses.
