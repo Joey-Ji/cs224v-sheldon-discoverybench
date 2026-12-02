@@ -1,0 +1,149 @@
+{
+ "nodatasonnet55.test": {
+  "judge_passes": 1,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.171,
+   "mean_task_sd": 0.069,
+   "zero_nonzero_agree": "18/24"
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.171,
+   "mean_task_sd": 0.069,
+   "zero_nonzero_agree": "18/24"
+  }
+ },
+ "claudesonnet55.test": {
+  "judge_passes": 1,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.301,
+   "mean_task_sd": 0.103,
+   "zero_nonzero_agree": "16/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.13,
+    "ci95": [
+     0.056,
+     0.241
+    ],
+    "wins": 17,
+    "losses": 6,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.301,
+   "mean_task_sd": 0.103,
+   "zero_nonzero_agree": "16/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.13,
+    "ci95": [
+     0.056,
+     0.241
+    ],
+    "wins": 17,
+    "losses": 6,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.current55.test": {
+  "judge_passes": 1,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.377,
+   "mean_task_sd": 0.14,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.206,
+    "ci95": [
+     0.084,
+     0.375
+    ],
+    "wins": 17,
+    "losses": 5,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.377,
+   "mean_task_sd": 0.14,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.206,
+    "ci95": [
+     0.084,
+     0.375
+    ],
+    "wins": 17,
+    "losses": 5,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.stateful55v2.test": {
+  "judge_passes": 1,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.354,
+   "mean_task_sd": 0.161,
+   "zero_nonzero_agree": "15/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.183,
+    "ci95": [
+     0.052,
+     0.374
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.354,
+   "mean_task_sd": 0.161,
+   "zero_nonzero_agree": "15/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.183,
+    "ci95": [
+     0.052,
+     0.374
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  }
+ }
+}

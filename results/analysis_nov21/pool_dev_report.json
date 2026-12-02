@@ -1,0 +1,179 @@
+{
+ "claudesonnet55.dev.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 8,
+   "runs_per_task": 3,
+   "mean_hms": 0.514,
+   "mean_task_sd": 0.094,
+   "zero_nonzero_agree": "7/8"
+  },
+  "dev": {
+   "tasks": 8,
+   "runs_per_task": 3,
+   "mean_hms": 0.514,
+   "mean_task_sd": 0.094,
+   "zero_nonzero_agree": "7/8"
+  },
+  "test": {
+   "tasks": 0,
+   "runs_per_task": 0
+  }
+ },
+ "sheldon.mix55.dev.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 8,
+   "runs_per_task": 3,
+   "mean_hms": 0.489,
+   "mean_task_sd": 0.198,
+   "zero_nonzero_agree": "4/8",
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.026,
+    "ci95": [
+     -0.245,
+     0.134
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "dev": {
+   "tasks": 8,
+   "runs_per_task": 3,
+   "mean_hms": 0.489,
+   "mean_task_sd": 0.198,
+   "zero_nonzero_agree": "4/8",
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.026,
+    "ci95": [
+     -0.245,
+     0.134
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "test": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_claudesonnet55.dev.v3": null
+  }
+ },
+ "claude.poolans55.dev": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.44,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.074,
+    "ci95": [
+     -0.22,
+     0.094
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "dev": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.44,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.074,
+    "ci95": [
+     -0.22,
+     0.094
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "test": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_claudesonnet55.dev.v3": null
+  }
+ },
+ "sheldon.poolans55.dev": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.343,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.171,
+    "ci95": [
+     -0.365,
+     0.023
+    ],
+    "wins": 2,
+    "losses": 6,
+    "tasks": 8
+   }
+  },
+  "dev": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.343,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.171,
+    "ci95": [
+     -0.365,
+     0.023
+    ],
+    "wins": 2,
+    "losses": 6,
+    "tasks": 8
+   }
+  },
+  "test": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_claudesonnet55.dev.v3": null
+  }
+ },
+ "sheldon.poolev55.dev": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.338,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.176,
+    "ci95": [
+     -0.435,
+     -0.003
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "dev": {
+   "tasks": 8,
+   "runs_per_task": 1,
+   "mean_hms": 0.338,
+   "vs_claudesonnet55.dev.v3": {
+    "diff": -0.176,
+    "ci95": [
+     -0.435,
+     -0.003
+    ],
+    "wins": 3,
+    "losses": 5,
+    "tasks": 8
+   }
+  },
+  "test": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_claudesonnet55.dev.v3": null
+  }
+ }
+}

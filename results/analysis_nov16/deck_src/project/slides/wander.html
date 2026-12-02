@@ -1,0 +1,20 @@
+<section id="wander" data-transition="fade">
+<h2>SHELDON finds its best candidate early, then loses points when it writes the answer</h2>
+<div class="row">
+<div class="card"><p class="num">5 / 10</p><p class="label">tasks where some candidate scores above 0; on the other 5, the right hypothesis is never generated</p></div>
+<div class="card"><p class="num">5 / 5</p><p class="label">of those, the best candidate came in the first explore round, after 7–14 of about 40 calls</p></div>
+<div class="card"><p class="num warn">4 / 5</p><p class="label">final answer scored below the best candidate, mostly by merging all kept hypotheses into one</p></div>
+</div>
+<div class="row">
+<div class="panel" style="flex:1">
+<h3>“Then wanders”: partly</h3>
+<p class="muted">On 3 tasks the last 10–20 calls went to new candidates that all scored 0, and the final answer was built from round-1 candidates anyway.</p>
+</div>
+<div class="panel" style="flex:1">
+<h3>“Found it, then dropped it”: once clearly</h3>
+<p class="muted">SES × sex: SHELDON computed the gold’s coefficients at calls 7–8, then shelved the candidate without the “no significant difference” clause.</p>
+</div>
+</div>
+<p class="small">Picking the best candidate per task with the gold only lifts the pilot mean from 0.129 to 0.147: generation is the bigger problem.</p>
+<aside>Staged mode on the 10 pilot tasks (Oct 30), the only run whose traces survive; it is not the presented system. Candidate scores are judge pass 1. Merging cases: archaeology PCA 0.056 → 0, gardening vs agriculture 0.5 → 0.286, Psychology effect sizes 0.333 → 0.167; SES × sex 0.25 → 0.167 was a selection choice. On the not-documented-share task the final beat every candidate (0.333 → 0.667). Second-round comparative analysis returned no observations in every case checked, so round 2 mostly added untested candidates. Session mode shows the same generation gap: every candidate scored 0 on 6 of 10. The best-candidate bound is 0.181 if the not-documented-share task keeps its final answer. Implication: stopping earlier would save calls but not points; the points are in generating the gold’s hypothesis and in writing one answer instead of a merge.</aside>
+</section>

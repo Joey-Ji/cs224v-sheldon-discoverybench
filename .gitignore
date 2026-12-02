@@ -5,3 +5,9 @@ __pycache__/
 .DS_Store
 *.zip
 .env.*
+
+# local-only: stateful SHELDON checkout (recreate from patches/sheldon-stateful.patch), agent memory, bulky run folders and print renders
+sheldon_stateful/
+.claude/
+results/sheldon_runs/
+poster/print/*.jpg

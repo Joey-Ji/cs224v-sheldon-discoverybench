@@ -53,7 +53,8 @@ def dataset_descriptions(meta):
 
 # --safe-mode drops the user's CLAUDE.md, skills, plugins, hooks and MCP servers but keeps
 # subscription auth; the user's output style survives it, so reset that explicitly.
-CLAUDE_CLEAN = ["--safe-mode", "--settings", '{"outputStyle":"default"}']
+# Same CLI settings as SHELDON's claude_code backend (outputStyle default, thinking not forced on).
+CLAUDE_CLEAN = ["--safe-mode", "--settings", '{"outputStyle":"default","alwaysThinkingEnabled":false}']
 
 
 def parse_answer(text):
@@ -92,6 +93,8 @@ def run_one(args, task, run_idx):
             cmd += ["--tools", ""]
         if args.model:
             cmd += ["--model", args.model]
+        if args.effort:
+            cmd += ["--effort", args.effort]
         env = dict(os.environ)
     else:
         cmd = ["codex", "exec", "--json", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config",
@@ -153,6 +156,7 @@ def main():
     p.add_argument("--runs", type=int, default=1)
     p.add_argument("--work-root", type=Path, required=True)
     p.add_argument("--model")
+    p.add_argument("--effort", help="claude only, e.g. medium (match SHELDON's config)")
     p.add_argument("--parallel", type=int, default=4)
     p.add_argument("--max-turns", type=int, default=60)
     p.add_argument("--timeout", type=int, default=1500)

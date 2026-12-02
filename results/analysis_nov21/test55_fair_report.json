@@ -1,0 +1,317 @@
+{
+ "nodatasonnet55.test": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.177,
+   "mean_task_sd": 0.067,
+   "zero_nonzero_agree": "16/24"
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.177,
+   "mean_task_sd": 0.067,
+   "zero_nonzero_agree": "16/24"
+  }
+ },
+ "claudesonnet55.test": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.302,
+   "mean_task_sd": 0.084,
+   "zero_nonzero_agree": "19/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.124,
+    "ci95": [
+     0.063,
+     0.227
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.302,
+   "mean_task_sd": 0.084,
+   "zero_nonzero_agree": "19/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.124,
+    "ci95": [
+     0.063,
+     0.227
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.current55.test": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.37,
+   "mean_task_sd": 0.12,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.192,
+    "ci95": [
+     0.079,
+     0.345
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.37,
+   "mean_task_sd": 0.12,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.192,
+    "ci95": [
+     0.079,
+     0.345
+    ],
+    "wins": 18,
+    "losses": 5,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.stateful55v2.test": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.349,
+   "mean_task_sd": 0.114,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.171,
+    "ci95": [
+     0.041,
+     0.375
+    ],
+    "wins": 19,
+    "losses": 4,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.349,
+   "mean_task_sd": 0.114,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.171,
+    "ci95": [
+     0.041,
+     0.375
+    ],
+    "wins": 19,
+    "losses": 4,
+    "tasks": 24
+   }
+  }
+ },
+ "nodatasonnet55.test.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.191,
+   "mean_task_sd": 0.069,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.014,
+    "ci95": [
+     -0.039,
+     0.103
+    ],
+    "wins": 8,
+    "losses": 10,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.191,
+   "mean_task_sd": 0.069,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.014,
+    "ci95": [
+     -0.039,
+     0.103
+    ],
+    "wins": 8,
+    "losses": 10,
+    "tasks": 24
+   }
+  }
+ },
+ "claudesonnet55.test.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.361,
+   "mean_task_sd": 0.084,
+   "zero_nonzero_agree": "21/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.184,
+    "ci95": [
+     0.108,
+     0.305
+    ],
+    "wins": 18,
+    "losses": 3,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.361,
+   "mean_task_sd": 0.084,
+   "zero_nonzero_agree": "21/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.184,
+    "ci95": [
+     0.108,
+     0.305
+    ],
+    "wins": 18,
+    "losses": 3,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.current55.test.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.351,
+   "mean_task_sd": 0.106,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.174,
+    "ci95": [
+     0.084,
+     0.309
+    ],
+    "wins": 19,
+    "losses": 3,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.351,
+   "mean_task_sd": 0.106,
+   "zero_nonzero_agree": "20/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.174,
+    "ci95": [
+     0.084,
+     0.309
+    ],
+    "wins": 19,
+    "losses": 3,
+    "tasks": 24
+   }
+  }
+ },
+ "sheldon.stateful55v2.test.v3": {
+  "judge_passes": 3,
+  "valid": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.397,
+   "mean_task_sd": 0.098,
+   "zero_nonzero_agree": "18/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.22,
+    "ci95": [
+     0.062,
+     0.483
+    ],
+    "wins": 18,
+    "losses": 4,
+    "tasks": 24
+   }
+  },
+  "dev": {
+   "tasks": 0,
+   "runs_per_task": 0,
+   "vs_nodatasonnet55.test": null
+  },
+  "test": {
+   "tasks": 24,
+   "runs_per_task": 3,
+   "mean_hms": 0.397,
+   "mean_task_sd": 0.098,
+   "zero_nonzero_agree": "18/24",
+   "vs_nodatasonnet55.test": {
+    "diff": 0.22,
+    "ci95": [
+     0.062,
+     0.483
+    ],
+    "wins": 18,
+    "losses": 4,
+    "tasks": 24
+   }
+  }
+ }
+}

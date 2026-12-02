@@ -1,0 +1,11 @@
+archaeology-32-0 run0: HMS=0.000 parse_errors=0
+archaeology-35-0 run0: HMS=0.000 parse_errors=0
+introduction_pathways_non-native_plants-3-2 run0: HMS=0.000 parse_errors=0
+meta_regression-0-3 run0: HMS=0.000 parse_errors=0
+meta_regression_raw-17-0 run0: HMS=0.000 parse_errors=0
+meta_regression_raw-4-0 run0: HMS=1.000 parse_errors=0
+nls_incarceration-3-4 run0: HMS=0.000 parse_errors=0
+nls_incarceration-9-0 run0: HMS=0.500 parse_errors=0
+nls_ses-8-1 run0: HMS=0.000 parse_errors=0
+requirements_engineering_for_ML_enabled_systems-6-0 run0: HMS=0.000 parse_errors=0
+wrote results/judgepasses/p3/sheldon.sonnet46-session-prior.heldout10.priors.scores.claude-sonnet-5-5.jsonl

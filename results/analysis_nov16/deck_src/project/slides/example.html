@@ -1,0 +1,28 @@
+<section id="example" data-transition="fade">
+<h2>How the score works: one answer, three claims, a third of the credit</h2>
+<div class="row">
+<div class="col">
+<div class="card">
+<p class="eyebrow">Question</p>
+<p>In what way has gardening impacted agriculture as a contributor to non-native flora over the past millennium?</p>
+</div>
+<div class="card">
+<p class="eyebrow">Gold (1 claim)</p>
+<p>Gardening has replaced agriculture as the main contributor to the non-native flora (before 1500 to 2019).</p>
+</div>
+<div class="card">
+<p class="eyebrow">SHELDON staged (split into 3 claims)</p>
+<p>1. Gardening’s share rose 16.8% → 75.2% while agriculture fell 51.4% → 6.1%. 2. The shift is driven by an absolute surge in gardening (18 → 397 species). 3. The pathway mix differs across periods (χ² = 230.4, p = 6 × 10⁻⁴⁷).</p>
+</div>
+</div>
+<div class="panel" style="width:640px">
+<h3>The judge’s steps</h3>
+<p class="muted"><b>Context:</b> claim 1 matches the gold claim, so context recall = 1/1.</p>
+<p class="muted"><b>Variables:</b> 3 shared of 3 gold and 4 answer variables, F1 = 0.857.</p>
+<p class="muted"><b>Relationship:</b> “very similar” = 1.0.</p>
+<p class="muted"><b>Divide by the answer’s 3 claims:</b> 0.857 × 1.0 / 3 = 0.286.</p>
+<p class="takeaway">Score 0.286. With only claim 1: about 0.86.</p>
+</div>
+</div>
+<aside>Task introduction_pathways_non-native_plants-0-2, staged SHELDON, judge pass 1; recomputed and equal to the stored score. All three claims are correct and come from the data, and each extra one divides the score. Across the 3 judge passes the same text was split into 3, 2 and 3 claims, for 0.286, 0.429 and 0.286, which is part of the judge noise. The “only claim 1” number is hypothetical: it assumes the judge gives the same variable and relationship ratings. Upstream detail: variables and relationship compare the whole answer and the whole gold, not just the matched claim, and the judge also reads the workflow text.</aside>
+</section>

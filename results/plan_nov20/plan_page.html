@@ -1,0 +1,265 @@
+<title>SHELDON Final Project Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~880px); wide tables scroll inside their own box; timeline drawn as a dated grid. */
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --ink: #1B2433;
+  --soft: #556070;
+  --line: #DCE1E8;
+  --accent: #1F6F78;
+  --accent-tint: #E3F0F1;
+  --credit: #9A5B00;
+  --credit-tint: #FBF0DC;
+  --warn: #A23B2C;
+  --warn-tint: #FBE9E6;
+  --band: #EEF1F5;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161D; --surface: #18202A; --ink: #E6EAF0; --soft: #A3ADBB; --line: #2C3644;
+    --accent: #6CC3CC; --accent-tint: #18343A; --credit: #E8B45E; --credit-tint: #3A2C14;
+    --warn: #F08F80; --warn-tint: #3D1E1A; --band: #1D2632; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161D; --surface: #18202A; --ink: #E6EAF0; --soft: #A3ADBB; --line: #2C3644;
+  --accent: #6CC3CC; --accent-tint: #18343A; --credit: #E8B45E; --credit-tint: #3A2C14;
+  --warn: #F08F80; --warn-tint: #3D1E1A; --band: #1D2632; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 880px; margin: 0 auto; display: grid; gap: 52px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 38px); font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 16px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--soft); }
+.small { font-size: 14px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--band); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+header { display: grid; gap: 14px; }
+.lead { font-size: 18px; max-width: 66ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--soft); }
+ul.plain, ol.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+ul.plain li, ol.plain li { max-width: 70ch; }
+
+.question { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: grid; gap: 10px; }
+.question q { font-family: var(--display); font-size: 19px; font-weight: 500; line-height: 1.4; quotes: "\201C" "\201D"; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); font-weight: 500; background: var(--band); }
+tr:last-child td { border-bottom: 0; }
+td.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.groupcell { background: var(--band); font-family: var(--display); font-weight: 600; font-size: 14px; }
+.chip { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.done { background: var(--accent-tint); color: var(--accent); }
+.chip.part { background: var(--credit-tint); color: var(--credit); }
+.chip.gap { background: var(--warn-tint); color: var(--warn); }
+.chip.free { background: var(--accent-tint); color: var(--accent); }
+.chip.credit { background: var(--credit-tint); color: var(--credit); }
+.chip.prop { background: var(--band); color: var(--soft); }
+
+.insights { display: grid; gap: 12px; }
+.insight { display: grid; grid-template-columns: 34px 1fr; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+.insight .n { font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--accent); }
+.insight div { display: grid; gap: 6px; min-width: 0; }
+.insight .so { font-size: 14px; color: var(--soft); }
+.insight .so b { color: var(--ink); font-weight: 600; }
+
+.paper { border-left: 3px solid var(--accent); padding: 4px 0 4px 20px; display: grid; gap: 12px; }
+.paper .ptitle { font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.3; }
+
+.runtime { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); }
+
+.timeline { display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.tl-row { display: grid; grid-template-columns: 140px 1fr; border-bottom: 1px solid var(--line); }
+.tl-row:last-child { border-bottom: 0; }
+.tl-date { padding: 12px 14px; font-family: var(--mono); font-size: 13px; color: var(--soft); border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.tl-body { padding: 12px 16px; display: grid; gap: 4px; min-width: 0; }
+.tl-row.holiday { background: var(--band); }
+.tl-row.milestone .tl-date, .tl-row.milestone .tl-body b { color: var(--accent); font-weight: 600; }
+@media (max-width: 540px) { .tl-row { grid-template-columns: 1fr; } .tl-date { border-right: 0; padding-bottom: 0; } }
+
+.decisions { display: grid; gap: 10px; counter-reset: d; }
+.dec { display: grid; grid-template-columns: 32px 1fr; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.dec::before { counter-increment: d; content: counter(d); font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--accent); }
+.dec div { display: grid; gap: 4px; min-width: 0; }
+.rec { font-size: 14px; color: var(--soft); }
+.rec b { color: var(--ink); font-weight: 600; }
+
+.callout { background: var(--warn-tint); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); border-radius: 10px; padding: 16px 20px; display: grid; gap: 8px; }
+.callout h3 { color: var(--warn); font-size: 16px; }
+blockquote { margin: 0; padding: 14px 18px; background: var(--band); border-radius: 8px; font-size: 15px; max-width: 70ch; }
+footer { font-size: 13px; color: var(--soft); display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">CS 224V · SHELDON-Runtime · plan v2</div>
+    <h1>Final project plan</h1>
+    <p class="lead">Back to the proposal's question. The final project should deliver what the proposal promised: baselines with repeated runs, a SHELDON adapted to tabular data analysis, and a comparison of accuracy and consistency that shows where each design choice helps. Our benchmark findings become the evaluation method that makes that comparison trustworthy.</p>
+    <div class="meta"><span>Joey &amp; Patrick · mentor Harshit</span><span>For the 11/21 meeting</span><span>Talk + poster 12/2 · paper finals week</span></div>
+  </header>
+
+  <section aria-labelledby="q">
+    <h2 id="q">The question we owe an answer to</h2>
+    <div class="question">
+      <q>Can hypothesis-driven investigation make AI agents accurate and consistent on real scientific analyses that take many dependent steps?</q>
+      <p class="small muted">From the SHELDON-Runtime proposal. Its quarter goal: baseline results for coding agents and unmodified SHELDON, an adapted SHELDON for the task type, and a comparison of accuracy and consistency across repeated runs, with an analysis of where each design choice helps. The adaptation it names for answer-shaped tasks: let SHELDON keep data, intermediate files and results across rounds, so each round builds on the last.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Quarter-goal deliverable</th><th>Status</th><th>What exists</th><th>What's missing</th></tr></thead>
+        <tbody>
+          <tr><td>Baselines: coding agent, no-data control, unmodified SHELDON, repeated runs</td><td><span class="chip part">mostly</span></td><td>Claude Code and no-data: 3 runs each on 10 and 60 tasks. Unmodified SHELDON: 1 run on 10 tasks.</td><td>Repeated SHELDON runs. Codex (optional).</td></tr>
+          <tr><td>SHELDON adapted to the task type</td><td><span class="chip part">half</span></td><td>Prior answer + one-claim rewrite. These fix the answer's format.</td><td>The proposal's core adaptation: state that carries across rounds.</td></tr>
+          <tr><td>Accuracy across repeated runs</td><td><span class="chip part">partly</span></td><td>HMS on 20 tasks, 3 judge passes</td><td>An evaluation set whose gold answers the data supports</td></tr>
+          <tr><td>Consistency across repeated runs</td><td><span class="chip gap">not reported</span></td><td>The data exists for Claude Code and no-data</td><td>Any SHELDON consistency number</td></tr>
+          <tr><td>Where each design choice helps</td><td><span class="chip part">partly</span></td><td>Effect of the prior answer and of the one-claim rewrite</td><td>State carry-over, round-2 budget, answer selection</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The earlier plan made the benchmark critique the headline because it costs nothing. That drops two of the five deliverables above, and our own milestone table set the presentation goal as showing how our changes improve SHELDON. This plan keeps the critique, but as the evaluation method.</p>
+  </section>
+
+  <section aria-labelledby="learned">
+    <h2 id="learned">What we learned that shapes the plan</h2>
+    <div class="insights">
+      <div class="insight"><span class="n">1</span><div><b>DiscoveryBench, as shipped, can't show progress.</b><span>A model that never sees the data ties SHELDON (0.194 vs 0.194 on 20 tasks). On 5 of SHELDON's 10 losses, the gold answer can't be reproduced from the data, and the judge gives 0.5 to vague agreement but 0 to a precise answer that disagrees.</span><span class="so"><b>So:</b> evaluate on a set of tasks chosen by a rule fixed before any new run, always next to the no-data control.</span></div></div>
+      <div class="insight"><span class="n">2</span><div><b>SHELDON's runtime keeps no state between steps.</b><span>Every tool call is a fresh shell that reloads the CSV. There is no persistent Python session, and the next round is never told which files the last one saved. Round 1 also uses up the 40-call budget, so 4 of 10 tasks never reach round 2.</span><span class="so"><b>So:</b> this is exactly the gap the proposal's adaptation targets, and what Harshit suspected on 11/17. Build it.</span></div></div>
+      <div class="insight"><span class="n">3</span><div><b>SHELDON loses points when it writes the answer.</b><span>Its best candidate shows up in round 1. In 3 of 5 cases, merging every kept hypothesis into one answer lowered the score. In one more, leading with a non-significant test did (SES × sex: it had the gold's exact coefficients and scored 0).</span><span class="so"><b>So:</b> answer from the best-supported hypothesis. We can test this for free on the candidates already stored.</span></div></div>
+      <div class="insight"><span class="n">4</span><div><b>Seeing the data makes answers more consistent, even when not more accurate.</b><span>Over 60 tasks × 3 runs, Claude Code's score varies less from run to run than the no-data model's (mean per-task SD 0.056 vs 0.078). All three runs agree on whether the score is zero on 49/60 tasks, against 43/60 for no-data. Each run here has 1 judge pass, so judge noise is included.</span><span class="so"><b>So:</b> consistency is a second axis where data agents can win. It's the half of the proposal's question we haven't reported.</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="paper">
+    <h2 id="paper">The project, restated</h2>
+    <div class="paper">
+      <div class="ptitle">Stateful Hypothesis-Driven Analysis: Adapting SHELDON to Tabular Data Discovery</div>
+      <p>On DiscoveryBench, neither a coding agent nor SHELDON beats a model that never sees the data. We trace this to flawed gold answers and to a stateless agent runtime. We build a stateful SHELDON and evaluate it on tasks whose gold the data supports, for accuracy and consistency.</p>
+      <ol class="plain">
+        <li><b>A stateful SHELDON for tabular data:</b> derived tables kept in a workspace and listed for every later round, a budget split that guarantees round 2 runs, and a final answer built from the best-supported hypothesis. The prior answer and one-claim rewrite are already built.</li>
+        <li><b>An evaluation you can trust:</b> a no-data control, a set of tasks with reproducible gold answers chosen by a rule fixed before scoring, 3 judge passes, and repeated runs for consistency.</li>
+        <li><b>Where each design choice helps:</b> an ablation of each change, plus failure cases of agents and of the benchmark. This becomes the checklist Harshit asked for: what any data-analysis agent should have.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="rt">
+    <h2 id="rt">The adaptation: what changes in SHELDON</h2>
+    <div class="runtime">
+      <div class="panel"><span class="tag">v1 · ~1 day · config + prompts</span><h3>Carry the workspace forward</h3><p class="small">Analyses save derived tables to <code>derived/</code> with a one-line note in <code>derived/MANIFEST.md</code>. Every round's prompt lists the manifest, so round 2 starts from round 1's views instead of the raw CSV.</p></div>
+      <div class="panel"><span class="tag">v1 · config</span><h3>Guarantee round 2 runs</h3><p class="small">Cap round 1's per-stage calls (<code>explore_probe_calls</code>, <code>candidate_analysis_probe_calls</code>) inside the same 40-call total, so the run costs no more than before.</p></div>
+      <div class="panel"><span class="tag">v1 · prompt</span><h3>Answer from one hypothesis</h3><p class="small">The final stage picks the best-supported hypothesis and states its direction and effect size first, instead of merging everything SHELDON kept.</p></div>
+      <div class="panel"><span class="tag">v2 · only if time</span><h3>Persistent Python session</h3><p class="small">A <code>run_python</code> tool backed by one long-lived interpreter per task, so loaded and transformed data stays in memory between calls.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">Experiments</h2>
+    <p class="small"><b>Evaluation set:</b> apply one rule to all 20 tasks SHELDON has run, adding 5–10 tasks from our 60-task subset if fewer than 10 pass. Keep a task only if a script reproduces its gold from the data and the no-data model's first run scores below 0.5. The rule goes into <code>results/PREREG.md</code> before any new run. The rule covers wins and losses alike, which removes the bias in our earlier 13-task comparison, where only losses were checked.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>System on the evaluation set</th><th>Runs</th><th>Cost</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4" class="groupcell">Baselines</td></tr>
+          <tr><td>No-data control (Sonnet 4.6)</td><td class="num">3</td><td><span class="chip free">$0</span></td><td>exists</td></tr>
+          <tr><td>Claude Code (Sonnet 4.6)</td><td class="num">3</td><td><span class="chip free">$0</span></td><td>exists on 10 tasks; run the rest</td></tr>
+          <tr><td>Codex (ChatGPT login), optional</td><td class="num">3</td><td><span class="chip free">$0</span></td><td><span class="chip prop">Patrick, proposed</span></td></tr>
+          <tr><td>SHELDON unmodified</td><td class="num">1</td><td><span class="chip free">$0</span></td><td>exists on the 10 tuning tasks</td></tr>
+          <tr><td>SHELDON + prior + one-claim</td><td class="num">1</td><td><span class="chip free">$0</span></td><td>exists on 20 tasks</td></tr>
+          <tr><td colspan="4" class="groupcell">The adaptation</td></tr>
+          <tr><td><b>Stateful SHELDON</b> (v1: workspace carry-over + round-2 budget + one-hypothesis answer)</td><td class="num">2</td><td><span class="chip credit">~$40</span></td><td>new; 1-task smoke test first (~$2)</td></tr>
+          <tr><td colspan="4" class="groupcell">Ablations (free)</td></tr>
+          <tr><td>Prior answer alone vs final answer</td><td class="num">–</td><td><span class="chip free">$0</span></td><td>exists</td></tr>
+          <tr><td>One-hypothesis answer vs merging, on stored candidates (picker chooses without the gold)</td><td class="num">–</td><td><span class="chip free">$0</span></td><td>new, post hoc</td></tr>
+          <tr><td>Direction-first rewrite of stored answers, also applied to no-data answers as a control</td><td class="num">–</td><td><span class="chip free">$0</span></td><td>new, post hoc</td></tr>
+          <tr><td>Workspace carry-over on Claude Code: 2 rounds, with and without the manifest</td><td class="num">3</td><td><span class="chip free">$0</span></td><td>new; shows the change helps any agent, not only SHELDON</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Credit math: about $3 left plus Harshit's $50, and a 10-task SHELDON run has cost $16–21. Two stateful runs give accuracy and a first consistency number for the adapted SHELDON. If Harshit's faster SHELDON is also cheaper, build the patch on it and add a repeat run of the current SHELDON so both have consistency numbers.</p>
+  </section>
+
+  <section aria-labelledby="time">
+    <h2 id="time">Timeline</h2>
+    <div class="timeline">
+      <div class="tl-row milestone"><div class="tl-date">Sat 11/21</div><div class="tl-body"><b>Mentor meeting</b><span class="small muted">Agree on the framing, the evaluation-set rule and the credit.</span></div></div>
+      <div class="tl-row"><div class="tl-date">Sun 11/22 – Mon 11/23</div><div class="tl-body"><span>Freeze the evaluation set and <code>PREREG.md</code>. Rescore everything with 3 judge passes. Write the consistency table. Build stateful SHELDON v1 and smoke-test it on 1 task.</span></div></div>
+      <div class="tl-row"><div class="tl-date">Tue 11/24 – Wed 11/25</div><div class="tl-body"><span>Two stateful SHELDON runs (credit). Claude Code baselines and the carry-over runs. Post-hoc ablations.</span></div></div>
+      <div class="tl-row holiday"><div class="tl-date">Thu 11/26 – Fri 11/27</div><div class="tl-body"><span><b>Thanksgiving.</b> Buffer only: rerun anything that failed.</span></div></div>
+      <div class="tl-row milestone"><div class="tl-date">Sat 11/28</div><div class="tl-body"><b>Freeze numbers</b></div></div>
+      <div class="tl-row"><div class="tl-date">Sun 11/29 – Tue 12/1</div><div class="tl-body"><span>Poster, 60-second talk, demo video, README tested from a clean clone.</span></div></div>
+      <div class="tl-row milestone"><div class="tl-date">Wed 12/2</div><div class="tl-body"><b>60-second talk + poster session</b><span class="small muted">The course schedule says 12/2. Our milestone table says Dec 4, so confirm which.</span></div></div>
+      <div class="tl-row"><div class="tl-date">Finals week</div><div class="tl-body"><span>Paper (ACL style), code and README.</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who does what</h2>
+    <div class="runtime">
+      <div class="panel"><span class="tag">Joey</span><h3>The agent</h3><ul class="plain small"><li>Stateful SHELDON v1, smoke test, both runs</li><li>Post-hoc ablations and the Claude Code carry-over runs</li><li>Consistency and accuracy tables</li></ul></div>
+      <div class="panel"><span class="tag">Patrick · proposed, not yet agreed</span><h3>The evaluation</h3><ul class="plain small"><li>Gold-reproduction scripts for the evaluation set (education task already done)</li><li>InsightEval go / no-go after a 1-hour spot check</li><li>Codex baseline, if time allows</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="poster">
+    <h2 id="poster">Talk, poster and demo</h2>
+    <blockquote>"Can an agent that keeps competing hypotheses do real data analysis? On DiscoveryBench, no agent beat a model that never saw the data. Half the misses were gold answers the data can't support, and the rest came from a stateless runtime. We made SHELDON stateful, tested it on tasks the data does support, and measured accuracy and consistency. Here's what helped."</blockquote>
+    <div class="runtime">
+      <div class="panel"><h3>Poster panels</h3><ul class="plain small"><li>The question, and the no-data result that motivates the evaluation set</li><li>The stateful runtime diagram: before and after</li><li>Accuracy and consistency, all systems, on the evaluation set</li><li>Ablation: what each design choice adds</li><li>Failure cases: SES × sex and the education task</li><li>Checklist for data-analysis agents</li></ul></div>
+      <div class="panel"><h3>Demo (recorded, so it costs no extra credit)</h3><p class="small">One task side by side. Unmodified SHELDON reloads the CSV on every call and stops in round 1. Stateful SHELDON reads round 1's derived table from its manifest in round 2 and answers from one hypothesis. The video closes by running the judge on both answers.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dec">
+    <h2 id="dec">Decisions for the meeting</h2>
+    <div class="decisions">
+      <div class="dec"><div><b>Framing: stateful SHELDON as the headline, benchmark audit as the evaluation method?</b><span class="rec"><b>Recommend yes.</b> It answers the proposal's question and keeps Harshit's 11/17 framing (failure cases plus what any agent should have).</span></div></div>
+      <div class="dec"><div><b>Credit: when does the $50 arrive?</b><span class="rec"><b>Recommend</b> spending it all on two stateful SHELDON runs. We need it by Tue 11/24.</span></div></div>
+      <div class="dec"><div><b>The faster SHELDON: can we have the branch, and what does a run cost?</b><span class="rec"><b>Recommend</b> building on it if it's here by Mon 11/23, otherwise freezing on our current version. Also ask whether any SHELDON version already has a persistent Python tool we can reuse.</span></div></div>
+      <div class="dec"><div><b>The evaluation-set rule</b><span class="rec"><b>Recommend</b> agreeing on it today, before any new run: gold reproducible by script, and the no-data model's first run below 0.5.</span></div></div>
+      <div class="dec"><div><b>Second benchmark</b><span class="rec"><b>Recommend</b> none, unless InsightEval passes Patrick's spot check. Its gold answers are LLM-generated and ship without code.</span></div></div>
+      <div class="dec"><div><b>Logistics</b><span class="rec">Is a recorded demo acceptable? Is the talk on 12/2 or 12/4? When is the paper due?</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="out">
+    <h2 id="out">Out of scope, and the fallbacks</h2>
+    <div class="runtime">
+      <div class="panel"><h3>Deferred to future work</h3><ul class="plain small"><li>Raising the call cap to 200 (too costly on our credit)</li><li>An outside model that proposes what to explore</li><li>InsightBench (dropped) and Terminal-Bench-Science</li></ul></div>
+      <div class="panel"><h3>If things go wrong</h3><ul class="plain small"><li><b>Credit is late:</b> one stateful run, plus the carry-over result on Claude Code.</li><li><b>Stateful SHELDON doesn't help:</b> still reportable. We'll know whether round 2 ran and how the calls were spent.</li><li><b>Build runs long:</b> ship v1 without the persistent Python session.</li></ul></div>
+    </div>
+    <div class="callout">
+      <h3>Don't present these as they stand</h3>
+      <ul class="plain small">
+        <li>The 13-task comparison (0.193 vs 0.153): we checked gold reproducibility only on SHELDON's losses. The evaluation-set rule replaces it.</li>
+        <li>Claude Code 0.178: it mixes Sonnet 4.6 and Opus, with 1 judge pass each.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Sources: the SHELDON-Runtime proposal, our milestone table, the 11/17 meeting transcript, <code>results/NOTES-2026-11-16.md</code> and <code>results/plan_nov20/</code>. The runtime facts come from <code>sheldon/sheldon/core/probes.py</code> and <code>methods/sheldon/session.py</code>, with traces from the Oct 30 staged run.</span>
+    <span>Consistency numbers: <code>results/claude.main60</code> and <code>nodata.main60</code> score files, 60 tasks × 3 runs, 1 judge pass per run.</span>
+  </footer>
+</main>
