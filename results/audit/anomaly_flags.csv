@@ -1,0 +1,500 @@
+dataset,file,check,column,detail
+archaeology,pollen_openness_score_Belau_Woserin_Feeser_et_al_2019.csv,duplicate,calBP,|r| > 0.999 with CE
+archaeology,time_series_data.csv,missing,pollen,95% empty
+archaeology,time_series_data.csv,missing,HatchetSword,99% empty
+archaeology,time_series_data.csv,missing,Dagger,99% empty
+archaeology,time_series_data.csv,spike,Dagger_inter,value -0.58 is 47% of rows
+archaeology,time_series_data.csv,missing,HouseSize,99% empty
+archaeology,time_series_data.csv,missing,CopperGold,99% empty
+archaeology,time_series_data.csv,spike,CopperGold_inter,value -0.6 is 22% of rows
+archaeology,time_series_data.csv,missing,Amber,99% empty
+archaeology,time_series_data.csv,missing,MonumentCount,99% empty
+archaeology,time_series_data.csv,missing,Depot,99% empty
+archaeology,time_series_data.csv,missing,Sickle,99% empty
+archaeology,time_series_data.csv,spike,Sickle_inter,value 0 is 67% of rows
+archaeology,time_series_data.csv,missing,AxesCelts,99% empty
+archaeology,time_series_data.csv,missing,MonumentSize,99% empty
+archaeology,time_series_data.csv,missing,PotteryForm,99% empty
+archaeology,time_series_data.csv,spike,PotteryForm,value -1.13 is 38% of rows
+archaeology,time_series_data.csv,spike,PotteryForm_inter,value -1.13 is 33% of rows
+archaeology,time_series_data.csv,missing,PotteryDecoration,99% empty
+archaeology,time_series_data.csv,duplicate,CE,|r| > 0.999 with calBP
+archaeology,time_series_data.csv,duplicate,pollen,|r| > 0.999 with pollen_inter
+archaeology,time_series_data.csv,duplicate,MonumentCount,|r| > 0.999 with MonumentCount_inter
+archaeology,time_series_data.csv,duplicate,AxesCelts,|r| > 0.999 with AxesCelts_inter
+archaeology,time_series_data.csv,duplicate,MonumentSize,|r| > 0.999 with MonumentSize_inter
+archaeology,time_series_data.csv,duplicate,PotteryForm,|r| > 0.999 with PotteryForm_inter
+archaeology,time_series_data.csv,duplicate,PotteryDecoration,|r| > 0.999 with PotteryDecoration_inter
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,format,(file),not comma-separated
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,cropland.1956.50m,value 0 is 47% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,cropland.1956.50m,"share of 0 by n.gard: 0=50%, 1=28%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1956.50m,value 0 is 88% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1956.50m,"share of 0 by n.gard: 0=91%, 1=72%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,cropland.1993.50m,value 0 is 57% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,cropland.1993.50m,"share of 0 by n.gard: 0=60%, 1=41%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1993.50m,value 0 is 82% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1993.50m,"share of 0 by n.gard: 0=88%, 1=61%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,cropland.2009.50m,value 0 is 62% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,cropland.2009.50m,"share of 0 by n.gard: 0=65%, 1=44%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.2009.50m,value 0 is 75% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.2009.50m,"share of 0 by n.gard: 0=81%, 1=48%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1956.500m,value 0 is 47% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1956.500m,"share of 0 by n.gard: 0=54%, 1=20%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1993.500m,value 0 is 46% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1993.500m,"share of 0 by n.gard: 0=52%, 1=20%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.2009.500m,value 0 is 30% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.2009.500m,"share of 0 by n.gard: 0=36%, 1=4%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1956.1000m,value 0 is 37% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1956.1000m,"share of 0 by n.gard: 0=43%, 1=11%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,urban.1993.1000m,value 0 is 31% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,urban.1993.1000m,"share of 0 by n.gard: 0=36%, 1=11%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,progressive.1956.2009.50m,value 0 is 31% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,regressive.1956.2009.50m,value 0 is 37% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,group_gap,regressive.1956.2009.50m,"share of 0 by n.gard: 0=40%, 1=24%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,progressive.1993.2009.50m,value 0 is 39% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,regressive.1993.2009.50m,value 0 is 42% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,spike,no.changes.1993.2009.50m,value 1 is 23% of rows
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,cropland.1956.50m .. cropland.2009.50m,"share of 0 for n.gard=1: 1956=28%, 1993=41%, 2009=44%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,cropland.1956.50m .. cropland.2009.50m,"share of 0 for n.agfo=0: 1956=47%, 1993=58%, 2009=63%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,urban.1956.50m .. urban.2009.50m,"share of 0 for n.gard=1: 1956=72%, 1993=61%, 2009=48%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,urban.1956.500m .. urban.2009.500m,"share of 0 for n.gard=0: 1956=54%, 1993=52%, 2009=36%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,urban.1956.500m .. urban.2009.500m,"share of 0 for n.gard=1: 1956=20%, 1993=20%, 2009=4%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,urban.1956.500m .. urban.2009.500m,"share of 0 for n.agfo=0: 1956=48%, 1993=47%, 2009=31%"
+introduction_pathways_non-native_plants,invaded_niche_pathways.csv,drift,regressive.1956.2009.50m .. regressive.1993.2009.50m,"share of 0 for n.gard=1: 1956=24%, 1993=40%"
+introduction_pathways_non-native_plants,invasion_success_pathways.csv,spike,invaded.niche.breadth,value 0 is 31% of rows
+introduction_pathways_non-native_plants,temporal_trends_contingency_table.csv,format,(file),not comma-separated
+meta_regression,meta-regression_joined_data_heterogeneity_in_replication_projects.csv,missing,pm_belief,79% empty
+meta_regression,meta-regression_joined_data_heterogeneity_in_replication_projects.csv,missing,endprice,45% empty
+meta_regression,meta-regression_joined_data_heterogeneity_in_replication_projects.csv,missing,transactions,45% empty
+meta_regression,meta-regression_joined_data_heterogeneity_in_replication_projects.csv,missing,trading_volume,45% empty
+meta_regression,meta-regression_joined_data_heterogeneity_in_replication_projects.csv,duplicate,po,|r| > 0.999 with po1
+meta_regression_raw,meta-regression_replication_success_data_heterogeneity_in_replication_projects.csv,missing,pm_belief,73% empty
+meta_regression_raw,meta-regression_replication_success_data_heterogeneity_in_replication_projects.csv,duplicate,po,|r| > 0.999 with po1
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,volume,"empty by subjects.o: anyone=0%, community=80%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,volume,"empty by drop: False=0%, True=31%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,issue,"empty by subjects.o: anyone=0%, community=80%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,issue,"empty by drop: False=0%, True=31%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,spike,length,value 6 is 31% of rows
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by discipline: Cognitive=17%, Social=37%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by effect_type: correlation=2%, interaction=2%, main effect=38%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by online.o: 0.0=28%, 1.0=92%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by compensation.o: cash=38%, credit=37%, mixed=45%, nothing=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by compensation.r: cash=18%, credit=31%, mixed=35%, nothing=29%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by subjects.o: anyone=1%, community=0%, students=39%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by replicated: 0.0=17%, 1.0=51%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by project: ml1=44%, ml3=10%, rpp=6%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by seniority.o: Assistant=0%, Associate Professor=43%, Professor=32%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by same_online: 0.0=45%, 1.0=27%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by us_lab.o: 0=11%, 1=37%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,length,"share of 6 by drop: False=35%, True=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by discipline: Cognitive=0%, Social=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by compensation.o: cash=19%, credit=0%, mixed=0%, nothing=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by subjects.o: anyone=52%, community=83%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by replicated: 0.0=17%, 1.0=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by project: ml1=19%, ml3=0%, rpp=2%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by seniority.o: Assistant=100%, Associate Professor=0%, Professor=9%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by same_subjects: 0=36%, 1=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by us_lab.o: 0=0%, 1=16%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,effect_size.o,"empty by drop: False=0%, True=96%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by discipline: Cognitive=0%, Social=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by compensation.o: cash=19%, credit=0%, mixed=0%, nothing=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by subjects.o: anyone=52%, community=83%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by replicated: 0.0=17%, 1.0=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by project: ml1=19%, ml3=0%, rpp=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by seniority.o: Assistant=100%, Associate Professor=0%, Professor=9%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by same_subjects: 0=36%, 1=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by us_lab.o: 0=0%, 1=16%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,p_value.o,"empty by drop: False=0%, True=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,n.o,"empty by compensation.o: cash=0%, credit=0%, mixed=0%, nothing=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,n.o,"empty by subjects.o: anyone=26%, community=80%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,n.o,"empty by seniority.o: Assistant=100%, Associate Professor=0%, Professor=4%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,n.o,"empty by same_subjects: 0=24%, 1=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,n.o,"empty by drop: False=0%, True=63%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by discipline: Cognitive=0%, Social=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by compensation.o: cash=19%, credit=0%, mixed=0%, nothing=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by subjects.o: anyone=52%, community=83%, students=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by replicated: 0.0=17%, 1.0=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by project: ml1=19%, ml3=0%, rpp=2%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by seniority.o: Assistant=100%, Associate Professor=0%, Professor=9%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by same_subjects: 0=36%, 1=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by us_lab.o: 0=0%, 1=16%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power.o,"empty by drop: False=0%, True=96%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by discipline: Cognitive=0%, Social=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by compensation.o: cash=19%, credit=1%, mixed=1%, nothing=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by subjects.o: anyone=52%, community=80%, students=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by replicated: 0.0=17%, 1.0=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by project: ml1=19%, ml3=1%, rpp=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by seniority.o: Assistant=100%, Associate Professor=4%, Professor=9%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by same_subjects: 0=36%, 1=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by us_lab.o: 0=0%, 1=16%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,power_planned.r,"empty by drop: False=1%, True=94%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,missing,endprice,94% empty
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,endprice,"empty by effect_type: correlation=98%, interaction=83%, main effect=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,endprice,"empty by compensation.r: cash=66%, credit=98%, mixed=90%, nothing=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,endprice,"empty by project: ml1=100%, ml3=100%, rpp=60%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,missing,transactions,94% empty
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,transactions,"empty by effect_type: correlation=98%, interaction=83%, main effect=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,transactions,"empty by compensation.r: cash=66%, credit=98%, mixed=90%, nothing=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,transactions,"empty by project: ml1=100%, ml3=100%, rpp=59%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,missing,trading_volume,94% empty
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,trading_volume,"empty by effect_type: correlation=98%, interaction=83%, main effect=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,trading_volume,"empty by compensation.r: cash=66%, credit=98%, mixed=90%, nothing=95%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,trading_volume,"empty by project: ml1=100%, ml3=100%, rpp=59%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,replicated,"empty by drop: False=1%, True=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by discipline: Cognitive=1%, Social=18%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by compensation.o: cash=20%, credit=1%, mixed=1%, nothing=26%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by subjects.o: anyone=52%, community=83%, students=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by replicated: 0.0=17%, 1.0=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by project: ml1=19%, ml3=2%, rpp=3%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by seniority.o: Assistant=100%, Associate Professor=4%, Professor=10%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by same_subjects: 0=36%, 1=1%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by us_lab.o: 0=1%, 1=17%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,miss_gap,relative_es,"empty by drop: False=1%, True=97%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,spike,author_citations_max.o,value 45135 is 22% of rows
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by effect_type: correlation=0%, interaction=0%, main effect=27%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by online.o: 0.0=23%, 1.0=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by compensation.o: cash=30%, credit=36%, mixed=0%, nothing=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by subjects.o: anyone=0%, community=0%, students=28%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by replicated: 0.0=4%, 1.0=48%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by project: ml1=31%, ml3=10%, rpp=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by seniority.o: Assistant=0%, Associate Professor=0%, Professor=25%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by us_lab.o: 0=0%, 1=29%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,group_gap,author_citations_max.o,"share of 45135 by drop: False=26%, True=0%"
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,duplicate,n.o,|r| > 0.999 with n_planned.r
+meta_regression_raw,meta-regression_study_data_heterogeneity_in_replication_projects.csv,duplicate,n_planned.r,|r| > 0.999 with n.r
+nls_incarceration,nls_incarceration_processed.csv,spike,composite_wealth_1985,value 0 is 27% of rows
+nls_incarceration,nls_incarceration_processed.csv,spike,composite_wealth_1990,value 0 is 25% of rows
+nls_incarceration,nls_incarceration_processed.csv,group_gap,composite_wealth_1990,"share of 0 by ever_jailed: 0=24%, 1=46%"
+nls_incarceration,nls_incarceration_processed.csv,spike,composite_wealth_1996,value 0 is 38% of rows
+nls_incarceration,nls_incarceration_processed.csv,group_gap,composite_wealth_1996,"share of 0 by race: black=34%, hipanic=25%, white=43%"
+nls_incarceration,nls_incarceration_processed.csv,group_gap,composite_wealth_1996,"share of 0 by ever_jailed: 0=38%, 1=54%"
+nls_incarceration,nls_incarceration_processed.csv,drift,composite_wealth_1985 .. composite_wealth_1996,"share of 0 for race=white: 1985=23%, 1990=23%, 1996=43%"
+nls_incarceration,nls_incarceration_processed.csv,dup_rows,(all),16% of rows are exact duplicates
+nls_raw,nls_raw.csv,missing,"Occupation of adult male in household at age 14, 1979",31% empty
+nls_raw,nls_raw.csv,miss_gap,"Occupation of adult male in household at age 14, 1979","empty by Racial/ethnic cohort, 1979: 1=34%, 2=47%, 3=22%"
+nls_raw,nls_raw.csv,miss_gap,"Occupation of adult male in household at age 14, 1979","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=24%, 2.0=28%, 3.0=29%, 4.0=43%"
+nls_raw,nls_raw.csv,spike,"Highest grade completed by respondent's mother, 1979",value 12 is 41% of rows
+nls_raw,nls_raw.csv,group_gap,"Highest grade completed by respondent's mother, 1979","share of 12 by Racial/ethnic cohort, 1979: 1=19%, 2=31%, 3=46%"
+nls_raw,nls_raw.csv,group_gap,"Highest grade completed by respondent's mother, 1979","share of 12 by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=44%, 2.0=40%, 3.0=38%, 4.0=28%"
+nls_raw,nls_raw.csv,miss_gap,"Highest grade completed by respondent's father, 1979","empty by Racial/ethnic cohort, 1979: 1=18%, 2=26%, 3=8%"
+nls_raw,nls_raw.csv,spike,"Highest grade completed by respondent's father, 1979",value 12 is 34% of rows
+nls_raw,nls_raw.csv,spike,"Highest grade completed, 1979",value 12 is 27% of rows
+nls_raw,nls_raw.csv,group_gap,"Highest grade completed, 1979","share of 12 by Ever convicted of an illegal act in adult court before 1980: 0.0=13%, 1.0=34%"
+nls_raw,nls_raw.csv,missing,Ever convicted of an illegal act in adult court before 1980,94% empty
+nls_raw,nls_raw.csv,miss_gap,Ever convicted of an illegal act in adult court before 1980,"empty by Ever been sentenced in any correctional institution before 1980: 0.0=79%, 1.0=26%"
+nls_raw,nls_raw.csv,missing,Ever been sentenced in any correctional institution before 1980,78% empty
+nls_raw,nls_raw.csv,miss_gap,Ever been sentenced in any correctional institution before 1980,"empty by Sex of respondent, 1979: 1=67%, 2=89%"
+nls_raw,nls_raw.csv,missing,"Type of residence respondent is living in, 1981",57% empty
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1981","empty by Ever convicted of an illegal act in adult court before 1980: 0.0=58%, 1.0=42%"
+nls_raw,nls_raw.csv,missing,"Rank in class last year attended at this school, 1981",55% empty
+nls_raw,nls_raw.csv,miss_gap,"Rank in class last year attended at this school, 1981","empty by Ever been sentenced in any correctional institution before 1980: 0.0=65%, 1.0=91%"
+nls_raw,nls_raw.csv,miss_gap,"Rank in class last year attended at this school, 1981","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=40%, 2.0=43%, 3.0=48%, 4.0=69%"
+nls_raw,nls_raw.csv,missing,"Number of students in class last year attended at this school, 1981",55% empty
+nls_raw,nls_raw.csv,miss_gap,"Number of students in class last year attended at this school, 1981","empty by Ever been sentenced in any correctional institution before 1980: 0.0=64%, 1.0=90%"
+nls_raw,nls_raw.csv,miss_gap,"Number of students in class last year attended at this school, 1981","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=39%, 2.0=42%, 3.0=47%, 4.0=68%"
+nls_raw,nls_raw.csv,missing,"Type of residence respondent is living in, 1982",49% empty
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1982","empty by Racial/ethnic cohort, 1979: 1=55%, 2=59%, 3=43%"
+nls_raw,nls_raw.csv,missing,"Type of residence respondent is living in, 1983",34% empty
+nls_raw,nls_raw.csv,missing,"Market value of residential property respondent/spouse own, 1985",87% empty
+nls_raw,nls_raw.csv,missing,"Total market value of farm, business, and other property, 1985",96% empty
+nls_raw,nls_raw.csv,missing,"Market Value of vehicles respondent/spouse own, 1985",43% empty
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 1985","empty by Racial/ethnic cohort, 1979: 1=41%, 2=61%, 3=36%"
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 1985","empty by Ever been sentenced in any correctional institution before 1980: 0.0=41%, 1.0=57%"
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 1985","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=26%, 2.0=30%, 3.0=29%, 4.0=51%"
+nls_raw,nls_raw.csv,missing,"Total market value of items over $500, 1985",57% empty
+nls_raw,nls_raw.csv,miss_gap,"Total market value of items over $500, 1985","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=41%, 2.0=44%, 3.0=49%, 4.0=67%"
+nls_raw,nls_raw.csv,missing,"Net amount respondent/spouse put into savings since last interview, 1989",79% empty
+nls_raw,nls_raw.csv,miss_gap,"Net amount respondent/spouse put into savings since last interview, 1989","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=6%, 2.0=100%, 3.0=100%, 4.0=100%"
+nls_raw,nls_raw.csv,missing,"Net amount respondent/spouse took out of savings since last interview, 1989",78% empty
+nls_raw,nls_raw.csv,miss_gap,"Net amount respondent/spouse took out of savings since last interview, 1989","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=100%, 2.0=8%, 3.0=100%, 4.0=100%"
+nls_raw,nls_raw.csv,missing,"Total net family income, previous calendar year, 1989",31% empty
+nls_raw,nls_raw.csv,missing,"Market value of residential property respondent/spouse own, 1990",70% empty
+nls_raw,nls_raw.csv,miss_gap,"Market value of residential property respondent/spouse own, 1990","empty by Racial/ethnic cohort, 1979: 1=73%, 2=85%, 3=64%"
+nls_raw,nls_raw.csv,miss_gap,"Market value of residential property respondent/spouse own, 1990","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=55%, 2.0=58%, 3.0=59%, 4.0=83%"
+nls_raw,nls_raw.csv,missing,"Total market value of farm, business, and other property, 1990",94% empty
+nls_raw,nls_raw.csv,missing,"Market Value of vehicles respondent/spouse own, 1990",36% empty
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 1990","empty by Racial/ethnic cohort, 1979: 1=36%, 2=50%, 3=30%"
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 1990","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=14%, 2.0=16%, 3.0=19%, 4.0=44%"
+nls_raw,nls_raw.csv,missing,"Total market value of items over $500, 1990",49% empty
+nls_raw,nls_raw.csv,miss_gap,"Total market value of items over $500, 1990","empty by Ever been sentenced in any correctional institution before 1980: 0.0=51%, 1.0=66%"
+nls_raw,nls_raw.csv,miss_gap,"Total market value of items over $500, 1990","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=27%, 2.0=31%, 3.0=38%, 4.0=62%"
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1991","empty by Racial/ethnic cohort, 1979: 1=12%, 2=15%, 3=39%"
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1992","empty by Racial/ethnic cohort, 1979: 1=11%, 2=15%, 3=39%"
+nls_raw,nls_raw.csv,missing,"Weight of respondent, 1992",30% empty
+nls_raw,nls_raw.csv,miss_gap,"Weight of respondent, 1992","empty by Racial/ethnic cohort, 1979: 1=12%, 2=17%, 3=41%"
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1993","empty by Racial/ethnic cohort, 1979: 1=12%, 2=14%, 3=40%"
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1994","empty by Racial/ethnic cohort, 1979: 1=14%, 2=15%, 3=41%"
+nls_raw,nls_raw.csv,missing,"Type of residence respondent is living in, 1996",32% empty
+nls_raw,nls_raw.csv,miss_gap,"Type of residence respondent is living in, 1996","empty by Racial/ethnic cohort, 1979: 1=17%, 2=17%, 3=42%"
+nls_raw,nls_raw.csv,missing,"Family net wealth, 1996 (key data point)",45% empty
+nls_raw,nls_raw.csv,miss_gap,"Family net wealth, 1996 (key data point)","empty by Racial/ethnic cohort, 1979: 1=32%, 2=33%, 3=53%"
+nls_raw,nls_raw.csv,missing,"Market value of residential property respondent/spouse own, 1996",66% empty
+nls_raw,nls_raw.csv,miss_gap,"Market value of residential property respondent/spouse own, 1996","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=49%, 2.0=56%, 3.0=54%, 4.0=78%"
+nls_raw,nls_raw.csv,missing,"Total market value of farm, business, and other property, 1996",94% empty
+nls_raw,nls_raw.csv,missing,"Market Value of vehicles respondent/spouse own, 96",46% empty
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 96","empty by Ever been sentenced in any correctional institution before 1980: 0.0=50%, 1.0=68%"
+nls_raw,nls_raw.csv,miss_gap,"Market Value of vehicles respondent/spouse own, 96","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=30%, 2.0=31%, 3.0=35%, 4.0=52%"
+nls_raw,nls_raw.csv,missing,"Total market value of items over $500, 1996",58% empty
+nls_raw,nls_raw.csv,miss_gap,"Total market value of items over $500, 1996","empty by Was more money put into or taken out of R/spouse savings since last interview, 1989: 1.0=41%, 2.0=45%, 3.0=49%, 4.0=68%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,spike,Duration,value 0 is 22% of rows
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Status: Completed (31)=0%, Suspended (22)=69%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by D10_ML_Management_Framework_CRISP-DM: not quoted=19%, quoted=41%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q4_ML_Life_Cycle_Main_Problems_Model_Other_Free_Third: -66=87%, -99=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Project_Lead: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Business_Analyst: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Requirement_Engineer: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Solution_Architect: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Data_Scientist: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Developer: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Tester: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q8_ML_Addressing_Others: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Interviews: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Scenarios: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Prototyping: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Workshops_Meetings: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Observation: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q9_ML_Elicitation_Others: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Not_Documented: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Vision_Document: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Requirements_Lists: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Goal_Models: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Use_Case_Models: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Prototypes: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_User_Stories: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_BDD_Scenarios: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_MLCanvas: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Notebooks: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Data_Models: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q10_ML_Documentation_Others: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Not_Considered: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Data_Quality: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Accountability: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Ethics_Fairness: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Explainability: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Interactiveness: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Reliability: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Model_Transparency: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Compatibility: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Maintanibility: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Performance: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Portability: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Privacy: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Reliability: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Safety: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Security: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_System_Usability: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Others: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q11_ML_NFRs_Others_Free: -66=74%, -99=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Customer_Expectactions: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Eliciting_Analyzing: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Aligning_Requirements_Data: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Conflicts: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_New_Quality_Attributes: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Documentation: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Selecting_Metrics: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Verification: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Changing_Requirements: -77=74%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Others: -77=74%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q12_ML_Most_Difficult_Activity_Others_Free: -66=74%, -99=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q13_Model_Deploy_Approach_Embedded_Model: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q13_Model_Deploy_Approach_Service: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q13_Model_Deploy_Approach_PaaS: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q13_Model_Deploy_Approach_Others: -77=71%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q14_Model_Deploy_Pipeline_Yes: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q14_Model_Deploy_Pipeline_No: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q16_Model_Monitor_Aspects_Input_And_Output: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q16_Model_Monitor_Aspects_Interpretability_Output: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q16_Model_Monitor_Aspects_Output_And_Decisions: -77=71%, not quoted=0%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q16_Model_Monitor_Aspects_Fairness: -77=71%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q16_Model_Monitor_Aspects_Others: -77=71%, not quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Duration,"share of 0 by Q17_Automated_Machine_Learning_Tools_Yes_No: -77=71%, No=0%, Yes, Please, specify=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,sentinel,D5_Software_Experience,"value -99 in 9% of rows, outside the rest"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,spike,D6_ML_Experience,value 1 is 21% of rows
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,D6_ML_Experience,"share of 1 by D9_ML_Project_Team_Size: 0=0%, 1-5 members=26%, 6-10 members=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,D6_ML_Experience,"share of 1 by D13_ML_Programming_Language_C: not quoted=24%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,D6_ML_Experience,"share of 1 by D13_ML_Programming_Language_Java: not quoted=23%, quoted=7%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,D6_ML_Experience,"share of 1 by Q10_ML_Documentation_Not_Documented: -77=22%, not quoted=17%, quoted=37%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,D6_ML_Experience,"share of 1 by Q14_Model_Deploy_Pipeline_No: -77=23%, not quoted=10%, quoted=25%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,sentinel,D6_ML_Experience,"value -99 in 9% of rows, outside the rest"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,sentinel,D7_Total_ML_Projects,"value -99 in 9% of rows, outside the rest"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,spike,Q7_ML_Solution_Optimality_Extra_Effort,value -77 is 37% of rows
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Status: Completed (31)=13%, Suspended (22)=90%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D9_ML_Project_Team_Size: 0=90%, 1-5 members=31%, 6-10 members=29%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D10_ML_Management_Framework_Kanban: not quoted=42%, quoted=24%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D10_ML_Management_Framework_Scrum: not quoted=47%, quoted=27%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D12_ML_Project_Context_Tellecom: not quoted=40%, quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D13_ML_Programming_Language_Python: not quoted=70%, quoted=29%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D13_ML_Programming_Language_R: not quoted=40%, quoted=24%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D13_ML_Programming_Language_Others: not quoted=39%, quoted=23%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D14_ML_Purpose_Prediction: not quoted=52%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D14_ML_Purpose_Classification: not quoted=52%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D14_ML_Purpose_Clustering: not quoted=44%, quoted=27%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Decision_Tree: not quoted=45%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Ensembles: not quoted=44%, quoted=26%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_KMeans: not quoted=46%, quoted=21%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_KNN: not quoted=43%, quoted=23%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Linear_Regression: not quoted=41%, quoted=26%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Logistic_Regression: not quoted=43%, quoted=24%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Naive_Bayes: not quoted=40%, quoted=23%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_Neural_Networks: not quoted=50%, quoted=25%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by D15_ML_Algorithms_SVM: not quoted=44%, quoted=23%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q4_ML_Life_Cycle_Main_Problems_Model_Other_Free_Third: -66=100%, -99=16%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Project_Lead: -77=93%, not quoted=25%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Business_Analyst: -77=93%, not quoted=16%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Requirement_Engineer: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Solution_Architect: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Data_Scientist: -77=93%, not quoted=23%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Developer: -77=93%, not quoted=15%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Tester: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q8_ML_Addressing_Others: -77=93%, not quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Interviews: -77=93%, not quoted=22%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Scenarios: -77=93%, not quoted=19%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Prototyping: -77=93%, not quoted=21%, quoted=1%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Workshops_Meetings: -77=93%, not quoted=20%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Observation: -77=93%, not quoted=17%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q9_ML_Elicitation_Others: -77=93%, not quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Not_Documented: -77=93%, not quoted=14%, quoted=10%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Vision_Document: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Requirements_Lists: -77=93%, not quoted=18%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Goal_Models: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Use_Case_Models: -77=93%, not quoted=16%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Prototypes: -77=93%, not quoted=16%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_User_Stories: -77=93%, not quoted=18%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_BDD_Scenarios: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_MLCanvas: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Notebooks: -77=93%, not quoted=20%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Data_Models: -77=93%, not quoted=16%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q10_ML_Documentation_Others: -77=93%, not quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Not_Considered: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Data_Quality: -77=93%, not quoted=28%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Accountability: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Ethics_Fairness: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Explainability: -77=93%, not quoted=20%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Interactiveness: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Reliability: -77=93%, not quoted=19%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Model_Transparency: -77=93%, not quoted=15%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Compatibility: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Maintanibility: -77=93%, not quoted=15%, quoted=8%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Performance: -77=93%, not quoted=20%, quoted=1%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Portability: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Privacy: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Reliability: -77=93%, not quoted=16%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Safety: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Security: -77=93%, not quoted=15%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_System_Usability: -77=93%, not quoted=17%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Others: -77=93%, not quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q11_ML_NFRs_Others_Free: -66=93%, -99=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Customer_Expectactions: -77=93%, not quoted=27%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Eliciting_Analyzing: -77=93%, not quoted=17%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Aligning_Requirements_Data: -77=93%, not quoted=23%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Conflicts: -77=93%, not quoted=18%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_New_Quality_Attributes: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Documentation: -77=93%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Selecting_Metrics: -77=93%, not quoted=18%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Verification: -77=93%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Changing_Requirements: -77=93%, not quoted=17%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Others: -77=93%, not quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q12_ML_Most_Difficult_Activity_Others_Free: -66=93%, -99=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q13_Model_Deploy_Approach_Embedded_Model: -77=90%, not quoted=21%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q13_Model_Deploy_Approach_Service: -77=90%, not quoted=23%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q13_Model_Deploy_Approach_PaaS: -77=90%, not quoted=17%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q13_Model_Deploy_Approach_Others: -77=90%, not quoted=11%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q14_Model_Deploy_Pipeline_Yes: -77=90%, not quoted=16%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q14_Model_Deploy_Pipeline_No: -77=90%, not quoted=27%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q16_Model_Monitor_Aspects_Input_And_Output: -77=90%, not quoted=24%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q16_Model_Monitor_Aspects_Interpretability_Output: -77=90%, not quoted=16%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q16_Model_Monitor_Aspects_Output_And_Decisions: -77=90%, not quoted=25%, quoted=1%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q16_Model_Monitor_Aspects_Fairness: -77=90%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q16_Model_Monitor_Aspects_Others: -77=90%, not quoted=12%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q7_ML_Solution_Optimality_Extra_Effort,"share of -77 by Q17_Automated_Machine_Learning_Tools_Yes_No: -77=90%, No=6%, Yes, Please, specify=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,spike,Q15_Model_Deploy_Production_Monitoring,value -77 is 42% of rows
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Status: Completed (31)=15%, Suspended (22)=100%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D9_ML_Project_Team_Size: 0=93%, 1-5 members=35%, 6-10 members=38%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D10_ML_Management_Framework_Kanban: not quoted=48%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D10_ML_Management_Framework_Scrum: not quoted=52%, quoted=32%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D12_ML_Project_Context_Tellecom: not quoted=45%, quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D13_ML_Programming_Language_Python: not quoted=81%, quoted=32%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D13_ML_Programming_Language_R: not quoted=45%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D14_ML_Purpose_Prediction: not quoted=57%, quoted=33%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D14_ML_Purpose_Classification: not quoted=57%, quoted=33%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D14_ML_Purpose_Clustering: not quoted=48%, quoted=32%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Decision_Tree: not quoted=53%, quoted=29%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Ensembles: not quoted=49%, quoted=30%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_KMeans: not quoted=49%, quoted=28%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_KNN: not quoted=49%, quoted=23%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Linear_Regression: not quoted=46%, quoted=31%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Logistic_Regression: not quoted=48%, quoted=27%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Naive_Bayes: not quoted=45%, quoted=25%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_Neural_Networks: not quoted=53%, quoted=31%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by D15_ML_Algorithms_SVM: not quoted=47%, quoted=31%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q4_ML_Life_Cycle_Main_Problems_Model_Other_Free_Third: -66=100%, -99=22%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Project_Lead: -77=100%, not quoted=28%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Business_Analyst: -77=100%, not quoted=22%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Requirement_Engineer: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Solution_Architect: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Data_Scientist: -77=100%, not quoted=26%, quoted=7%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Developer: -77=100%, not quoted=18%, quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Tester: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q8_ML_Addressing_Others: -77=100%, not quoted=16%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Interviews: -77=100%, not quoted=27%, quoted=7%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Scenarios: -77=100%, not quoted=24%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Prototyping: -77=100%, not quoted=25%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Workshops_Meetings: -77=100%, not quoted=24%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Observation: -77=100%, not quoted=22%, quoted=8%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q9_ML_Elicitation_Others: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Not_Documented: -77=100%, not quoted=16%, quoted=20%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Vision_Document: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Requirements_Lists: -77=100%, not quoted=21%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Goal_Models: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Use_Case_Models: -77=100%, not quoted=20%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Prototypes: -77=100%, not quoted=20%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_User_Stories: -77=100%, not quoted=24%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_BDD_Scenarios: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_MLCanvas: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Notebooks: -77=100%, not quoted=22%, quoted=8%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Data_Models: -77=100%, not quoted=20%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q10_ML_Documentation_Others: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Not_Considered: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Data_Quality: -77=100%, not quoted=36%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Accountability: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Ethics_Fairness: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Explainability: -77=100%, not quoted=23%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Interactiveness: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Reliability: -77=100%, not quoted=21%, quoted=10%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Model_Transparency: -77=100%, not quoted=19%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Compatibility: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Maintanibility: -77=100%, not quoted=19%, quoted=8%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Performance: -77=100%, not quoted=25%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Portability: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Privacy: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Reliability: -77=100%, not quoted=20%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Safety: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Security: -77=100%, not quoted=20%, quoted=0%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_System_Usability: -77=100%, not quoted=22%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Others: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q11_ML_NFRs_Others_Free: -66=100%, -99=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Customer_Expectactions: -77=100%, not quoted=30%, quoted=9%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Eliciting_Analyzing: -77=100%, not quoted=20%, quoted=8%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Aligning_Requirements_Data: -77=100%, not quoted=24%, quoted=10%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Conflicts: -77=100%, not quoted=19%, quoted=13%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_New_Quality_Attributes: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Documentation: -77=100%, not quoted=19%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Selecting_Metrics: -77=100%, not quoted=23%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Verification: -77=100%, not quoted=18%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Changing_Requirements: -77=100%, not quoted=22%, quoted=6%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Others: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q12_ML_Most_Difficult_Activity_Others_Free: -66=100%, -99=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q13_Model_Deploy_Approach_Embedded_Model: -77=100%, not quoted=24%, quoted=1%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q13_Model_Deploy_Approach_Service: -77=100%, not quoted=24%, quoted=7%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q13_Model_Deploy_Approach_PaaS: -77=100%, not quoted=19%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q13_Model_Deploy_Approach_Others: -77=100%, not quoted=14%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q14_Model_Deploy_Pipeline_Yes: -77=100%, not quoted=20%, quoted=2%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q14_Model_Deploy_Pipeline_No: -77=100%, not quoted=30%, quoted=7%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q16_Model_Monitor_Aspects_Input_And_Output: -77=100%, not quoted=27%, quoted=4%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q16_Model_Monitor_Aspects_Interpretability_Output: -77=100%, not quoted=18%, quoted=5%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q16_Model_Monitor_Aspects_Output_And_Decisions: -77=100%, not quoted=27%, quoted=3%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q16_Model_Monitor_Aspects_Fairness: -77=100%, not quoted=17%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q16_Model_Monitor_Aspects_Others: -77=100%, not quoted=15%"
+requirements_engineering_for_ML_enabled_systems,requirements_engineering_for_ML-enabled_systems.csv,group_gap,Q15_Model_Deploy_Production_Monitoring,"share of -77 by Q17_Automated_Machine_Learning_Tools_Yes_No: -77=100%, No=6%, Yes, Please, specify=6%"
+worldbank_education_gdp,worldbank_education_gdp.csv,coverage,GNI per capita (constant 2015 USdollar) / SSF,5 of 41 years have a value
+worldbank_education_gdp_indicators,GNI_per_capita_constant_2015_USdollar.csv,coverage,GNI_per_capita_constant_2015_USdollar / SSF,5 of 41 years have a value

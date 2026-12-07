@@ -1,0 +1,34 @@
+archaeology/capital.csv: 39x15, 0 flags
+archaeology/pollen_openness_score_Belau_Woserin_Feeser_et_al_2019.csv: 4084x13, 1 flags
+archaeology/time_series_data.csv: 3601x37, 25 flags
+introduction_pathways_non-native_plants/invaded_niche_pathways.csv: 632x37, 36 flags
+introduction_pathways_non-native_plants/invasion_success_pathways.csv: 81x19, 1 flags
+introduction_pathways_non-native_plants/temporal_trends_contingency_table.csv: 12x3, 1 flags
+meta_regression/meta-regression_joined_data_heterogeneity_in_replication_projects.csv: 86x60, 5 flags
+meta_regression_raw/meta-regression_replication_success_data_heterogeneity_in_replication_projects.csv: 143x15, 2 flags
+meta_regression_raw/meta-regression_study_data_heterogeneity_in_replication_projects.csv: 927x57, 92 flags
+nls_incarceration/nls_incarceration_processed.csv: 12013x6, 8 flags
+nls_raw/nls_raw.csv: 12686x61, 66 flags
+nls_ses/nls_ses_processed.csv: 8773x9, 0 flags
+requirements_engineering_for_ML_enabled_systems/requirements_engineering_for_ML-enabled_systems.csv: 276x202, 260 flags
+worldbank_education_gdp/worldbank_education_gdp.csv: 12x45, 1 flags
+worldbank_education_gdp_indicators/Adjusted_savings_education_expenditure_percentage_of_GNI.csv: 2x43, 0 flags
+worldbank_education_gdp_indicators/Exports_of_goods_and_services_annual_percentage_growth.csv: 2x43, 0 flags
+worldbank_education_gdp_indicators/GNI_per_capita_constant_2015_USdollar.csv: 2x43, 1 flags
+worldbank_education_gdp_indicators/Labor_force_participation_rate_total_percentage_of_total_population_ages_15+_modeled_ILO_estimate.csv: 2x43, 0 flags
+worldbank_education_gdp_indicators/School_enrollment_primary_percentage_gross.csv: 2x43, 0 flags
+worldbank_education_gdp_indicators/School_enrollment_secondary_percentage_gross.csv: 2x43, 0 flags
+
+499 flags
+
+check                                            coverage  drift  dup_rows  duplicate  format  group_gap  miss_gap  missing  sentinel  spike
+dataset                                                                                                                                     
+archaeology                                             0      0         0          8       0          0         0       13         0      5
+introduction_pathways_non-native_plants                 0      7         0          0       2         12         0        0         0     17
+meta_regression                                         0      0         0          1       0          0         0        4         0      0
+meta_regression_raw                                     0      0         0          3       0         21        64        4         0      2
+nls_incarceration                                       0      1         1          0       0          3         0        0         0      3
+nls_raw                                                 0      0         0          0       0          3        34       26         0      3
+requirements_engineering_for_ML_enabled_systems         0      0         0          0       0        253         0        0         3      4
+worldbank_education_gdp                                 1      0         0          0       0          0         0        0         0      0
+worldbank_education_gdp_indicators                      1      0         0          0       0          0         0        0         0      0

@@ -1,0 +1,72 @@
+
+[1a] Gold 13-0 (black women's Gini, 3 years) matches exactly only with zeros kept
+    -> HOLDS
+    gold: [0.937317, 0.857276, 0.809152]
+    zeros kept: [0.937317, 0.857276, 0.809152]
+    zeros dropped: [0.863105, 0.78349, 0.711117]
+    duplicate rows dropped: [0.913015, 0.817598, 0.762187]
+
+[1b] Gold 14-0 (black females' median +X% 1985-1990) matches exactly only with zeros kept
+    -> HOLDS
+    gold: +1385.71%
+    zeros kept: median 175 -> 2600 = +1385.71%
+    zeros dropped: median 3832 -> 8100 = +111.38%
+    duplicate rows dropped: median 1300 -> 5500 = +323.08%
+
+[1c] Gold 15-0's Gini values match exactly with zeros kept
+    -> HOLDS
+    gold numbers: [0.775593, 0.781602, 0.792018, 0.797468]
+    white female: zeros kept 0.775593 -> 0.781602 | zeros dropped 0.714196 -> 0.616227 | duplicate rows dropped 0.736004 -> 0.744636
+    white male: zeros kept 0.792018 -> 0.797468 | zeros dropped 0.715482 -> 0.639023 | duplicate rows dropped 0.741236 -> 0.74986
+
+[3] Gold 15-0's direction (white inequality rises 1990-1996) reverses with zeros dropped
+    -> HOLDS
+    change with zeros dropped (female, male): [-0.097969, -0.076459]
+
+[2] Gold 10-0 (white median highest from 1985 on) holds only with zeros dropped
+    -> HOLDS
+    gold: 1985 onwards, white individuals have a significantly higher median wealth compared to black and Hispanic individuals.
+    zeros kept: white highest in every year = False; 1996 medians {'black': 4000.0, 'hipanic': 16000.0, 'white': 8850.0}
+    zeros dropped: white highest in every year = True; 1996 medians {'black': 21100.0, 'hipanic': 58100.0, 'white': 126000.0}
+    duplicate rows dropped: white highest in every year = True; 1996 medians {'black': 10000.0, 'hipanic': 24000.0, 'white': 37100.0}
+
+    share of $0 values by race and year (processed file):
+             1985  1990  1996
+    race                     
+    black    0.38  0.30  0.34
+    hipanic  0.25  0.23  0.25
+    white    0.23  0.23  0.43
+
+[5] Whole sample groups (1,643 respondents, one racial cohort) have no 1996 wealth value in the raw file
+    -> HOLDS
+    groups fully missing in 1996: [9, 12], n = 1643, cohort code = [np.int64(3)]
+    all sample groups:
+                                      n  cohort  missing_1985  missing_1990  missing_1996
+      Sample ID, 1979 (interview)                                                        
+      1                            2236       3          0.12          0.19          0.26
+      2                             203       3          0.09          0.21          0.21
+      3                             346       2          0.09          0.16          0.29
+      4                             218       1          0.12          0.24          0.31
+      5                            2279       3          0.15          0.21          0.33
+      6                             198       3          0.13          0.17          0.27
+      7                             405       2          0.11          0.20          0.31
+      8                             226       1          0.13          0.26          0.34
+      9                             742       3          0.11          0.18          1.00
+      10                           1105       2          0.12          0.20          0.29
+      11                            729       1          0.11          0.18          0.26
+      12                            901       3          0.14          0.20          1.00
+      13                           1067       2          0.15          0.19          0.30
+      14                            751       1          0.17          0.24          0.33
+      15                            609       3          0.89          0.89          0.90
+      16                            162       2          0.58          0.62          0.66
+      17                             53       1          0.40          0.51          0.51
+      18                            342       3          0.98          0.98          0.98
+      19                             89       2          0.94          0.94          0.97
+      20                             25       1          0.92          0.92          0.88
+
+[4] DataSTORM inspected 10 DiscoveryBench cases and could not verify the gold computations
+    -> HOLDS
+    found: "Upon manual inspection of 10 cases, we were unable to verify the computations underlying the gold labels, and observed that many appear to contain erroneous annotations."
+    found: "do not include code or intermediate steps explaining how the labels were derived"
+
+Summary: 1a=holds, 1b=holds, 1c=holds, 3=holds, 2=holds, 5=holds, 4=holds

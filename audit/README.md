@@ -139,3 +139,57 @@ white                   0.53                    42600.0                   0.43  
 - **The follow-up checks were done after seeing the results,** so they explain verdicts but weren't
   fixed in advance. The raw script output in `results/audit/` still shows the original verdicts.
 - **Time-series p-values are optimistic,** because the regressions don't correct for autocorrelation.
+
+## Follow-up: golds that contradict each other (nls_incarceration)
+Done after the 10-task audit, so not part of the pre-registered protocol.
+
+**Process**
+1. `audit/anomaly_scan.py` scans every test CSV with fixed thresholds (no LLM) and lists candidate
+   anomalies: value spikes, coded missing values, uneven coverage, duplicated columns and rows.
+2. Flags were read by hand. The one followed up is the jump in $0 wealth values among white
+   respondents in 1996 (23% to 43%).
+3. `audit/nls_gold_check.py` recomputes four golds on the provided file with the $0 values kept and
+   with them dropped. Each check states in a comment what result would make its claim false, and gold
+   numbers are read from the benchmark's answer key.
+
+**Result: no single treatment of the $0 values satisfies all four golds.**
+
+| Task | Gold | $0 kept | $0 dropped |
+|---|---|---|---|
+| nls_incarceration-13-0 | Black women's Gini: 0.937317, 0.857276, 0.809152 | exact match | 0.863105, 0.78349, 0.711117 |
+| nls_incarceration-14-0 | Black females' median rose 1385.71%, 1985 to 1990 | exact match | +111.38% |
+| nls_incarceration-15-0 | White inequality rose 1990 to 1996 (0.775593 to 0.781602) | exact match | falls (0.714196 to 0.616227) |
+| nls_incarceration-10-0 | White median highest from 1985 on | false in 1996 ($8,850 vs $16,000) | true ($126,000 vs $58,100) |
+
+**Cause.** In the raw NLS file, two sample groups (9 and 12; 1,643 respondents, all in the same racial
+cohort) have no 1996 wealth value at all. This matches NLSY79's supplemental sample of economically
+disadvantaged white respondents, which was dropped after 1990. The processed file has no respondent
+ID, so individual $0 rows can't be matched to them; the evidence is that the counts line up.
+
+**Independent report.** DataSTORM (arXiv 2604.06474, Appendix D, pp. 18-19) on DiscoveryBench's train
+split: "Upon manual inspection of 10 cases, we were unable to verify the computations underlying the
+gold labels, and observed that many appear to contain erroneous annotations."
+
+**Code and results**
+
+| File | What it is |
+|---|---|
+| `audit/anomaly_scan.py` | the scan |
+| `results/audit/anomaly_flags.csv` | all 499 flags |
+| `results/audit/anomaly_scan.txt` | flag counts per dataset and check |
+| `audit/nls_gold_check.py` | the gold recomputation, the raw-file sample check and the DataSTORM quote check |
+| `results/audit/nls_gold_check.txt` | its full output |
+
+```
+.venv/bin/python audit/anomaly_scan.py discoverybench/discoverybench/real/test results/audit/anomaly_flags.csv
+.venv/bin/python audit/nls_gold_check.py
+```
+The quote check needs the paper's text (not stored here): download `arxiv.org/pdf/2604.06474`
+(sha256 `4744e647…74ee70`), extract it with `pypdf`, and pass the file as `--datastorm-text`.
+
+**Limits**
+- Most scan flags are harmless (real zeros, interpolated columns). Deciding which matter was manual.
+- Only three treatments of the data were tried.
+- In `requirements_engineering_for_ML_enabled_systems`, 82 of 276 rows hold the code -77 in the
+  questions the golds use, and some gold percentages match none of five denominators tried. This was
+  not followed up.
