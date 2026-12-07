@@ -26,7 +26,7 @@ Fields added beyond the upstream JSON:
 | `task_class` | `planted` (63 flags) or `null_control` (37) |
 | `duplicate_of` | Lowest-numbered flag sharing this flag's CSV, if any (22 flags) |
 | `gold_insights` | Official gold, verbatim from `flag-N.json`; what the paper's scorer reads |
-| `gold_insights_notebook` | Official gold with empty entries filled from `flag-N.ipynb` (18 insights in 8 flags) |
+| `gold_insights_notebook` | Official gold with empty entries filled from `flag-N.ipynb` (13 insights in 8 flags) |
 | `gold_issues` | Known problems for this flag |
 | `paper_difficulty` | 1-4 from the paper's Table 2 (flags 1-30 only; the repo has no difficulty labels) |
 
@@ -69,7 +69,7 @@ priority levels tend to have lower average completion rates across all departmen
 **Handling:** kept and labelled with `duplicate_of`. Analyses that need independent
 datasets can filter on it. The pilot excludes duplicates.
 
-### 3. Upstream extraction leaves 18 gold insights empty
+### 3. Upstream extraction leaves 13 gold insights empty
 
 The JSON files are generated from the notebooks by `benchmarks.extract_notebook_info`
 ([`insightbench/benchmarks.py` L112-127](https://github.com/ServiceNow/insight-bench/blob/33c27c1282cb7ed73267d36fb84e27b6ea8aac2b/insightbench/benchmarks.py#L112-L127)).
