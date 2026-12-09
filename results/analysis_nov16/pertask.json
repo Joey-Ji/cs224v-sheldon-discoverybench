@@ -1,0 +1,322 @@
+{
+ "archaeology-17-0": {
+  "split": "pilot",
+  "sheldon_final": 0.208,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.212,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "introduction_pathways_non-native_plants-0-2": {
+  "split": "pilot",
+  "sheldon_final": 0.226,
+  "sheldon_prior": 0.81,
+  "nodata_sonnet46": 0.13,
+  "nodata_opus55": 0.377,
+  "claude_code": 0.512,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "meta_regression-0-2": {
+  "split": "pilot",
+  "sheldon_final": 0.443,
+  "sheldon_prior": 0.41,
+  "nodata_sonnet46": 0.393,
+  "nodata_opus55": 0.314,
+  "claude_code": 0.433,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "meta_regression_raw-10-0": {
+  "split": "pilot",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "nls_incarceration-12-0": {
+  "split": "pilot",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "nls_raw-3-0": {
+  "split": "pilot",
+  "sheldon_final": 0.458,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.044,
+  "claude_code": 0.067,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "nls_ses-3-0": {
+  "split": "pilot",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.333,
+  "nodata_sonnet46": 0.231,
+  "nodata_opus55": 0.256,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "requirements_engineering_for_ML_enabled_systems-7-0": {
+  "split": "pilot",
+  "sheldon_final": 0.667,
+  "sheldon_prior": 1.0,
+  "nodata_sonnet46": 1.0,
+  "nodata_opus55": 0.889,
+  "claude_code": 0.889,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "worldbank_education_gdp-1-0": {
+  "split": "pilot",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 1.0,
+  "nodata_sonnet46": 0.006,
+  "nodata_opus55": 0.059,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "worldbank_education_gdp_indicators-3-0": {
+  "split": "pilot",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.066,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.jsonl",
+   "nodata_opus55": "results/nodata.jsonl",
+   "claude_code": "results/claude.sonnet46.jsonl",
+   "subset": "subsets/pilot10.jsonl"
+  }
+ },
+ "archaeology-32-0": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "archaeology-35-0": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "introduction_pathways_non-native_plants-3-2": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.292,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "meta_regression-0-3": {
+  "split": "heldout",
+  "sheldon_final": 0.312,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.325,
+  "nodata_opus55": 0.625,
+  "claude_code": 0.625,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "meta_regression_raw-17-0": {
+  "split": "heldout",
+  "sheldon_final": 0.071,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.049,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "meta_regression_raw-4-0": {
+  "split": "heldout",
+  "sheldon_final": 1.0,
+  "sheldon_prior": 1.0,
+  "nodata_sonnet46": 0.7,
+  "nodata_opus55": 0.6,
+  "claude_code": 0.833,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "nls_incarceration-3-4": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.0,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.149,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "nls_incarceration-9-0": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.5,
+  "nodata_sonnet46": 0.5,
+  "nodata_opus55": 0.833,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "nls_ses-8-1": {
+  "split": "heldout",
+  "sheldon_final": 0.0,
+  "sheldon_prior": 0.0,
+  "nodata_sonnet46": 0.156,
+  "nodata_opus55": 0.048,
+  "claude_code": 0.046,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ },
+ "requirements_engineering_for_ML_enabled_systems-6-0": {
+  "split": "heldout",
+  "sheldon_final": 0.5,
+  "sheldon_prior": 0.167,
+  "nodata_sonnet46": 0.333,
+  "nodata_opus55": 0.0,
+  "claude_code": 0.0,
+  "files": {
+   "final": "results/sheldon.sonnet46-session-prior.heldout10.jsonl",
+   "prior": "results/sheldon.sonnet46-session-prior.heldout10.priors.jsonl",
+   "nodata_sonnet46": "results/nodata.sonnet46.heldout10.jsonl",
+   "nodata_opus55": "results/nodata.main60.jsonl",
+   "claude_code": "results/claude.main60.jsonl",
+   "subset": "subsets/heldout10.jsonl"
+  }
+ }
+}

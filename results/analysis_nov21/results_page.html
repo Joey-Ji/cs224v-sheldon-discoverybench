@@ -1,0 +1,344 @@
+<title>SHELDON Experiment Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~900px), status board first, then one section per question; wide tables scroll in their own box. */
+:root {
+  --bg: #F6F8F9;
+  --surface: #FFFFFF;
+  --ink: #18222E;
+  --soft: #56626F;
+  --line: #DAE0E6;
+  --accent: #1E6E76;
+  --accent-tint: #E2EFF0;
+  --amber: #946000;
+  --amber-tint: #FAEFD9;
+  --red: #A13A2C;
+  --red-tint: #FBE8E4;
+  --band: #EDF1F4;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161C; --surface: #172029; --ink: #E5EAF0; --soft: #A2ADBA; --line: #2B3643;
+    --accent: #6CC2CB; --accent-tint: #173338; --amber: #E6B45C; --amber-tint: #392C14;
+    --red: #EF8E7F; --red-tint: #3C1E1A; --band: #1C2631; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161C; --surface: #172029; --ink: #E5EAF0; --soft: #A2ADBA; --line: #2B3643;
+  --accent: #6CC2CB; --accent-tint: #173338; --amber: #E6B45C; --amber-tint: #392C14;
+  --red: #EF8E7F; --red-tint: #3C1E1A; --band: #1C2631; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+main { max-width: 900px; margin: 0 auto; display: grid; gap: 52px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 38px); font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; max-width: 70ch; }
+section { display: grid; gap: 16px; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--soft); }
+.small { font-size: 14px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--band); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+header { display: grid; gap: 14px; }
+.lead { font-size: 18px; max-width: 66ch; }
+ul.plain { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+ul.plain li { max-width: 70ch; }
+
+.board { display: grid; gap: 8px; }
+.item { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.item .n { font-family: var(--display); font-weight: 600; color: var(--accent); font-size: 17px; }
+.item div { display: grid; gap: 2px; min-width: 0; }
+.item span.r { font-size: 14px; color: var(--soft); }
+.chip { display: inline-block; font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.done { background: var(--accent-tint); color: var(--accent); }
+.chip.run { background: var(--amber-tint); color: var(--amber); }
+.chip.bad { background: var(--red-tint); color: var(--red); }
+@media (max-width: 520px) { .item { grid-template-columns: 26px 1fr; } .item .chip { grid-column: 2; justify-self: start; } }
+
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.num { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.num b { font-family: var(--display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.num span { font-size: 13.5px; color: var(--soft); line-height: 1.45; }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); font-weight: 500; background: var(--band); }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--accent-tint); }
+
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.chart text { font-family: var(--body); font-size: 13px; fill: var(--ink); }
+.chart .axis text { fill: var(--soft); font-family: var(--mono); font-size: 11px; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .zero { stroke: var(--soft); stroke-width: 1.2; }
+.chart .whisk { stroke: var(--accent); stroke-width: 2.5; }
+.chart .dot { fill: var(--accent); }
+.chart .whisk.neg { stroke: var(--red); }
+.chart .dot.neg { fill: var(--red); }
+.chart .val { font-family: var(--mono); font-size: 12px; fill: var(--soft); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.answer { border-left: 3px solid var(--accent); padding: 2px 0 2px 18px; display: grid; gap: 8px; }
+.answer b.big { font-family: var(--display); font-size: 18px; font-weight: 600; }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin: 0; overflow-x: auto; }
+footer { font-size: 13px; color: var(--soft); display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">CS 224V · SHELDON-Runtime · results as of 11/21, evening</div>
+    <h1>Experiment results</h1>
+    <p class="lead">32 of our 60 DiscoveryBench tasks have a gold answer that the data reproduces. They are split, before any SHELDON run, into 8 dev tasks for iterating and 24 held-out test tasks. With everything on Sonnet 4.6, Claude Code beats the no-data model on the test set by +0.12 HMS. SHELDON numbers are being re-run after we found and fixed a harness bug that sent its shell commands to the wrong folder.</p>
+  </header>
+
+  <section aria-labelledby="vres">
+    <h2 id="vres">Results on the valid tasks (pre-registered)</h2>
+    <p class="small">Protocol fixed in <code>results/PREREG.md</code> before any run: iterate on the 8 dev tasks only, run the 24 test tasks once per frozen system, 3 runs per task, 3 judge passes per run (judge Claude Sonnet 5.5), 95% intervals from a bootstrap over datasets. All systems use Sonnet 4.6 through the Claude Code subscription.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>System</th><th class="n">All 32</th><th class="n">Dev 8</th><th class="n">Test 24</th><th class="n">Test: minus no-data [95% CI]</th><th class="n">Per-task SD</th><th class="n">Same outcome every run</th></tr></thead>
+        <tbody>
+          <tr><td>No-data (question only)</td><td class="n">0.204</td><td class="n">0.277</td><td class="n">0.180</td><td class="n">–</td><td class="n">0.087</td><td class="n">25 / 32</td></tr>
+          <tr class="hl"><td>Claude Code (with data)</td><td class="n">0.306</td><td class="n">0.325</td><td class="n">0.299</td><td class="n">+0.120 [+0.034, +0.241], 16 wins / 5 losses</td><td class="n">0.108</td><td class="n">23 / 32</td></tr>
+          <tr><td>SHELDON current (session + prior + one-claim)</td><td class="n" colspan="6">re-running, 3 runs × 32 tasks (≈3 h per run); the first run is void, see below</td></tr>
+          <tr><td>Stateful SHELDON v1 (dev only, 1 run)</td><td class="n">–</td><td class="n">0.303</td><td class="n">not run yet</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Stateful SHELDON v1 on dev, first run</h3>
+    <p class="small">v1 = saved derived tables plus a file list (<code>MANIFEST.md</code>) in every prompt, and a final step that picks the single best-supported hypothesis and answers from it alone. Every task finished all 4 rounds under the raised budget (49–91 model calls, 11–26 min).</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Dev task</th><th class="n">No-data</th><th class="n">Claude Code</th><th class="n">Stateful v1</th><th>What happened</th></tr></thead>
+        <tbody>
+          <tr><td>archaeology-30-0</td><td class="n">0.000</td><td class="n">0.651</td><td class="n">0.286</td><td>Says "18th century BCE (1800–1701)"; gold says "1700 BCE". Same finding, partial credit.</td></tr>
+          <tr><td>gardening (plants) 0-2</td><td class="n">0.078</td><td class="n">0.238</td><td class="n"><b>1.000</b></td><td>Exact match.</td></tr>
+          <tr><td>gardening (plants) 4-1</td><td class="n">0.000</td><td class="n">0.034</td><td class="n">0.000</td><td>Every system fails.</td></tr>
+          <tr><td>meta_regression-0-2</td><td class="n">0.323</td><td class="n">0.265</td><td class="n">0.208</td><td></td></tr>
+          <tr><td>meta_regression-11-1</td><td class="n">0.659</td><td class="n">0.697</td><td class="n">0.543</td><td></td></tr>
+          <tr><td>meta_regression_raw-6-0</td><td class="n">0.473</td><td class="n">0.325</td><td class="n">0.389</td><td></td></tr>
+          <tr><td>nls_incarceration-11-0</td><td class="n">0.143</td><td class="n">0.095</td><td class="n">0.000</td><td>Picked an "integrates everything" hypothesis that leads with race; gold is about gender.</td></tr>
+          <tr><td>nls_ses-3-0 (SES × sex)</td><td class="n">0.537</td><td class="n">0.296</td><td class="n">0.000</td><td>Picked the right hypothesis with the gold's coefficients, but the answer leads with "interaction not significant".</td></tr>
+          <tr class="hl"><td>Mean</td><td class="n">0.277</td><td class="n">0.325</td><td class="n">0.303</td><td>One run; too noisy to call. Runs 2–3 are in progress.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Bug 1: tool calls (fixed earlier today)</h3><p class="small">On the subscription backend, the model tried native tool calls, which <code>claude -p</code> rejects, and then answered without looking at the data. 131 of 184 hypothesis tests had no shell call. Fix: a system note telling it to put calls in its JSON reply. After the fix, every test loop checked used the shell.</p></div>
+      <div class="panel"><h3>Bug 2: wrong folder (fixed tonight)</h3><p class="small"><code>claude -p</code> tells the model its working directory, which was a throwaway temp folder. The model started 4,485 of 5,319 shell commands with <code>cd</code> into it, which failed, and then searched the home directory for the data. Some commands read other runs' workspaces, in one case another system's result file for the same task. No command touched gold answers. Fix: start <code>claude -p</code> inside the task workspace. On a smoke run, all 7 shell calls ran on the workspace's own files. Stateful v1 was not affected, because its prompts give the workspace path. The first run of current SHELDON (0.356 on all 32) is void, because it ran under this bug.</p></div>
+    </div>
+    <h3>Planned v1 fixes, tested on dev only</h3>
+    <ul class="plain small">
+      <li><b>Pick by the question's own contrast:</b> prefer a hypothesis about the comparison the query asks for over a combined "everything" hypothesis.</li>
+      <li><b>Direction first in the final rewrite:</b> check whether the one-claim rewrite turns a correct direction into "not significant", and apply the same rule there.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="status">
+    <h2 id="status">Your six points</h2>
+    <div class="board">
+      <div class="item"><span class="n">1</span><div><b>A valid task subset</b><span class="r">32 reproducible tasks out of 60, each with an analysis script</span></div><span class="chip done">done</span></div>
+      <div class="item"><span class="n">2</span><div><b>Run SHELDON on Claude Code / Codex subscriptions</b><span class="r">Works on both; two harness bugs found and fixed on the way (below)</span></div><span class="chip done">done</span></div>
+      <div class="item"><span class="n">3</span><div><b>Is the missing state original or a misconfiguration?</b><span class="r">Original upstream design, made worse by our DiscoveryBench adapter</span></div><span class="chip done">answered</span></div>
+      <div class="item"><span class="n">4</span><div><b>How SHELDON works</b><span class="r">Rounds, stages and what "merging" means, below</span></div><span class="chip done">answered</span></div>
+      <div class="item"><span class="n">5</span><div><b>Consistency</b><span class="r">Baselines measured on the valid set; SHELDON runs 1–3 in progress</span></div><span class="chip run">running</span></div>
+      <div class="item"><span class="n">6</span><div><b>Framing: improve SHELDON on valid tasks</b><span class="r">Agreed. Subset selection goes in an appendix.</span></div><span class="chip done">agreed</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="valid">
+    <h2 id="valid">1 · Which tasks are valid</h2>
+    <p>For each of the 60 tasks in our subset, an agent wrote a standalone script that tries to reproduce the gold hypothesis from the task's own data. It ran the most natural analysis first and tried at most three alternatives. The verdict is "reproducible" only if both the direction and any stated numbers (within about 10%) match. Two tasks whose question text states the gold's numbers were also excluded.</p>
+    <div class="nums">
+      <div class="num"><b>32</b><span>reproducible: the valid subset</span></div>
+      <div class="num"><b>16</b><span>partially: direction holds, numbers or a claim don't</span></div>
+      <div class="num"><b>11</b><span>not reproducible: opposite sign, no effect, or missing variable</span></div>
+      <div class="num"><b>1</b><span>ambiguous: the gold gives no direction</span></div>
+    </div>
+    <h3>On valid tasks, seeing the data helps</h3>
+    <p class="small muted">Claude Code (Opus 5.5, with the data) minus the no-data model (Opus 5.5), mean over tasks with a 95% bootstrap interval, 3 runs per task, 1 judge pass per run. In the "valid, not solvable without data" row, tasks are dropped if the no-data model scored 0.5 or more on its first run, and the comparison then uses runs 2–3 only. Filtering and comparing on separate runs avoids picking tasks where the no-data model just got lucky.</p>
+    <div class="chart" role="img" aria-label="Claude Code minus no-data score difference by task subset, with 95% intervals">
+      <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+        <!-- x scale: -0.20 -> 230, +0.15 -> 610; 1 unit = 1085.7px; zero at 447.1 -->
+        <g class="axis">
+          <line class="grid" x1="230" y1="20" x2="230" y2="190"/><text x="230" y="208" text-anchor="middle">−0.20</text>
+          <line class="grid" x1="338.6" y1="20" x2="338.6" y2="190"/><text x="338.6" y="208" text-anchor="middle">−0.10</text>
+          <line class="zero" x1="447.1" y1="20" x2="447.1" y2="190"/><text x="447.1" y="208" text-anchor="middle">0</text>
+          <line class="grid" x1="555.7" y1="20" x2="555.7" y2="190"/><text x="555.7" y="208" text-anchor="middle">+0.10</text>
+          <text x="447.1" y="226" text-anchor="middle">Claude Code − no-data (HMS)</text>
+        </g>
+        <!-- all 60: -0.020 [-0.083, 0.038] -->
+        <text x="0" y="45">All 60 tasks</text><text x="0" y="61" class="val">n=60</text>
+        <line class="whisk" x1="357.0" y1="48" x2="488.4" y2="48"/><circle class="dot" cx="425.4" cy="48" r="5"/>
+        <text x="496" y="52" class="val">−0.020</text>
+        <!-- valid 32: +0.025 [-0.052, 0.100] -->
+        <text x="0" y="85">Valid</text><text x="0" y="101" class="val">n=32</text>
+        <line class="whisk" x1="390.6" y1="88" x2="555.7" y2="88"/><circle class="dot" cx="474.2" cy="88" r="5"/>
+        <text x="563" y="92" class="val">+0.025</text>
+        <!-- valid hard split-sample 25: +0.053 [-0.016, 0.121] -->
+        <text x="0" y="125">Valid, not solvable without data</text><text x="0" y="141" class="val">n=25</text>
+        <line class="whisk" x1="429.7" y1="128" x2="578.5" y2="128"/><circle class="dot" cx="504.6" cy="128" r="5"/>
+        <text x="586" y="132" class="val">+0.053</text>
+        <!-- invalid 28: -0.072 [-0.173, 0.009] -->
+        <text x="0" y="165">Not valid</text><text x="0" y="181" class="val">n=28</text>
+        <line class="whisk neg" x1="259.3" y1="168" x2="456.9" y2="168"/><circle class="dot neg" cx="368.9" cy="168" r="5"/>
+        <text x="270" y="160" class="val">−0.072</text>
+      </svg>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Task set</th><th class="n">Tasks</th><th class="n">Claude Code</th><th class="n">No-data</th><th class="n">Difference [95% CI]</th><th class="n">Wins / losses</th></tr></thead>
+        <tbody>
+          <tr><td>All 60</td><td class="n">60</td><td class="n">0.164</td><td class="n">0.184</td><td class="n">−0.020 [−0.083, +0.038]</td><td class="n">23 / 22</td></tr>
+          <tr><td>Valid</td><td class="n">32</td><td class="n">0.245</td><td class="n">0.220</td><td class="n">+0.025 [−0.052, +0.100]</td><td class="n">16 / 12</td></tr>
+          <tr class="hl"><td>Valid, not solvable without data (filter run 1, compare runs 2–3)</td><td class="n">25</td><td class="n">0.182</td><td class="n">0.129</td><td class="n">+0.053 [−0.016, +0.121]</td><td class="n">–</td></tr>
+          <tr><td>Not valid</td><td class="n">28</td><td class="n">0.071</td><td class="n">0.144</td><td class="n">−0.072 [−0.173, +0.009]</td><td class="n">7 / 10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="plain small">
+      <li><b>What it means:</b> on tasks whose gold the data supports, a data agent moves ahead of guessing. On the rest, analysing the data pulls it away from a gold the data contradicts. Both intervals still touch zero, so this is a direction, not a result.</li>
+      <li><b>SHELDON:</b> only 8 of the 20 tasks it has run are valid (SHELDON 0.257, no-data Sonnet 4.6 0.248). That's too few, so SHELDON needs new runs on the valid subset.</li>
+      <li><b>Skew:</b> 18 of the 32 valid tasks are meta-science (replication studies), 6 humanities, 5 sociology, 2 biology, 1 engineering. Every World Bank task failed. Report results per domain.</li>
+      <li><b>Caveat:</b> the auditing agent could see the gold. It was told to report its first natural analysis rather than search for a match, but a second, blind audit of a sample would make the rule stronger.</li>
+    </ul>
+    <details class="panel small">
+      <summary><b>Examples of invalid gold answers</b> (for the appendix)</summary>
+      <ul class="plain">
+        <li><b>Wealth by group in 1996:</b> white males lead in 1996, while the gold's 33,450 is the 1985 white-female mean.</li>
+        <li><b>Education spending and GDP:</b> spending vs GNI per capita is significantly negative (r = −0.48), and the data has no labour-productivity variable.</li>
+        <li><b>Degree completion in the raw file:</b> the raw file has no BA-degree variable at all.</li>
+        <li><b>Family size and ability:</b> the gold's two coefficients look swapped, so both stated signs are wrong.</li>
+        <li><b>Urban × elevation for gardening:</b> interaction p = 0.99 at every buffer size.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">4 · How SHELDON works</h2>
+    <p>SHELDON keeps two lists. <b>Hypotheses</b> are candidate answers, each pending, tested or shelved. <b>Observations</b> are facts it found by running analyses, each linked to the hypotheses it supports or refutes. Both lists are grouped into regions, so it can see which kinds of answer and which kinds of evidence it has not yet explored. All of this state is plain text that gets rendered into each prompt.</p>
+    <pre class="mermaid">flowchart TD
+  P["plan + prior answer"] --> E
+  subgraph R["one round"]
+    E["explore: runs tools, proposes hypotheses"] --> CA["candidate analysis: one sub-agent per hypothesis, in parallel"]
+    CA --> CMP["comparative analysis: evidence that separates hypotheses"]
+    CMP --> X["exploit: keep, refine or shelve each hypothesis"]
+  end
+  X -->|"calls left"| E
+  X -->|"budget hit"| F["finalize: write one answer"]</pre>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Stage</th><th>What it does</th><th class="n">Model calls (old traces)</th></tr></thead>
+        <tbody>
+          <tr><td>Plan + prior</td><td>Splits the task into requirements; the prior answer (ours) guesses from the question alone</td><td class="n">1–2</td></tr>
+          <tr><td>Explore</td><td>Looks at the data with shell commands, then proposes new hypotheses and regions</td><td class="n">≈9 in round 1, ≈6 in round 2</td></tr>
+          <tr><td>Candidate analysis</td><td>Tests each hypothesis in its own sub-agent loop (3 in parallel) and files observations marked supports or refutes</td><td class="n">≈19.5 in round 1</td></tr>
+          <tr><td>Comparative analysis</td><td>Looks for evidence that tells the tested hypotheses apart</td><td class="n">≈5</td></tr>
+          <tr><td>Exploit</td><td>Keeps, refines or shelves each hypothesis</td><td class="n">≈3</td></tr>
+          <tr><td>Finalize</td><td>Writes the answer from the hypotheses and observations</td><td class="n">1 (+1 one-claim rewrite)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>What a "round" is</h3><p class="small">One pass of explore → candidate analysis → comparative analysis → exploit. The budget is 40 model calls per task, and every tool turn costs one call. Round 1 takes about 37 of them, so only 6 of 10 tasks reached round 2. Even then, round 2's tests were cut off after one call, with no new observations.</p></div>
+      <div class="panel"><h3>What "merging" means</h3><p class="small">There is no merge step. Finalize is one model call that sees every hypothesis not still pending (shelved ones included), all observations and the raw tool outputs, and is told to "build the answer from the best-supported hypotheses." The model blends several hypotheses into one answer, and no code decides which to combine. On SES × sex, the final mixed the main finding with gaps from a shelved hypothesis, a bootstrap interval and mediation models.</p></div>
+    </div>
+    <p class="small muted">Staged mode makes every stage a fresh call. Session mode, our main system, runs explore, comparative analysis and exploit as turns of one conversation per round, so they see that round's earlier tool output. Candidate analysis still runs separately, and each new round starts a new conversation.</p>
+  </section>
+
+  <section aria-labelledby="state">
+    <h2 id="state">3 · Missing state: original design or misconfiguration?</h2>
+    <div class="answer">
+      <b class="big">Original upstream design, made worse by the DiscoveryBench adapter we wrote.</b>
+      <p class="small">The shell tool starts a fresh <code>bash -lc</code> on every call, and the Python tool starts a new interpreter with a 10-second limit. No upstream benchmark has a persistent interpreter. Neither file is changed in our working copy.</p>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>What upstream does carry over</h3><ul class="plain small"><li>The hypothesis and observation lists, as prompt text</li><li>One workspace folder per task, which persists but is never listed in prompts</li><li>Raw tool outputs saved as JSON files</li><li>Real files across rounds, but only on benchmarks where answers are programs that get executed or scored (e.g. ARC, SkyDiscover). DiscoveryBench is neither, so this is all switched off.</li></ul></div>
+      <div class="panel"><h3>What our adapter adds</h3><ul class="plain small"><li>We wrote <code>benchmarks/discoverybench.py</code>. It gives only a shell and a workspace containing <code>data/</code>, and no Python tool.</li><li>So every analysis step reloads the CSV inside a shell heredoc. Scripts end up in <code>/tmp</code>, and round 2 re-reads old outputs by hand.</li><li>Nothing splits the 40 calls between stages, so round 1 spends what it likes.</li></ul></div>
+    </div>
+    <h3>Where a stateful SHELDON hooks in</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Change</th><th>Where</th><th class="n">Size</th></tr></thead>
+        <tbody>
+          <tr><td>List workspace files (derived tables, scripts) in every round's prompts; write under the workspace, not <code>/tmp</code></td><td><code>run.py:99,136</code>, <code>explore.prompt</code>, <code>candidate_analysis.prompt</code>, <code>session.py:91-108</code></td><td class="n">≈25 lines</td></tr>
+          <tr><td>Split the budget so round 2 runs</td><td>per-stage limits in config; reserve check like <code>loop.py:139-148</code></td><td class="n">0–20 lines</td></tr>
+          <tr><td>Finalize from one hypothesis, chosen in an extra step</td><td><code>stages.py:359-365</code>, <code>finalize.prompt:7</code></td><td class="n">≈20 lines</td></tr>
+          <tr><td>Persistent Python session per sub-agent</td><td>new probe next to <code>PythonProbe</code> (<code>probes.py:251</code>)</td><td class="n">≈100–130 lines</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">A persistent interpreter saves tokens, not calls: each analysis step is still one model turn. Accuracy gains would have to come from the manifest, the budget split and single-hypothesis answers.</p>
+  </section>
+
+  <section aria-labelledby="cons">
+    <h2 id="cons">5 · Consistency across runs</h2>
+    <p class="small">Mean per-task standard deviation of the score across 3 runs, and how many tasks get the same outcome (all zero or all above zero) in every run. Each run has one judge pass, so judge noise is included.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>System</th><th class="n">Tasks × runs</th><th class="n">Mean score</th><th class="n">Mean per-task SD</th><th class="n">Same outcome every run</th></tr></thead>
+        <tbody>
+          <tr><td>Claude Code (Opus 5.5)</td><td class="n">60 × 3</td><td class="n">0.164</td><td class="n">0.056</td><td class="n">49 / 60</td></tr>
+          <tr><td>No-data (Opus 5.5)</td><td class="n">60 × 3</td><td class="n">0.184</td><td class="n">0.078</td><td class="n">43 / 60</td></tr>
+          <tr><td>Claude Code (Sonnet 4.6)</td><td class="n">10 × 3</td><td class="n">0.190</td><td class="n">0.064</td><td class="n">9 / 10</td></tr>
+          <tr><td>No-data (Sonnet 4.6)</td><td class="n">10 × 3</td><td class="n">0.169</td><td class="n">0.043</td><td class="n">7 / 10</td></tr>
+          <tr><td>SHELDON (any version)</td><td class="n">1 run</td><td class="n">–</td><td class="n">–</td><td class="n">needs repeated runs</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sub">
+    <h2 id="sub">2 · Running SHELDON on subscriptions</h2>
+    <div class="answer">
+      <b class="big">Works. SHELDON now runs on your Claude and ChatGPT subscriptions, with no API keys in the environment.</b>
+      <p class="small">A new opt-in backend in <code>core/llm.py</code> sends every SHELDON model call to <code>claude -p</code> (Sonnet 4.6) or <code>codex exec</code>. SHELDON's own tools, budget, traces and caps run exactly as before. With the keys unset, the API-backed config fails loudly with a 401 and spends $0.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Smoke run (nls_ses-3-0)</th><th class="n">Wall time</th><th class="n">Model calls</th><th class="n">Rounds</th><th>Stopped by</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Claude Code backend (session mode, Sonnet 4.6)</td><td class="n">531 s</td><td class="n">42</td><td class="n">3</td><td>40-call cap</td></tr>
+          <tr><td>Codex backend (gpt-6.1-sol)</td><td class="n">472 s</td><td class="n">41</td><td class="n">1</td><td>40-call cap</td></tr>
+          <tr><td>Claude Code, hypothesis tests run as Claude Code agents</td><td class="n">1054 s</td><td class="n">30</td><td class="n">4</td><td>finished</td></tr>
+          <tr><td>Codex, hypothesis tests run as Codex agents</td><td class="n">2094 s</td><td class="n">28</td><td class="n">2</td><td>time limit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="plain small">
+      <li><b>Use the highlighted one</b> for our experiments: same model and method as the API runs. The Codex backend uses a different model, and the agent-engine rows are a different method.</li>
+      <li><b>Not identical to the API runs:</b> tool calls are described in the prompt and returned as JSON instead of native tool calls; Claude Code adds about 600 tokens of its own context; thinking is assumed off in both. The prior and one-claim options must be switched on with <code>-p prior=true -p concise_final=true</code>.</li>
+      <li><b>Limits:</b> about 9 minutes per task at the 40-call cap, so a raised budget and 32 tasks × 3 runs need parallel workers and will hit subscription rate limits. Dollar figures in the logs are list-price estimates, not bills.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">Next</h2>
+    <ul class="plain">
+      <li>Finish current SHELDON × 3 runs and stateful v1 dev runs 2–3 (running now), then compare them per dev task.</li>
+      <li>Apply the two v1 fixes on dev, freeze v1, and run it once on the 24 test tasks × 3.</li>
+      <li>Blind-audit a sample of 10 tasks, so the validity rule doesn't rest on an auditor who saw the gold.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Files: <code>results/validity/</code> (batch verdicts, 60 scripts, <code>validity_table.json</code>, <code>build_subset.py</code>), <code>subsets/valid.jsonl</code> (32 tasks), <code>subsets/valid_hard.jsonl</code> (27), <code>results/analysis_nov21/</code> (<code>sheldon_design.md</code>, <code>consistency.json</code>).</span>
+    <span>Scores: stored judge files <code>results/*.scores.claude-sonnet-5-5.jsonl</code> (judge Claude Sonnet 5.5). Bootstrap: 10,000 resamples over tasks, seed 0.</span>
+  </footer>
+</main>

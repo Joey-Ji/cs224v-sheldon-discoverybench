@@ -1,0 +1,26 @@
+<section id="next" data-transition="fade" data-section="Next steps">
+<h2>Next steps</h2>
+<div class="row">
+<div class="col">
+<p class="eyebrow">Free, this week</p>
+<ul>
+<li>Filter tasks the no-data models already solve (DSGym’s rule), fixed before scoring, and rescore every system on what is left</li>
+<li>Give every system 3 judge passes (Opus no-data on the new tasks and Claude Code have 1)</li>
+<li>Rewrite the one-claim step to answer the query in its own population and variables, leading with the direction of the effect</li>
+</ul>
+</div>
+<div class="col">
+<p class="eyebrow">Needs credit</p>
+<ul>
+<li>Move to the new SHELDON (3× faster) with the call cap at 200 and per-stage limits</li>
+<li>Write one answer from the best candidate instead of merging all kept hypotheses</li>
+<li>Prototype the outside model that proposes regions, aimed at the 5 of 10 tasks where the gold is never generated</li>
+</ul>
+</div>
+</div>
+<div class="panel">
+<h3>Questions</h3>
+<p class="muted">Can we get more Genie credit, and can the new SHELDON’s Codex rounds run on a ChatGPT login? Should we keep reporting on the full DiscoveryBench set, or on a filtered set alongside Patrick’s new benchmarks?</p>
+</div>
+<aside>The one-claim rewrite is tuning to the judge, and should be described that way: it would have helped on gardening vs agriculture, education spending vs GDP and the Black–White gap. The SHELDON config to base on is configs/med5_sweep/med50_codexround_schema_message.yaml from Harshit’s new version; it is not in our local copy yet, which is still the Oct 14 commit. Our Claude subscription can’t power SHELDON’s API calls; the codex engine currently ignores the ChatGPT login because it starts Codex with an empty home folder and passes only the API key variables. About $3 of Genie credit is left. Patrick is running the other benchmarks this weekend; a no-data baseline on each is the first check.</aside>
+</section>

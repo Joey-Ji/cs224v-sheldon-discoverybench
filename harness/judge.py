@@ -11,6 +11,7 @@ openai backend: any OpenAI-compatible endpoint via JUDGE_BASE_URL / JUDGE_API_KE
 claude backend: headless `claude -p` with tools disabled (provisional judge only).
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -255,12 +256,30 @@ def main():
     recs = list({(r["task_id"], r["run"]): r for r in recs if r["task_id"] in tasks}.values())
     out = Path(args.results).with_name(Path(args.results).stem + f".scores.{args.model.replace('/', '_')}.jsonl")
 
+    def sha(rec):
+        return hashlib.sha256(f"{rec.get('hypothesis')}\n{rec.get('workflow')}".encode()).hexdigest()[:16]
+
     def go(rec):
         s = score(judge, tasks[rec["task_id"]], rec)
-        return {"system": rec["system"], "task_id": rec["task_id"], "run": rec["run"], "judge": args.model, **s}
+        return {"system": rec["system"], "task_id": rec["task_id"], "run": rec["run"], "judge": args.model,
+                "answer_sha": sha(rec), **s}
 
+    # Keep scores already on file without parse errors; judge only the rest, so a rerun after a
+    # new seed (or a usage-limit failure) does not pay again for records that are already scored.
+    done = {}
+    if out.exists():
+        for l in open(out):
+            r = json.loads(l)
+            if not r.get("parse_errors") and r.get("answer_sha"):
+                done[(r["task_id"], r["run"], r["answer_sha"])] = r
+    keep = {(r["task_id"], r["run"], sha(r)) for r in recs}
+    done = {k: v for k, v in done.items() if k in keep}
+    todo = [r for r in recs if (r["task_id"], r["run"], sha(r)) not in done]
+    print(f"{len(done)} already scored, judging {len(todo)}", flush=True)
     with ThreadPoolExecutor(args.parallel) as ex, open(out, "w") as f:
-        for s in ex.map(go, recs):
+        for s in done.values():
+            f.write(json.dumps(s) + "\n")
+        for s in ex.map(go, todo):
             f.write(json.dumps(s) + "\n")
             print(f"{s['task_id']} run{s['run']}: HMS={s['hms']:.3f} parse_errors={s['parse_errors']}", flush=True)
     print(f"wrote {out}")

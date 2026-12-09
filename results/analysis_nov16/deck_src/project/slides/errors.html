@@ -1,0 +1,16 @@
+<section id="errors" data-transition="fade" data-section="Where SHELDON loses points">
+<h2>On 5 of SHELDON’s 10 losses, the gold can’t be reproduced from the data</h2>
+<table style="font-size:26px">
+<tr><th style="width:30%">Cause</th><th style="width:10%;text-align:right">Tasks</th><th style="width:60%">Example</th></tr>
+<tr><td>Gold not reproducible</td><td style="text-align:right">5</td><td>“White females had the highest wealth in 1996”: the gold’s 33,450 is the 1985 figure; in 1996 white males are highest, as SHELDON said</td></tr>
+<tr><td>Analysis choice</td><td style="text-align:right">1</td><td>Black–White degree gap: SHELDON reports the gap after adjusting for SES, which removes it; gold reports the raw factor</td></tr>
+<tr><td>Overrode a correct prior</td><td style="text-align:right">1</td><td>SES × sex: same estimates as gold (0.50 vs 0.45), but SHELDON answers “no significant difference” (p = 0.75)</td></tr>
+<tr><td>Too many claims</td><td style="text-align:right">1</td><td>Gardening vs agriculture: right relation, extra correct figures split into 2–4 claims</td></tr>
+<tr><td>Scope differs from gold</td><td style="text-align:right">1</td><td>The question asks about Experimental Economics; gold also covers Psychology</td></tr>
+</table>
+<div class="row">
+<p class="takeaway" style="flex:1">The data analysis lowered the prior answer’s score on 5 losses, and in all 5 the statistics were reasonable.</p>
+<p class="takeaway" style="flex:1">On 3 of those 5 the data contradicts the gold, so SHELDON loses for reporting what the data shows.</p>
+</div>
+<aside>Loss = SHELDON (session mode, prior answer + one-claim rewrite) scores below a no-data baseline or below its own prior, across the 10 pilot and 10 new tasks. The tenth loss, education spending raising GDP through the labor force, is not in the table: analysis choice and an unreproducible gold are joint causes there (counting it, 6 of 10 involve an unreproducible gold). Gold-not-reproducible tasks: share of respondents with no documented ML requirements (data gives 30/194 = 15.5%, SHELDON’s figure; the gold’s CI is too narrow for 276 respondents), education spending vs GDP (data gives r = −0.48), urban × elevation on gardening share (no significant interaction on the proportion), wealth by group in 1996, archaeology PCA. Three of these were recomputed from the dataset files; two rest on an analyst’s check plus agreement with Claude Code. Two losses are effectively ties: archaeology 0.208 vs 0.212; Experimental Economics 0.312 vs 0.325 for no-data Sonnet 4.6. SHELDON also lost to Claude Code alone on the 10th-percentile wealth task, where SHELDON modelled zero-or-negative wealth and Claude Code ran the quantile regression the gold used.</aside>
+</section>

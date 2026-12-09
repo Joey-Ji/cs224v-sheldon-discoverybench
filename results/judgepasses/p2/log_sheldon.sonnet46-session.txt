@@ -1,0 +1,12 @@
+introduction_pathways_non-native_plants-0-2 run0: HMS=0.136 parse_errors=0
+archaeology-17-0 run0: HMS=0.000 parse_errors=0
+meta_regression_raw-10-0 run0: HMS=0.000 parse_errors=0
+meta_regression-0-2 run0: HMS=0.200 parse_errors=0
+nls_raw-3-0 run0: HMS=0.111 parse_errors=0
+nls_incarceration-12-0 run0: HMS=0.000 parse_errors=0
+nls_ses-3-0 run0: HMS=0.000 parse_errors=0
+worldbank_education_gdp-1-0 run0: HMS=0.000 parse_errors=0
+requirements_engineering_for_ML_enabled_systems-7-0 run0: HMS=0.667 parse_errors=0
+worldbank_education_gdp_indicators-3-0 run0: HMS=0.000 parse_errors=0
+archaeology-17-0 run1: HMS=0.000 parse_errors=0
+wrote results/judgepasses/p2/sheldon.sonnet46-session.scores.claude-sonnet-5-5.jsonl

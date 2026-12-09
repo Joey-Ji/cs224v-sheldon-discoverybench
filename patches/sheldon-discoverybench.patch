@@ -1,3 +1,53 @@
+diff --git a/configs/experiments/cs224v_db_session_claudecode.yaml b/configs/experiments/cs224v_db_session_claudecode.yaml
+new file mode 100644
+index 0000000..81bb4cb
+--- /dev/null
++++ b/configs/experiments/cs224v_db_session_claudecode.yaml
+@@ -0,0 +1,21 @@
++# CS 224V: cs224v_db_sonnet46_session.yaml on Joey's Claude subscription instead of the Genie API.
++# Every model call (plan, the session conversation, candidate analysis, finalize) goes through
++# `claude -p` (provider claude_code in core/llm.py); the run fails if Claude Code is not logged in.
++# Run with OPENAI_*/ANTHROPIC_API_KEY unset so nothing can bill an API account.
++# Add `-p candidate_analysis_engine=claude_code` to run candidate analysis as a Claude Code agent
++# with Bash (a different method; tag it separately).
++extends: cs224v_db_sonnet46_session.yaml
++
++provider: claude_code
++model: claude-sonnet-5-5
++# Sonnet 5.5 at medium effort from Nov 24: cheaper per token than 4.6; thinking cannot be fully disabled on 5.5.
++effort: medium
++# The Genie runs went through the OpenAI-compatible backend, which sends no thinking parameter.
++thinking: false
++# Cost is an API-list-price estimate here, not a bill. The Genie session runs stopped on
++# max_calls (40); without prompt caching across CLI calls the estimate runs higher, so the
++# $3 cap would bind earlier than it did there.
++max_usd: null
++
++tag: cs224v-session-claudecode
++notes: session mode, Claude Code subscription (claude -p) for every call, data shell only
+diff --git a/configs/experiments/cs224v_db_session_codex.yaml b/configs/experiments/cs224v_db_session_codex.yaml
+new file mode 100644
+index 0000000..ed21bde
+--- /dev/null
++++ b/configs/experiments/cs224v_db_session_codex.yaml
+@@ -0,0 +1,17 @@
++# CS 224V: cs224v_db_sonnet46_session.yaml on Joey's ChatGPT login (Codex CLI) instead of the Genie API.
++# Every model call goes through `codex exec` with its own tools disabled (provider codex_cli in
++# core/llm.py); the run fails if Codex is not logged in. A different model from the Sonnet 4.6 runs.
++# Run with OPENAI_*/ANTHROPIC_API_KEY unset so nothing can bill an API account.
++# To run candidate analysis as a Codex agent instead:
++#   -p candidate_analysis_engine=codex
++#   -p 'candidate_analysis_engine_params={"use_login": true, "model": "gpt-6.1-sol", "mode": "research"}'
++extends: cs224v_db_sonnet46_session.yaml
++
++provider: codex_cli
++model: gpt-6.1-sol
++# Cost is an estimate at a default rate, not a bill, and every codex call carries ~14k tokens of
++# Codex's own instructions; max_calls (40) is the cap that bound the Genie session runs.
++max_usd: null
++
++tag: cs224v-session-codex
++notes: session mode, Codex CLI on ChatGPT login (codex exec, no tools) for every call, data shell only
 diff --git a/configs/experiments/cs224v_db_sonnet46.yaml b/configs/experiments/cs224v_db_sonnet46.yaml
 new file mode 100644
 index 0000000..f5a1143
@@ -25,6 +75,58 @@ index 0000000..f5a1143
 +notes: unmodified SHELDON, Genie proxy, data shell only
 +
 +params:
++  probes: []
++  benchmark_opts:
++    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/configs/experiments/cs224v_db_sonnet46_session.yaml b/configs/experiments/cs224v_db_sonnet46_session.yaml
+new file mode 100644
+index 0000000..42a82e3
+--- /dev/null
++++ b/configs/experiments/cs224v_db_sonnet46_session.yaml
+@@ -0,0 +1,11 @@
++# CS 224V: unmodified SHELDON in session mode; identical to cs224v_db_sonnet46.yaml except params.mode.
++extends: cs224v_db_sonnet46.yaml
++
++tag: cs224v-sonnet46-session
++notes: unmodified SHELDON, session mode, Genie proxy, data shell only
++
++params:
++  mode: session
++  probes: []
++  benchmark_opts:
++    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/configs/experiments/cs224v_db_sonnet46_session_method.yaml b/configs/experiments/cs224v_db_sonnet46_session_method.yaml
+new file mode 100644
+index 0000000..5d4eb7e
+--- /dev/null
++++ b/configs/experiments/cs224v_db_sonnet46_session_method.yaml
+@@ -0,0 +1,12 @@
++# CS 224V modification 1: session mode plus an analysis-choice axis in explore (params.method_axis).
++extends: cs224v_db_sonnet46_session.yaml
++
++tag: cs224v-sonnet46-session-method
++notes: SHELDON session mode + method_axis explore prompt, Genie proxy, data shell only
++
++params:
++  mode: session
++  method_axis: true
++  probes: []
++  benchmark_opts:
++    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/configs/experiments/cs224v_db_sonnet46_session_prior.yaml b/configs/experiments/cs224v_db_sonnet46_session_prior.yaml
+new file mode 100644
+index 0000000..e341d49
+--- /dev/null
++++ b/configs/experiments/cs224v_db_sonnet46_session_prior.yaml
+@@ -0,0 +1,11 @@
++# CS 224V: session mode plus a no-data prior answer that explore must test and finalize keeps unless the data goes against it, and a one-claim final answer.
++extends: cs224v_db_sonnet46_session.yaml
++tag: cs224v-sonnet46-session-prior
++notes: session mode, prior + concise_final (a condense call after finalize)
++params:
++  mode: session
++  prior: true
++  concise_final: true
 +  probes: []
 +  benchmark_opts:
 +    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
@@ -58,6 +160,9 @@ index 0000000..d143476
 +  probes: []
 +  benchmark_opts:
 +    root: "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+diff --git a/runs/.gitkeep b/runs/.gitkeep
+deleted file mode 100644
+index e69de29..0000000
 diff --git a/sheldon/benchmarks/__init__.py b/sheldon/benchmarks/__init__.py
 index b2d5f8a..5d17310 100644
 --- a/sheldon/benchmarks/__init__.py
@@ -308,17 +413,1080 @@ index 0000000..0d0364a
 +            problems.append(f"analysis interpreter not found: {self.python} (set benchmark_opts.python)")
 +        return problems
 diff --git a/sheldon/core/llm.py b/sheldon/core/llm.py
-index 7ad986a..b71a7c6 100644
+index 7ad986a..c6bcaf2 100644
 --- a/sheldon/core/llm.py
 +++ b/sheldon/core/llm.py
-@@ -83,8 +83,9 @@ PRICING: dict[str, tuple[float, float]] = {
+@@ -23,6 +23,7 @@ falsifier that cannot browse.
+ from __future__ import annotations
+ 
+ import asyncio
++import contextvars
+ import json
+ import logging
+ import os
+@@ -83,8 +84,10 @@ PRICING: dict[str, tuple[float, float]] = {
      # Direct Anthropic.
      "claude-opus-5": (5.00, 25.00),
      "claude-opus-4-8": (5.00, 25.00),
 -    "claude-sonnet-5": (3.00, 15.00),
++    "claude-sonnet-5-5": (2.00, 10.00),
 +    "claude-sonnet-5": (2.00, 10.00),
      "claude-sonnet-4-6": (3.00, 15.00),
 +    "claude-sonnet": (3.00, 15.00),  # Genie proxy alias, routes to claude-sonnet-4-6
      "claude-haiku-4-5": (1.00, 5.00),
      "claude-fable-5": (10.00, 50.00),
  }
+@@ -98,6 +101,7 @@ _ADAPTIVE_THINKING = {
+     "claude-opus-4-8",
+     "claude-opus-4-7",
+     "claude-opus-4-6",
++    "claude-sonnet-5-5",
+     "claude-sonnet-5",
+     "claude-sonnet-4-6",
+     "claude-fable-5",
+@@ -481,17 +485,336 @@ def _parse_json_into(schema: type[BaseModel], text: str) -> BaseModel | None:
+     return None
+ 
+ 
++#: Removed from a subscription CLI's environment: with an API key in reach the
++#: CLI would bill that account instead, silently. The CLAUDE_CODE_* markers of
++#: a parent Claude Code session (when sheldon is launched from one) are dropped
++#: too, so the child starts as a fresh top-level session.
++_CLI_KEYS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL",
++             "OPENAI_API_KEY", "OPENAI_BASE_URL", "VIRTUAL_ENV")
++
++
++def cli_env(**extra: str) -> dict[str, str]:
++    """The environment for a subscription CLI: no API keys, no parent session."""
++    env = {
++        k: v for k, v in os.environ.items()
++        if k not in _CLI_KEYS
++        and not (k.startswith(("CLAUDE_CODE_", "CLAUDECODE", "CLAUDE_PID", "CLAUDE_EFFORT"))
++                 and k != "CLAUDE_CODE_OAUTH_TOKEN")
++    }
++    env.update(extra)
++    return env
++
++
++#: `claude -p` with nothing of the user's: no CLAUDE.md, skills, hooks, MCP
++#: servers, plugins or output style (see harness/run_agent.py), and no
++#: permission prompts -- anything not allowed outright is denied.
++CLAUDE_CLEAN = ["--safe-mode", "--strict-mcp-config", "--no-session-persistence",
++                "--permission-mode", "dontAsk"]
++
++
++def claude_settings(thinking: bool) -> str:
++    return json.dumps({"outputStyle": "default", "alwaysThinkingEnabled": bool(thinking)})
++
++
++#: Appended to the system prompt of every CLI tool turn (see `CLIBackend.call`).
++TOOL_HARNESS_NOTE = (
++    "You work through a harness. You cannot call any tool directly in this interface: native "
++    "tool calls fail. Your only output is one JSON object. To use a tool such as run_shell, put "
++    "the call in its tool_calls list; the harness then runs it for real and returns the result "
++    "in the next turn. Use the tools to examine the data before you submit. The harness runs "
++    "commands on its own machine, in the task workspace: a run_shell command starts there, so "
++    "use paths relative to it (e.g. `ls data/`). This interface's working directory is a "
++    "different, temporary folder that the harness cannot see; never cd into it."
++)
++
++
++#: Appended when a tool turn made a native tool call (see `CLIBackend._claude`); the call is retried once.
++NATIVE_RETRY_NOTE = (
++    "Your previous attempt at this turn called a tool natively, and the call failed. Native tool "
++    "calls never work here. The tools do work through the harness: put the call in `tool_calls` "
++    "and the harness will run it."
++)
++
++
++_NATIVE_MISS_TEXT = re.compile(r"No such tool|not available in this interface|(?:run_shell|tool)(?: call)? (?:failed|returned an error)", re.I)
++
++
++#: The task workspace, bound by the runner around each task (as the trace is). A CLI backend
++#: starts its CLI there, so the working directory the CLI reports to the model is the one
++#: run_shell opens in rather than a temp folder the shell never sees.
++CLI_WORKDIR: contextvars.ContextVar[str | None] = contextvars.ContextVar("sheldon_cli_workdir", default=None)
++
++
++class CLIError(RuntimeError):
++    """A subscription CLI call that failed. `status_code` is the API status the
++    CLI reported, if any, so `_transient` retries a 429/5xx like any other."""
++
++    def __init__(self, message: str, status_code: int | None = None) -> None:
++        super().__init__(re.sub(r"sk-[A-Za-z0-9_-]{8,}", "sk-REDACTED", message))
++        self.status_code = status_code
++
++
++class CLIBackend(Backend):
++    """A logged-in CLI as a bare completion: `claude -p` (provider
++    `claude_code`) or `codex exec` (provider `codex_cli`).
++
++    Opt-in, for running on a subscription instead of an API account. Every call
++    still goes through `LLM` -- cache, budget, trace -- and only the transport
++    changes. The CLI is given no tools of its own. A `converse` turn's tools are
++    described in the prompt and the reply is constrained to a JSON object that
++    names the calls; `LLM.converse` then runs them exactly as it runs native
++    tool calls, so the probes, their caps and the record are unchanged.
++    Earlier turns are replayed as text on every call, since each CLI call is a
++    fresh session.
++
++    API keys are removed from the child's environment, so a CLI that is not
++    logged in fails loudly instead of billing an API account.
++    """
++
++    supports_server_tools = False
++
++    def __init__(self, cli: str) -> None:
++        import shutil  # noqa: PLC0415
++
++        self.cli = cli
++        self.name = {"claude": "claude_code", "codex": "codex_cli"}[cli]
++        if shutil.which(cli) is None:
++            raise CLIError(f"provider {self.name}: {cli!r} not found on PATH")
++
++    async def call(self, req: dict[str, Any], schema: type[BaseModel] | None) -> LLMResult:
++        import tempfile  # noqa: PLC0415
++
++        tools = [t for t in req.get("tools") or [] if "input_schema" in t]
++        prompt = _transcript(req["messages"])
++        out_schema = None
++        if tools:
++            prompt = f"{prompt}\n\n{_tool_protocol(tools, as_string=self.cli == 'codex')}"
++            # Without this the model often tries a native call to the named tool, which the
++            # CLI rejects, and then answers without ever looking at the data.
++            req = {**req, "system": f"{req.get('system') or ''}\n\n{TOOL_HARNESS_NOTE}".strip()}
++            out_schema = _turn_schema([t["name"] for t in tools], as_string=self.cli == "codex")
++        elif schema is not None:
++            out_schema = schema.model_json_schema()
++        with tempfile.TemporaryDirectory(prefix=f"sheldon-{self.name}-") as tmp:
++            run = self._claude if self.cli == "claude" else self._codex
++            text, data, usage = await run(req, prompt, out_schema, tmp)
++        usage.cost_usd = estimate_cost(req["model"], usage)
++
++        content: list[dict[str, Any]] = []
++        parsed = None
++        stop = "end_turn"
++        if tools:
++            data = data if isinstance(data, dict) else {"text": text, "tool_calls": []}
++            text = str(data.get("text") or "")
++            if text:
++                content.append({"type": "text", "text": text})
++            for i, c in enumerate(data.get("tool_calls") or []):
++                args = c.get("arguments")
++                if isinstance(args, str):
++                    try:
++                        args = json.loads(args)
++                    except ValueError:
++                        args = {}
++                content.append({"type": "tool_use", "id": f"call_{i}_{os.urandom(4).hex()}",
++                                "name": c.get("name", ""), "input": args if isinstance(args, dict) else {}})
++            if any(b["type"] == "tool_use" for b in content):
++                stop = "tool_use"
++        else:
++            if text:
++                content.append({"type": "text", "text": text})
++            if schema is not None:
++                try:
++                    parsed = schema.model_validate(data) if data is not None else None
++                except Exception:
++                    parsed = None
++                parsed = parsed or (_parse_json_into(schema, text) if text else None)
++        return LLMResult(text=text, usage=usage, model=req["model"], parsed=parsed,
++                         stop_reason=stop, content=content)
++
++    async def _run(self, argv: list[str], stdin: str, cwd: str, env: dict[str, str]) -> tuple[int, str, str]:
++        proc = await asyncio.create_subprocess_exec(
++            *argv, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
++            stderr=asyncio.subprocess.PIPE, cwd=cwd, env=env, start_new_session=True,
++        )
++        try:
++            out, err = await asyncio.wait_for(proc.communicate(stdin.encode()), timeout=REQUEST_TIMEOUT)
++        except TimeoutError:
++            proc.kill()
++            await proc.wait()
++            raise CLIError(f"{self.name}: no answer after {REQUEST_TIMEOUT:.0f}s", status_code=408) from None
++        return proc.returncode or 0, out.decode(errors="replace"), err.decode(errors="replace")
++
++    async def _claude(self, req: dict[str, Any], prompt: str, out_schema: dict | None,
++                      tmp: str) -> tuple[str, Any, Usage]:
++        system = os.path.join(tmp, "system.txt")
++        with open(system, "w", encoding="utf-8") as f:
++            f.write(req.get("system") or "Answer the user's request.")
++        argv = ["claude", "-p", *CLAUDE_CLEAN, "--settings", claude_settings(bool(req.get("thinking"))),
++                "--tools", "", "--system-prompt-file", system, "--model", req["model"],
++                "--output-format", "json"]
++        effort = (req.get("output_config") or {}).get("effort")
++        if effort:
++            argv += ["--effort", effort]
++        if out_schema is not None:
++            argv += ["--json-schema", json.dumps(out_schema)]
++        env = cli_env(CLAUDE_CODE_MAX_OUTPUT_TOKENS=str(req["max_tokens"]))
++        usage = Usage()
++        for attempt in range(2):
++            code, out, err = await self._run(argv, prompt, CLI_WORKDIR.get() or tmp, env)
++            try:
++                data = json.loads(out)
++            except ValueError:
++                raise CLIError(f"claude -p exited {code} without JSON: {(err or out)[-400:]}") from None
++            if data.get("is_error") or code:
++                raise CLIError(f"claude -p failed ({data.get('subtype')}): {str(data.get('result'))[:400]}",
++                               status_code=data.get("api_error_status"))
++            usage += claude_usage(data)
++            structured = data.get("structured_output")
++            # A clean tool turn takes 2 CLI turns (answer + structured output). More means the model
++            # tried a native tool call, which the CLI rejected; it then tends to give up on the data.
++            # Some misses still take 2 turns; the model then says so in its text.
++            said = str((structured or {}).get("text") if isinstance(structured, dict) else data.get("result"))
++            native_miss = ("tool_calls" in ((out_schema or {}).get("properties") or {})
++                           and ((data.get("num_turns") or 0) > 2 or _NATIVE_MISS_TEXT.search(said))
++                           and not (isinstance(structured, dict) and structured.get("tool_calls")))
++            if attempt or not native_miss:
++                break
++            prompt = f"{prompt}\n\n{NATIVE_RETRY_NOTE}"
++        return str(data.get("result") or ""), structured, usage
++
++    async def _codex(self, req: dict[str, Any], prompt: str, out_schema: dict | None,
++                     tmp: str) -> tuple[str, Any, Usage]:
++        out_file = os.path.join(tmp, "out.txt")
++        effort = (req.get("output_config") or {}).get("effort") or "high"
++        argv = ["codex", "exec", *CODEX_CLEAN, *CODEX_NO_TOOLS, "--sandbox", "read-only",
++                "-C", CLI_WORKDIR.get() or tmp, "-m", req["model"], "-c", f"model_reasoning_effort={effort}",
++                "--color", "never", "--json", "-o", out_file]
++        if out_schema is not None:
++            from sheldon.engines.codex.engine import _strict  # noqa: PLC0415
++
++            path = os.path.join(tmp, "schema.json")
++            with open(path, "w", encoding="utf-8") as f:
++                json.dump(_strict(out_schema), f)
++            argv += ["--output-schema", path]
++        system = req.get("system")
++        code, out, err = await self._run([*argv, "-"], f"{system}\n\n{prompt}" if system else prompt,
++                                         CLI_WORKDIR.get() or tmp, cli_env())
++        usage = Usage(calls=1)
++        failure = ""
++        for line in out.splitlines():
++            try:
++                event = json.loads(line)
++            except ValueError:
++                continue
++            if event.get("type") == "turn.completed":
++                u = event.get("usage") or {}
++                cached = u.get("cached_input_tokens", 0) or 0
++                usage.input_tokens += max(0, (u.get("input_tokens", 0) or 0) - cached)
++                usage.cache_read_tokens += cached
++                usage.output_tokens += u.get("output_tokens", 0) or 0
++            elif event.get("type") in ("error", "turn.failed"):
++                failure = json.dumps(event)[:400]
++        text = open(out_file, encoding="utf-8").read().strip() if os.path.exists(out_file) else ""
++        if code or failure or not text:
++            raise CLIError(f"codex exec failed (exit {code}): {failure or err[-400:]}")
++        data = None
++        if out_schema is not None:
++            try:
++                data = json.loads(text)
++            except ValueError:
++                data = None
++        return text, data, usage
++
++
++#: `codex exec` with nothing of the user's: no config.toml (auth still comes
++#: from CODEX_HOME), no AGENTS.md, no rules, no saved session.
++CODEX_CLEAN = ["--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--ignore-rules",
++               "-c", "project_doc_max_bytes=0"]
++#: ...and, as a bare completion, no tools: no shell, no web, no apps or agents.
++CODEX_NO_TOOLS = [x for f in ("shell_tool", "unified_exec", "apps", "plugins", "multi_agent",
++                              "browser_use", "computer_use", "in_app_browser", "hooks")
++                  for x in ("--disable", f)] + ["-c", "tools.web_search=false"]
++
++
++def claude_usage(data: dict[str, Any]) -> Usage:
++    """Tokens from `claude -p --output-format json`. Priced afterwards at API
++    list rates, so `max_usd` binds where it would on the API."""
++    u = data.get("usage") or {}
++    return Usage(
++        calls=1,
++        input_tokens=u.get("input_tokens", 0) or 0,
++        output_tokens=u.get("output_tokens", 0) or 0,
++        cache_read_tokens=u.get("cache_read_input_tokens", 0) or 0,
++        cache_write_tokens=u.get("cache_creation_input_tokens", 0) or 0,
++    )
++
++
++def _transcript(messages: list[dict[str, Any]]) -> str:
++    """An Anthropic-shaped message list as one prompt. A single user turn is
++    sent as it is; a longer one is replayed with its tool calls and results."""
++    if len(messages) == 1 and isinstance(messages[0].get("content"), str):
++        return messages[0]["content"]
++    parts = []
++    for message in messages:
++        content = message.get("content")
++        blocks = [{"type": "text", "text": content}] if isinstance(content, str) else content or []
++        lines = []
++        for b in blocks:
++            kind = b.get("type")
++            if kind == "text":
++                lines.append(b.get("text", ""))
++            elif kind == "tool_use":
++                lines.append(f"<tool_call name=\"{b.get('name')}\">\n{json.dumps(b.get('input') or {})}\n</tool_call>")
++            elif kind == "tool_result":
++                tag = "tool_result error" if b.get("is_error") else "tool_result"
++                lines.append(f"<{tag}>\n{b.get('content', '')}\n</tool_result>")
++        parts.append(f"=== {str(message.get('role', 'user')).upper()} ===\n" + "\n\n".join(lines))
++    return ("The conversation so far is below. You are the ASSISTANT; write its next turn.\n\n"
++            + "\n\n".join(parts))
++
++
++def _tool_protocol(tools: list[dict[str, Any]], as_string: bool) -> str:
++    how = "a JSON object, encoded as a string," if as_string else "a JSON object"
++    lines = [
++        "## Tools",
++        "",
++        "The tools below are available and working. To call one, add it to `tool_calls` with its "
++        f"`arguments` as {how} matching the tool's input schema; the harness runs it for real "
++        "(e.g. `run_shell` executes the command in the task workspace) and returns the results in "
++        "the next turn. Use them to examine the data before you answer. To end your turn without "
++        "a tool call, leave `tool_calls` empty and put your reply in `text`.",
++    ]
++    for t in tools:
++        lines += ["", f"### {t['name']}", " ".join((t.get("description") or "").split()),
++                  f"input schema: {json.dumps(t['input_schema'])}"]
++    return "\n".join(lines)
++
++
++def _turn_schema(names: list[str], as_string: bool) -> dict[str, Any]:
++    args: dict[str, Any] = {"type": "string"} if as_string else {"type": "object"}
++    call = {"type": "object", "properties": {"name": {"type": "string", "enum": names}, "arguments": args},
++            "required": ["name", "arguments"], "additionalProperties": False}
++    return {"type": "object", "properties": {"text": {"type": "string"},
++                                             "tool_calls": {"type": "array", "items": call}},
++            "required": ["text", "tool_calls"], "additionalProperties": False}
++
++
+ def make_backend(
+     provider: str = "auto", base_url: str | None = None, api_key: str | None = None
+ ) -> Backend:
+-    """`auto` prefers an OpenAI-compatible endpoint when one is configured."""
++    """`auto` prefers an OpenAI-compatible endpoint when one is configured.
++    `claude_code` and `codex_cli` are opt-in subscription CLIs (`CLIBackend`)."""
+     if provider == "auto":
+         provider = "openai" if (base_url or os.environ.get("OPENAI_BASE_URL")) else "anthropic"
+     if provider == "openai":
+         return OpenAIBackend(base_url, api_key)
+     if provider == "anthropic":
+         return AnthropicBackend(api_key)
+-    raise ValueError(f"unknown provider {provider!r}; expected auto, anthropic, or openai")
++    if provider in ("claude_code", "codex_cli"):
++        return CLIBackend(provider.split("_")[0])
++    raise ValueError(
++        f"unknown provider {provider!r}; expected auto, anthropic, openai, claude_code or codex_cli"
++    )
+ 
+ 
+ 
+diff --git a/sheldon/engines/__init__.py b/sheldon/engines/__init__.py
+index 8aa39bb..ab97b25 100644
+--- a/sheldon/engines/__init__.py
++++ b/sheldon/engines/__init__.py
+@@ -6,7 +6,7 @@ adding a folder and one import line below. Nothing else needs to know it exists.
+ """
+ 
+ from sheldon.core.registry import engines
+-from sheldon.engines import codex, react, rlm, simple, toolloop  # noqa: F401
++from sheldon.engines import claude_code, codex, react, rlm, simple, toolloop  # noqa: F401
+ from sheldon.engines.base import Engine, EngineResult
+ 
+ DEFAULT = "toolloop"
+diff --git a/sheldon/engines/claude_code/__init__.py b/sheldon/engines/claude_code/__init__.py
+new file mode 100644
+index 0000000..aa31a7f
+--- /dev/null
++++ b/sheldon/engines/claude_code/__init__.py
+@@ -0,0 +1,3 @@
++"""The `claude_code` engine. Importing this package registers it."""
++
++from sheldon.engines.claude_code import engine  # noqa: F401
+diff --git a/sheldon/engines/claude_code/engine.py b/sheldon/engines/claude_code/engine.py
+new file mode 100644
+index 0000000..8d0facd
+--- /dev/null
++++ b/sheldon/engines/claude_code/engine.py
+@@ -0,0 +1,195 @@
++"""Claude Code (`claude -p`) as an engine, on the user's Claude login.
++
++The codex engine's mechanism with a different agent: the step runs as one
++headless `claude -p`, the probes reach it through the same bridge and the same
++`sheldon_probes.py` shim, called from its Bash tool, and a step that must end
++in a submit tool gets that tool's schema as `--json-schema`. Bash is its only
++built-in tool. Nothing of the user's setup comes along (`CLAUDE_CLEAN`), and
++API keys are removed from its environment, so it runs on the subscription or
++not at all.
++
++Same caveats as codex: it brings its own shell, so tag the arm separately;
++its calls never touch our cache; `max_usd` is charged afterwards at API list
++rates and cannot stop a running step. There is no sandbox wrapper, so a task
++that declares one (`benchmark_opts.isolate`) is refused.
++"""
++
++from __future__ import annotations
++
++import asyncio
++import json
++import shutil
++import tempfile
++import time
++from pathlib import Path
++from typing import Any
++
++from sheldon.core.llm import (
++    CLAUDE_CLEAN,
++    ToolCall,
++    claude_settings,
++    claude_usage,
++    cli_env,
++    estimate_cost,
++)
++from sheldon.core.registry import engines
++from sheldon.core.types import RunContext
++from sheldon.engines.base import EngineResult
++from sheldon.engines.codex.engine import (
++    SHIM_TIMEOUT,
++    CodexEngine,
++    _kill_group,
++    _shim_prompt,
++    _task_workspace,
++    _terminal_schema,
++)
++from sheldon.engines.codex.probe_server import ProbeBridge
++
++SYSTEM = (
++    "You are one step of SHELDON, a hypothesis-driven research harness. Do the step the user "
++    "message describes and answer in exactly the form it asks for. Your Bash tool runs in a "
++    "scratch directory; reach the task's data and tools through `sheldon_probes.py` as the "
++    "message explains, since only those calls are on the record."
++)
++
++#: The run's effort names as `claude --effort` spells them.
++EFFORTS = {"minimal": "low", "low": "low", "medium": "medium", "high": "high", "xhigh": "xhigh", "max": "max"}
++
++
++@engines.register("claude_code")
++class ClaudeCodeEngine(CodexEngine):
++    name = "claude_code"
++    blurb = "external Claude Code CLI on the user's login (brings its own shell)"
++    brings_own_tools = True
++
++    async def run(
++        self,
++        ctx: RunContext,
++        prompt: str,
++        *,
++        system: str | None = None,
++        extra_tools: list[dict[str, Any]] | None = None,
++        stop_on: set[str] | None = None,
++        max_steps: int | None = None,
++        model: str | None = None,
++        tag: str = "",
++    ) -> EngineResult:
++        problems = self.check()
++        if problems:
++            ctx.trace.log("engine.unavailable", engine=self.name, problems=problems)
++            return EngineResult(text="", stopped_by="unavailable")
++        if self._sandbox(ctx) is not None:
++            raise RuntimeError("the claude_code engine has no sandbox wrapper; "
++                               "run without benchmark_opts.isolate")
++        schema, schema_name = _terminal_schema(extra_tools, stop_on)
++        serve = bool(ctx.tools) and bool(self.param("serve_probes", True))
++        timeout = float(self.param("probe_timeout", SHIM_TIMEOUT))
++        bridge = (ProbeBridge(ctx.tools, asyncio.get_running_loop(), trace=ctx.trace, timeout=timeout)
++                  if serve else None)
++        model = model or self.param("model", "claude-sonnet-4-6")
++
++        with tempfile.TemporaryDirectory(prefix="sheldon-claude-") as tmp:
++            work = self._workspace(ctx, tmp, tag)
++            task_dir = Path(tmp)
++            if bridge is not None:
++                url = bridge.start()
++                (work / "sheldon_probes.py").write_text(self._shim_for(ctx.tools, url), encoding="utf-8")
++                prompt = f"{prompt}\n\n{_shim_prompt(ctx.tools)}"
++                ctx.trace.log("engine.probes", engine=self.name, url=url, transport="python",
++                              offered=sorted(ctx.tools.probes))
++            system_file = task_dir / "system.txt"
++            system_file.write_text(f"{SYSTEM}\n\n{system}" if system else SYSTEM, encoding="utf-8")
++            effort = EFFORTS.get(str(self.param("reasoning", "high")).lower(), "high")
++            thinking = bool(self.param("thinking", getattr(ctx.llm, "thinking", False)))
++            argv = [self.param("binary", "claude"), "-p", *CLAUDE_CLEAN,
++                    "--settings", claude_settings(thinking),
++                    "--tools", "Bash", "--allowedTools", "Bash",
++                    "--system-prompt-file", str(system_file), "--model", model, "--effort", effort,
++                    "--output-format", "stream-json", "--verbose"]
++            workspace = _task_workspace(ctx)
++            if workspace is not None:
++                argv += ["--add-dir", str(workspace)]
++            if self.param("max_turns"):
++                argv += ["--max-turns", str(int(self.param("max_turns")))]
++            if schema is not None:
++                argv += ["--json-schema", json.dumps(schema)]
++            try:
++                code, result = await self._run_claude(argv, prompt, work, task_dir)
++            finally:
++                if bridge is not None:
++                    bridge.stop()
++            self._keep_transcript(ctx, task_dir, tag)
++
++        usage = claude_usage(result)
++        usage.cost_usd = estimate_cost(model, usage)
++        ctx.budget.charge(usage)
++        probe_calls = list(bridge.calls) if bridge is not None else []
++        text = str(result.get("result") or "").strip()
++        if code or result.get("is_error") or not (text or result.get("structured_output")):
++            ctx.trace.log("engine.error", engine=self.name, code=code, subtype=result.get("subtype"),
++                          api_status=result.get("api_error_status"), text=text[-600:],
++                          probe_calls=len(probe_calls))
++            return EngineResult(text="", usage=usage, stopped_by=f"exit{code}:{result.get('subtype')}")
++
++        calls: list[ToolCall] = []
++        stopped_by = "end_turn"
++        if schema_name:
++            submitted = result.get("structured_output")
++            if submitted is None:
++                try:
++                    submitted = json.loads(text)
++                except ValueError:
++                    ctx.trace.log("engine.schema_miss", engine=self.name, chars=len(text))
++            if isinstance(submitted, dict):
++                calls.append(ToolCall(name=schema_name, input=submitted))
++                stopped_by = schema_name
++        ctx.trace.log("engine.claude_code", chars=len(text), usd=round(usage.cost_usd, 4),
++                      turns=result.get("num_turns"), probe_calls=len(probe_calls),
++                      probes_used=sorted(set(probe_calls)))
++        return EngineResult(text=text, usage=usage, tool_calls=calls, stopped_by=stopped_by,
++                            iterations=int(result.get("num_turns") or 1))
++
++    async def _run_claude(self, argv: list[str], prompt: str, work: Path,
++                          task_dir: Path) -> tuple[int, dict[str, Any]]:
++        """Run one `claude -p`, its event stream kept as the transcript; returns
++        the exit code and the final `result` event (empty if there was none)."""
++        transcript = task_dir / "transcript.log"
++        prompt_file = task_dir / "prompt.txt"
++        prompt_file.write_text(prompt, encoding="utf-8")
++        timeout = float(self.param("timeout", 1800))
++        with open(prompt_file, "rb") as stdin, open(transcript, "wb") as log:
++            proc = await asyncio.create_subprocess_exec(
++                *argv, stdin=stdin, stdout=log, stderr=asyncio.subprocess.STDOUT,
++                cwd=str(work), env=cli_env(), start_new_session=True,
++            )
++            deadline = time.time() + timeout
++            try:
++                await asyncio.wait_for(proc.wait(), timeout=max(1.0, deadline - time.time()))
++            except TimeoutError:
++                _kill_group(proc)
++                await proc.wait()
++                return -1, {"subtype": f"timeout after {timeout:.0f}s", "is_error": True}
++        result: dict[str, Any] = {}
++        for line in transcript.read_text(encoding="utf-8", errors="replace").splitlines():
++            try:
++                event = json.loads(line)
++            except ValueError:
++                continue
++            if isinstance(event, dict) and event.get("type") == "result":
++                result = event
++        return proc.returncode or 0, result
++
++    def _keep_transcript(self, ctx: RunContext, task_dir: Path, tag: str) -> None:
++        src = task_dir / "transcript.log"
++        if not src.exists() or ctx.trace.path is None:
++            return
++        try:
++            shutil.copyfile(src, ctx.trace.path.with_suffix(f".claude_code.{tag or 'run'}.log"))
++        except OSError as e:  # noqa: BLE001 - a lost transcript is not a failed run
++            ctx.trace.log("engine.transcript_failed", error=str(e))
++
++    def check(self) -> list[str]:
++        binary = self.param("binary", "claude")
++        if shutil.which(binary) is None:
++            return [f"{binary!r} not found on PATH"]
++        return []
+diff --git a/sheldon/engines/codex/engine.py b/sheldon/engines/codex/engine.py
+index ac749f8..d3f06cd 100644
+--- a/sheldon/engines/codex/engine.py
++++ b/sheldon/engines/codex/engine.py
+@@ -55,7 +55,7 @@ from typing import Any
+ 
+ from sheldon.core import isolation
+ from sheldon.core.io import REPO_ROOT
+-from sheldon.core.llm import ToolCall
++from sheldon.core.llm import ToolCall, cli_env
+ from sheldon.core.registry import engines
+ from sheldon.core.types import RunContext, Usage
+ from sheldon.engines.base import Engine, EngineResult
+@@ -212,6 +212,8 @@ class CodexEngine(Engine):
+             finally:
+                 if bridge is not None:
+                     bridge.stop()
++                # The copy `_isolate` made under `use_login`; `cwd` may be in the repo.
++                (work / ".codex" / "auth.json").unlink(missing_ok=True)
+ 
+             # Read inside the block. `out_file` lives in the temporary
+             # directory, so reading after the dedent finds it already deleted —
+@@ -340,7 +342,14 @@ class CodexEngine(Engine):
+         effort = self._effort(mode)
+ 
+         argv = [binary, "exec", "--skip-git-repo-check", "--cd", str(work)]
+-        for override in self.param("provider_config", None) or _provider_config():
++        if self.param("use_login", False):
++            # The user's ChatGPT login instead of an API key: no provider
++            # override, and none of the user's config.toml or AGENTS.md either,
++            # so the arm is still reproducible from the run's config alone.
++            argv += ["--ignore-user-config", "-c", "project_doc_max_bytes=0"]
++        for override in self.param("provider_config", None) or (
++            [] if self.param("use_login", False) else _provider_config()
++        ):
+             argv += ["-c", override]
+         if effort:
+             argv += ["-c", f"model_reasoning_effort={effort}"]
+@@ -488,9 +497,19 @@ class CodexEngine(Engine):
+         home = work / ".codex"
+         home.mkdir(parents=True, exist_ok=True)
+         env = {"HOME": str(work), "CODEX_HOME": str(home)}
+-        for key in ("OPENAI_API_KEY", "OPENAI_BASE_URL"):
+-            if os.environ.get(key):
+-                env[key] = os.environ[key]
++        if self.param("use_login", False):
++            # Only the login is carried in, never the rest of ~/.codex. Copied
++            # as a file and never read here, so no token reaches a log.
++            auth = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "auth.json"
++            if not auth.is_file():
++                raise RuntimeError("engine_params.use_login is set but there is no codex login; "
++                                   "run `codex login`")
++            shutil.copyfile(auth, home / "auth.json")
++            os.chmod(home / "auth.json", 0o600)
++        else:
++            for key in ("OPENAI_API_KEY", "OPENAI_BASE_URL"):
++                if os.environ.get(key):
++                    env[key] = os.environ[key]
+         return sandbox.wrap(
+             argv, chdir=work, env=env,
+             extra_read_only=extra_ro, extra_writable=[work, task_dir, workspace],
+@@ -542,6 +561,9 @@ class CodexEngine(Engine):
+     ) -> tuple[int, str]:
+         env = os.environ.copy()
+         env.pop("VIRTUAL_ENV", None)  # or Codex inherits this repo's venv
++        if self.param("use_login", False):
++            # With a key in reach codex could bill it instead of the login.
++            env = cli_env()
+         env.update(extra_env or {})
+         transcript = task_dir / "transcript.log"
+         timeout = float(timeout or self.param("timeout", 1800))
+diff --git a/sheldon/methods/sheldon/claimcheck.py b/sheldon/methods/sheldon/claimcheck.py
+new file mode 100644
+index 0000000..f690d37
+--- /dev/null
++++ b/sheldon/methods/sheldon/claimcheck.py
+@@ -0,0 +1,84 @@
++"""Claim check: the final answer rebuilt from claims that are both asked for and supported.
++
++Three roles, each one call:
++1. requirements -- from the task alone: what a complete answer must state.
++2. check        -- split the draft answer into atomic claims; mark each as supported (by an
++                   observation) and asked (meets a requirement); for each requirement no kept
++                   claim covers, find the observation that answers it.
++3. compose      -- one hypothesis from the kept claims and the fills, nothing else.
++
++On by `claim_check`; it replaces `concise_final`'s condense. `check_claims` takes plain strings so
++`harness/claimcheck_offline.py` can run the same code on a saved run.
++"""
++
++from __future__ import annotations
++
++from typing import Any
++
++from pydantic import BaseModel, Field
++
++from sheldon.core.types import Usage
++from sheldon.methods.sheldon.prompts import render
++
++
++class RequirementsOut(BaseModel):
++    requirements: list[str] = Field(default_factory=list, description="What a complete answer must state, one item each")
++
++
++class Claim(BaseModel):
++    text: str = Field(default="", description="One atomic claim: a context, variables and one relationship")
++    supported_by: list[str] = Field(default_factory=list, description="Ids of observations that measured it; empty if none")
++    meets: list[int] = Field(default_factory=list, description="1-based numbers of the requirements it meets; empty if none")
++
++
++class Fill(BaseModel):
++    requirement: int = Field(default=0, description="1-based number of a requirement no supported, asked claim meets")
++    observation: str = Field(default="", description="Id of the observation that answers it, or empty if none does")
++    claim: str = Field(default="", description="The claim that observation supports for this requirement, or empty")
++
++
++class CheckOut(BaseModel):
++    claims: list[Claim] = Field(default_factory=list)
++    fills: list[Fill] = Field(default_factory=list)
++
++
++class ComposeOut(BaseModel):
++    hypothesis: str = Field(default="", description="The final hypothesis")
++
++
++async def check_claims(llm: Any, situation: str, draft: str, observations: str,
++                       charge: Any = None, log: Any = None) -> tuple[str, Usage, dict[str, Any]]:
++    """Returns (hypothesis, usage, record). An empty hypothesis means keep the draft."""
++    usage = Usage()
++
++    async def ask(name: str, schema: type[BaseModel], **ctx: Any) -> BaseModel | None:
++        nonlocal usage
++        p = render(name, **ctx)
++        res = await llm.complete(p.user, system=p.system, schema=schema, tag=name)
++        usage += res.usage
++        if charge:
++            charge(res.usage)
++        return res.parsed
++
++    req = await ask("claim_requirements", RequirementsOut, situation=situation)
++    reqs = [r.strip() for r in (req.requirements if req else []) if r.strip()]
++    if not reqs:
++        return "", usage, {"error": "no requirements"}
++    numbered = "\n".join(f"{i}. {r}" for i, r in enumerate(reqs, 1))
++    chk = await ask("claim_check", CheckOut, situation=situation, requirements=numbered, draft=draft, observations=observations)
++    if chk is None:
++        return "", usage, {"requirements": reqs, "error": "no check"}
++    kept = [c for c in chk.claims if c.text.strip() and c.supported_by and c.meets]
++    dropped = [c for c in chk.claims if c not in kept]
++    covered = {i for c in kept for i in c.meets}
++    fills = [f for f in chk.fills if f.claim.strip() and f.observation.strip() and f.requirement not in covered]
++    if not kept and not fills:
++        return "", usage, {"requirements": reqs, "error": "nothing kept"}
++    claims = "\n".join(f"- {c.text}" for c in kept) + ("\n" if kept and fills else "") + "\n".join(f"- {f.claim}" for f in fills)
++    comp = await ask("claim_compose", ComposeOut, situation=situation, requirements=numbered, claims=claims)
++    hyp = comp.hypothesis.strip() if comp else ""
++    record = {"requirements": reqs, "kept": [c.text for c in kept], "dropped": [c.text for c in dropped],
++              "fills": [f.claim for f in fills], "hypothesis": hyp}
++    if log:
++        log("claim_check", **record)
++    return hyp, usage, record
+diff --git a/sheldon/methods/sheldon/loop.py b/sheldon/methods/sheldon/loop.py
+index 59beced..7582727 100644
+--- a/sheldon/methods/sheldon/loop.py
++++ b/sheldon/methods/sheldon/loop.py
+@@ -21,6 +21,7 @@ from sheldon.core.registry import methods
+ from sheldon.core.types import Prediction, RunContext, Task, Usage
+ from sheldon.methods.base import Method, answer_from_text, timer
+ from sheldon.methods.sheldon import candidate_analysis, resume, stages
++from sheldon.methods.sheldon.claimcheck import check_claims
+ from sheldon.methods.sheldon.run import Run, staged
+ from sheldon.methods.sheldon.state import PENDING
+ 
+@@ -61,7 +62,19 @@ async def finalize(run: Run) -> tuple[list[Any], Usage]:
+             attempts.append(extra)
+     run.ctx.trace.log("finalize", source=source, answer=str(value) if value is not None else None,
+                       file_path=(out.file_path if out else ""), stopped_by=asked.stopped_by)
+-    return attempts[:k], asked.usage
++    usage = asked.usage
++    has_hyp = attempts and isinstance(attempts[0], dict) and attempts[0].get("hypothesis")
++    checked = ""
++    if run.param("claim_check", False) and has_hyp:
++        checked, u, _ = await check_claims(run.ctx.llm, run.situation(), attempts[0]["hypothesis"],
++                                           run.state.render_observations(), run.ctx.budget.charge, run.ctx.trace.log)
++        usage += u
++        if checked:
++            attempts[0] = {**attempts[0], "hypothesis": checked, "full_hypothesis": attempts[0]["hypothesis"]}
++    if run.param("concise_final", False) and has_hyp and not checked:
++        attempts[0], u = await stages.condense(run, attempts[0])
++        usage += u
++    return attempts[:k], usage
+ 
+ 
+ async def round_staged(run: Run) -> tuple[Usage, bool]:
+@@ -117,6 +130,7 @@ class Sheldon(Method):
+             done = resume.apply(run)
+             if not done:
+                 usage += await stages.plan(run)
++                usage += await stages.prior(run)
+                 await candidate_analysis.measure_seed(run)
+             cap = ctx.budget.max_rounds or int(self.param("rounds", 6))
+             round_costs: list[float] = []
+diff --git a/sheldon/methods/sheldon/prompts/claim_check.prompt b/sheldon/methods/sheldon/prompts/claim_check.prompt
+new file mode 100644
+index 0000000..b2272ce
+--- /dev/null
++++ b/sheldon/methods/sheldon/prompts/claim_check.prompt
+@@ -0,0 +1,22 @@
++{# Claim check, role 2: split the draft into atomic claims; check each against the requirements and the observations. #}
++[system]
++You check a draft answer to a data-analysis query against two things: what the query requires, and what the analysis actually measured (the observations).
++
++1. Split the draft into atomic claims. An atomic claim has one context (the population or conditions), its variables, and one relationship between them. A sentence that states the same fact for two groups is two claims only if they are two different facts; a restatement of a claim already listed is not a new claim.
++2. For each claim give `supported_by`: the ids of observations whose measured results state it (leave empty if no observation does), and `meets`: the numbers of the requirements it meets (leave empty if it meets none, e.g. a side finding, caveat, mechanism, or a group the query does not name).
++3. For each requirement that no claim with both `supported_by` and `meets` covers, add a fill: the requirement's number, the id of the observation that answers it, and the claim that observation supports for it, with the measured value. Leave the observation and claim empty if no observation answers it. Never invent a value.
++
++[user]
++{{ situation }}
++
++**Requirements**
++
++{{ requirements }}
++
++**Draft answer**
++
++{{ draft }}
++
++**Observations**
++
++{{ observations }}
+diff --git a/sheldon/methods/sheldon/prompts/claim_compose.prompt b/sheldon/methods/sheldon/prompts/claim_compose.prompt
+new file mode 100644
+index 0000000..f86d1fa
+--- /dev/null
++++ b/sheldon/methods/sheldon/prompts/claim_compose.prompt
+@@ -0,0 +1,18 @@
++{# Claim check, role 3: one hypothesis from the checked claims, adding nothing. #}
++[system]
++Write the final answer to a data-analysis query as ONE hypothesis, in one or two sentences of at most 50 words in total, using only the checked claims below.
++
++- Cover each requirement once. Where several claims cover the sides of one comparison, state them together in one sentence with each side's measured value and which is higher or lower.
++- Add nothing that is not in the claims: no caveats, mechanisms, p-values or analysis details (scaling, binning, model type, sample size).
++- Name the context (the population or data) in the query's own terms.
++
++[user]
++{{ situation }}
++
++**Requirements**
++
++{{ requirements }}
++
++**Checked claims**
++
++{{ claims }}
+diff --git a/sheldon/methods/sheldon/prompts/claim_requirements.prompt b/sheldon/methods/sheldon/prompts/claim_requirements.prompt
+new file mode 100644
+index 0000000..288a0ba
+--- /dev/null
++++ b/sheldon/methods/sheldon/prompts/claim_requirements.prompt
+@@ -0,0 +1,11 @@
++{# Claim check, role 1: what a complete answer to the task must state, from the task alone. #}
++[system]
++You read a data-analysis task and list what a complete answer to its research query must state. You do not answer the query.
++
++- List each thing the query asks to be determined: each variable or quantity asked about, and, where the query compares groups, periods, conditions or studies, each side of that comparison as its own item.
++- Phrase each item as what must be stated (for example "the average X for group A" or "whether Y rises or falls with Z"), not as a value.
++- Include only what the query itself asks. Do not add background, robustness checks, mechanisms, significance tests or other groups unless the query asks for them.
++- Most queries need one to three items.
++
++[user]
++{{ situation }}
+diff --git a/sheldon/methods/sheldon/prompts/condense.prompt b/sheldon/methods/sheldon/prompts/condense.prompt
+new file mode 100644
+index 0000000..4a3dbdc
+--- /dev/null
++++ b/sheldon/methods/sheldon/prompts/condense.prompt
+@@ -0,0 +1,8 @@
++{# Condense: the final hypothesis as one short claim, adding nothing. Same wording as harness/condense.py. #}
++[system]
++Below is a research query and an analyst's answer. Rewrite the answer as ONE hypothesis of at most 40 words that answers the query: its context, its key variables, and the relationship between them. Keep only the analyst's main finding for this query. Do not add any information that is not in the answer.
++
++[user]
++{{ situation }}
++
++Answer: {{ hypothesis }}
+diff --git a/sheldon/methods/sheldon/prompts/explore.prompt b/sheldon/methods/sheldon/prompts/explore.prompt
+index d036bb8..4829e9b 100644
+--- a/sheldon/methods/sheldon/prompts/explore.prompt
++++ b/sheldon/methods/sheldon/prompts/explore.prompt
+@@ -18,6 +18,13 @@ You open lines of investigation. You map where answers and evidence could lie, a
+ 
+ - Propose {{ n }} hypotheses{% if not first %} in the least explored regions and axes (counts are shown; UNTRIED regions and thin axes first){% endif %}. Each needs a testable `statement`, a `rationale`, and a `region`.
+ - Make them compete: different regions, different mechanisms, not variants of one idea.
++{% if method_axis %}
++- One hypothesis axis must be the analysis choice: how the question is operationalized (which variables stand for each concept, which subset, which measure or transformation, which model and controls). Different analysis choices can give different answers to the same question.
++- At least two hypotheses must differ in their analysis choice, not only in the direction or mechanism they claim.
++{% endif %}
++{% if prior %}
++- One hypothesis must be the prior answer below, stated so the data can test it; the others are its rivals.
++{% endif %}
+ {% if not first %}
+ - Read the evidence on last round's hypotheses and every hypothesis's metrics per part of the task. Do not re-propose what is held.
+ - If hypotheses win on different parts, or the best score has stopped improving, at least one proposal must be a combination (name the hypotheses and what it takes from each){% if eligible %} or a `revive` of an eligible shelved hypothesis{% endif %}.
+@@ -32,6 +39,12 @@ You open lines of investigation. You map where answers and evidence could lie, a
+ 
+ {{ seed }}
+ {% endif %}
++{% if prior %}
++
++**Prior answer, from domain knowledge before any analysis**
++
++{{ prior }}
++{% endif %}
+ {% if not first %}
+ 
+ **Hypothesis regions**
+diff --git a/sheldon/methods/sheldon/prompts/finalize.prompt b/sheldon/methods/sheldon/prompts/finalize.prompt
+index 0ce1fa6..69fa926 100644
+--- a/sheldon/methods/sheldon/prompts/finalize.prompt
++++ b/sheldon/methods/sheldon/prompts/finalize.prompt
+@@ -7,6 +7,9 @@ You write the final answer from an investigation that is now over.
+ - Build the answer from the best-supported hypotheses and from what the observations ruled out.
+ - Cite the evidence the answer rests on where the format asks for it; the retrieval ids and their contents are below.
+ - Do not state as established what was only not refuted.
++{% if prior %}
++- The prior answer below came from domain knowledge before any analysis. Keep its claim unless the observations go against it: an estimate in the other direction goes against it, a test that is not significant does not. Where the observations measured it, state the measured direction and size.
++{% endif %}
+ {% if executable %}
+ - If the answer is an artifact, give the path of the best one in `file_path`. {{ executable }}
+ {% endif %}
+@@ -29,6 +32,12 @@ You write the final answer from an investigation that is now over.
+ {% endfor %}
+ {% endif %}
+ 
++{% if prior %}
++**Prior answer, from domain knowledge before any analysis**
++
++{{ prior }}
++
++{% endif %}
+ **Hypotheses, best first**
+ 
+ {{ hypotheses }}
+diff --git a/sheldon/methods/sheldon/prompts/prior.prompt b/sheldon/methods/sheldon/prompts/prior.prompt
+new file mode 100644
+index 0000000..072089c
+--- /dev/null
++++ b/sheldon/methods/sheldon/prompts/prior.prompt
+@@ -0,0 +1,8 @@
++{# Prior: the answer from domain knowledge alone, before any data is looked at. #}
++[system]
++You give the answer a domain expert would expect before any analysis. You cannot see the data or run anything; use only the task statement, the dataset descriptions and what is known in the field.
++
++- State one hypothesis: its context, the variables involved, and the relationship between them (direction, and size where it can be guessed).
++
++[user]
++{{ situation }}
+diff --git a/sheldon/methods/sheldon/run.py b/sheldon/methods/sheldon/run.py
+index 15954f5..5a44458 100644
+--- a/sheldon/methods/sheldon/run.py
++++ b/sheldon/methods/sheldon/run.py
+@@ -47,6 +47,8 @@ class Run:
+     #: the round a `resume_from` state left off at, 0 for a run of its own
+     resumed: int = 0
+     plan: PlanOut | None = None
++    #: the no-data answer from `stages.prior`, "" when off
++    prior: str = ""
+     #: the hypotheses chosen for this round's local tests
+     chosen: list[str] = field(default_factory=list)
+ 
+diff --git a/sheldon/methods/sheldon/schemas.py b/sheldon/methods/sheldon/schemas.py
+index 508aca1..ce45a65 100644
+--- a/sheldon/methods/sheldon/schemas.py
++++ b/sheldon/methods/sheldon/schemas.py
+@@ -15,6 +15,14 @@ class PlanOut(BaseModel):
+     requirements: list[str] = Field(default_factory=list, description="What the answer must contain, one line each")
+ 
+ 
++class PriorOut(BaseModel):
++    hypothesis: str = Field(default="", description="The expected answer, before any analysis")
++
++
++class CondenseOut(BaseModel):
++    hypothesis: str = Field(default="", description="The rewritten hypothesis, at most 40 words")
++
++
+ class RegionDraft(BaseModel):
+     axis: str = Field(default="", description="The dimension this region splits along")
+     name: str = Field(default="", description="Short unique name")
+diff --git a/sheldon/methods/sheldon/stages.py b/sheldon/methods/sheldon/stages.py
+index 5175934..eb37fa6 100644
+--- a/sheldon/methods/sheldon/stages.py
++++ b/sheldon/methods/sheldon/stages.py
+@@ -27,12 +27,14 @@ from sheldon.methods.sheldon.schemas import (
+     SUBMIT_MERGES,
+     SUBMIT_REVISION,
+     SUBMIT_SELECTION,
++    CondenseOut,
+     EvidenceOut,
+     ExploreOut,
+     FinalOut,
+     MergeOut,
+     ObservationDraft,
+     PlanOut,
++    PriorOut,
+     ReviseOut,
+     SelectOut,
+ )
+@@ -60,6 +62,36 @@ async def plan(run: Run) -> Usage:
+     return res.usage
+ 
+ 
++async def prior(run: Run) -> Usage:
++    """The answer expected before any data is looked at. Explore must test it
++    and finalize keeps it unless the observations go against it."""
++    if not run.param("prior", False):
++        return Usage()
++    ctx = run.ctx
++    prompt = render("prior", situation=run.situation())
++    res = await ctx.llm.complete(prompt.user, system=prompt.system, schema=PriorOut, tag="prior")
++    ctx.budget.charge(res.usage)
++    out: PriorOut | None = res.parsed
++    run.prior = out.hypothesis.strip() if out else ""
++    ctx.trace.log("prior", hypothesis=run.prior)
++    return res.usage
++
++
++async def condense(run: Run, answer: dict[str, Any]) -> tuple[dict[str, Any], Usage]:
++    """The final hypothesis rewritten as one claim of at most 40 words; the
++    original is kept on the answer as `full_hypothesis`."""
++    ctx = run.ctx
++    prompt = render("condense", situation=run.situation(), hypothesis=answer["hypothesis"])
++    res = await ctx.llm.complete(prompt.user, system=prompt.system, schema=CondenseOut, tag="condense")
++    ctx.budget.charge(res.usage)
++    out: CondenseOut | None = res.parsed
++    short = out.hypothesis.strip() if out else ""
++    ctx.trace.log("condense", hypothesis=short)
++    if not short:
++        return answer, res.usage
++    return {**answer, "hypothesis": short, "full_hypothesis": answer["hypothesis"]}, res.usage
++
++
+ # -- explore ------------------------------------------------------------------
+ 
+ 
+@@ -119,6 +151,8 @@ def explore_step(run: Run) -> Step:
+     n = int(run.param("n_initial", 5) if first else run.param("n_explore", 3))
+     ctx = dict(
+         run.base_context(), first=first, n=n, limit=s.region_limit,
++        method_axis=bool(run.param("method_axis", False)),
++        prior=run.prior if first else "",
+         full=[space for space in ("h", "o") if s.full(space)],
+         h_regions=s.render_regions("h"), o_regions=s.render_regions("o"),
+         hypotheses=s.render_hypotheses(), observations=s.render_observations(),
+@@ -324,6 +358,7 @@ def final_step(run: Run) -> Step:
+     ranked = s.ranked()
+     ctx = dict(
+         run.base_context(), question=question, answer_hint=hint, requirements=run.requirements(),
++        prior=run.prior,
+         hypotheses="\n".join(s.render_hypothesis(h) for h in ranked) or s.render_hypotheses((PENDING, TESTED, SHELVED)),
+         observations=s.render_observations(),
+         retrievals=render_retrievals(record) if has_retrievals(record) else "",
+diff --git a/sheldon/runner.py b/sheldon/runner.py
+index a190520..3673980 100644
+--- a/sheldon/runner.py
++++ b/sheldon/runner.py
+@@ -42,7 +42,7 @@ from sheldon.core.io import (
+     runs_root,
+     write_json,
+ )
+-from sheldon.core.llm import LLM
++from sheldon.core.llm import CLI_WORKDIR, LLM
+ from sheldon.core.probes import ProbeSet, ShellProbe, build_probes
+ from sheldon.core.trace import Trace
+ from sheldon.core.types import Prediction, RunContext, Score, Task, Usage
+@@ -344,6 +344,8 @@ async def run_experiment(
+                 # Binds this task's trace for everything below, so the shared
+                 # LLM can log each call to the right file without every
+                 # signature in between having to carry a trace.
++                workdir = out / "workspace" / _safe(task.id)
++                CLI_WORKDIR.set(str(workdir) if workdir.is_dir() else None)
+                 with trace:
+                     pred = await method.run(blind, ctx)
+             except Exception as e:

@@ -1,0 +1,16 @@
+<section id="filtered" data-transition="fade">
+<h2>Without those tasks, SHELDON is slightly ahead of the no-data baseline, but still within noise</h2>
+<table style="font-size:28px">
+<tr><th style="width:46%">Average score</th><th style="width:27%;text-align:right">All 20 tasks</th><th style="width:27%;text-align:right">13 reproducible tasks</th></tr>
+<tr><td>SHELDON (prior answer + one claim)</td><td style="text-align:right">0.194</td><td style="text-align:right">0.193</td></tr>
+<tr><td>No-data baseline, Sonnet 4.6</td><td style="text-align:right">0.194</td><td style="text-align:right">0.153</td></tr>
+<tr><td>No-data baseline, Opus 5.5</td><td style="text-align:right">0.227</td><td style="text-align:right">0.174</td></tr>
+<tr><td>Claude Code with the data</td><td style="text-align:right">0.178</td><td style="text-align:right">0.205</td></tr>
+</table>
+<div class="row">
+<div class="card"><p class="num">+0.040</p><p class="label">SHELDON vs no-data Sonnet 4.6 on the 13 tasks (95% CI −0.046 to +0.139); 3 tasks better, 2 worse</p></div>
+<div class="card"><p class="num warn">0.000</p><p class="label">The same comparison on all 20 tasks (−0.091 to +0.088); 5 better, 5 worse</p></div>
+</div>
+<p class="small">Removing tasks whose gold the data can’t support takes points from the no-data guesses, not from the systems that use the data.</p>
+<aside>The 7 removed tasks: the 5 losses with an unreproducible gold, education spending via human capital (co-primary), and the documentation-formats task, a SHELDON win where the gold’s four “near-equal” formats are not near-equal in the CSV (29, 42, 51, 34 of 194). Removing a win too keeps the filter fair to the baselines. Paired bootstrap, 10,000 resamples, over per-task means. Caveats: 13 tasks is small; the filter was chosen after looking at SHELDON’s losses; Opus no-data on the new tasks and Claude Code have only one judge pass. This is a check on the direction, not a result to claim. A DSGym-style filter (drop tasks the no-data models solve) would be the pre-registered version.</aside>
+</section>
