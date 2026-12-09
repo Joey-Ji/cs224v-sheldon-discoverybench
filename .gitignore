@@ -11,3 +11,6 @@ sheldon_stateful/
 .claude/
 results/sheldon_runs/
 poster/print/*.jpg
+
+# Overleaf clone of the paper (its own git repo)
+overleaf/

@@ -2,7 +2,7 @@
 # Phase B: current SHELDON (1 run) and Claude Code (1 run) on the 22 audited dev2 tasks, Sonnet 5.5, then
 # the answer-as-asked rewrite (condense v3) for both and 3 judge passes on original and rewritten answers.
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"; cd "$PROJECT"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$PROJECT"
 R="$PROJECT/results/sheldon_runs/dev2"; L="$PROJECT/results/sheldon_runs/logs"; W="${WORK_ROOT:?set WORK_ROOT outside the repo}"
 mkdir -p "$R"
 S=subsets/dev2.jsonl

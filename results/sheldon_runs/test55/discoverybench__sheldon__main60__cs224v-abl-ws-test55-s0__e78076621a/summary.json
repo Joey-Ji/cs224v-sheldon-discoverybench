@@ -1,0 +1,43 @@
+{
+  "run_id": "discoverybench__sheldon__main60__cs224v-abl-ws-test55-s0__e78076621a",
+  "benchmark": "discoverybench",
+  "method": "sheldon",
+  "split": "main60",
+  "model": "claude-sonnet-5-5",
+  "tag": "cs224v-abl-ws-test55-s0",
+  "n": 24,
+  "score": 0.0,
+  "stderr": 0.0,
+  "metrics": {
+    "answered": 1.0,
+    "leak_suspect": 0.0,
+    "shell_calls": 11.2083
+  },
+  "errors": 0,
+  "mean_rounds": 2.0,
+  "usage": {
+    "calls": 813,
+    "input_tokens": 2852,
+    "output_tokens": 871116,
+    "cache_read_tokens": 6182962,
+    "cache_write_tokens": 7656989,
+    "cost_usd": 29.095929
+  },
+  "cost_per_task": 1.21233,
+  "cost_usd": 29.0959,
+  "billed_usd": 29.0959,
+  "calls_per_task": 33.88,
+  "wall_s": 1813.0,
+  "concurrency": 4,
+  "latency_mean_s": 291.4,
+  "latency_p50_s": 283.8,
+  "latency_p90_s": 385.4,
+  "started_at": "2026-12-07T23:22:18+00:00",
+  "finished_at": "2026-12-07T23:52:31+00:00",
+  "cache": {
+    "hits": 0,
+    "misses": 0
+  },
+  "git_sha": "a0e1d56",
+  "config_hash": "e78076621a"
+}

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stateful SHELDON v1 on the 8 dev tasks, seeds given as args (default 0), Claude Code subscription backend, raised budget.
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 TASKS=$(python3 -I -c "import json;print(','.join(json.load(open('$PROJECT/subsets/split_valid.json'))['dev']))")
 cd "$PROJECT/sheldon_stateful"
 for SEED in ${@:-0}; do

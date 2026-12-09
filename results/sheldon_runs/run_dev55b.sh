@@ -1,7 +1,7 @@
 #!/bin/bash
 # Step 3: current (tool-call retry) and stateful v2 (pick by contrast, direction first) on the 8 dev tasks, Sonnet 5.5, $14 cap each.
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$PROJECT"
 R="$PROJECT/results/sheldon_runs/dev55"; L="$PROJECT/results/sheldon_runs/logs"; W="${WORK_ROOT:?set WORK_ROOT outside the repo}"
 mkdir -p "$R"

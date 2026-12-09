@@ -2,10 +2,10 @@
 # Step 4: 24 test tasks x 3 runs on Sonnet 5.5: no-data, Claude Code, current SHELDON, stateful v2. One list-price cap per system
 # (SHELDON caps cover all 3 seeds, run in order, so a stop leaves whole seeds). Each SHELDON seed is converted and judged (1 pass) as it ends.
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$PROJECT"
 R="$PROJECT/results/sheldon_runs/test55"; L="$PROJECT/results/sheldon_runs/logs"; W="${WORK_ROOT:?set WORK_ROOT outside the repo}"
-mkdir -p "$R"
+mkdir -p "$R" "$L"
 TASKS=$(python3 -I -c "import json;print(','.join(json.load(open('subsets/split_valid.json'))['test']))")
 S=subsets/valid_test.jsonl
 G="python3 harness/budget_guard.py"

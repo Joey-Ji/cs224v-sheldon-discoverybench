@@ -1,7 +1,7 @@
 #!/bin/bash
 # SHELDON current (session + prior + one-claim), Claude Code subscription backend, 32 valid tasks x 3 seeds, raised budget.
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 TASKS=$(python3 -I -c "import json;print(','.join(json.loads(l)['task_id'] for l in open('$PROJECT/subsets/valid.jsonl')))")
 cd "$PROJECT/sheldon"
 for SEED in 0 1 2; do

@@ -1,0 +1,52 @@
+{
+  "config": {
+    "benchmark": "discoverybench",
+    "method": "sheldon",
+    "split": "main60",
+    "limit": null,
+    "tasks": "archaeology-13-0,archaeology-28-0,archaeology-3-0,archaeology-31-0,archaeology-35-0,meta_regression-0-0,meta_regression-0-3,meta_regression-10-1,meta_regression-13-0,meta_regression-16-1,meta_regression-18-1,meta_regression-18-2,meta_regression-4-0,meta_regression_raw-0-2,meta_regression_raw-17-0,meta_regression_raw-17-1,meta_regression_raw-3-2,meta_regression_raw-4-0,meta_regression_raw-5-1,meta_regression_raw-7-1,nls_raw-8-0,nls_ses-2-0,nls_ses-8-1,requirements_engineering_for_ML_enabled_systems-10-0",
+    "seed": 1,
+    "engine": "toolloop",
+    "provider": "claude_code",
+    "base_url": null,
+    "model": "claude-sonnet-5-5",
+    "effort": "medium",
+    "max_tokens": 16000,
+    "thinking": false,
+    "max_rounds": 2,
+    "max_calls": 120,
+    "max_usd": null,
+    "max_seconds": 3600.0,
+    "params": {
+      "mode": "session",
+      "plan": true,
+      "plan_min_chars": 120,
+      "n_initial": 3,
+      "n_explore": 3,
+      "select_k": 5,
+      "candidate_analysis_max_evals": 3,
+      "candidate_analysis_concurrent": true,
+      "stage_probes": true,
+      "explore_probe_calls": 20,
+      "finalize_probe_calls": 20,
+      "benchmark_opts": {
+        "root": "/Users/joey/VScode/StanfordCS/CS 224V/project/discoverybench"
+      },
+      "probes": [],
+      "prior": true,
+      "concise_final": true,
+      "stateful_workspace": true,
+      "finalize_pick": false
+    },
+    "concurrency": 4,
+    "call_concurrency": 0,
+    "cache": false,
+    "trace_prompts": true,
+    "resume": true,
+    "tag": "cs224v-abl-ws-test55-s1",
+    "notes": "session mode, Claude Code subscription, prior + concise_final + stateful_workspace + finalize_pick"
+  },
+  "git_sha": "a0e1d56",
+  "git_dirty": true,
+  "n_tasks": 24
+}

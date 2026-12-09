@@ -1,7 +1,7 @@
 #!/bin/bash
 # Step 2: 4 systems x 8 dev tasks x 1 run on Sonnet 5.5, each under its own list-price cap (total $39).
 set -u
-PROJECT="/Users/joey/VScode/StanfordCS/CS 224V/project"
+PROJECT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$PROJECT"
 R="$PROJECT/results/sheldon_runs/dev55"; L="$PROJECT/results/sheldon_runs/logs"; W="${WORK_ROOT:?set WORK_ROOT outside the repo}"
 mkdir -p "$R"
